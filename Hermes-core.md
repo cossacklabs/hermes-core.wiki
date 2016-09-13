@@ -1,0 +1,1 @@
+This is Hermes core wiki index page. Someone ought to fill it pretty soon.
