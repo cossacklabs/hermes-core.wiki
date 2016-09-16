@@ -1,27 +1,32 @@
-Formaly Hermes is a db wrapper for secure storing data.
+Functionally, Hermes is a database wrapper, which stores data securely, with certain specific workflow in mind. 
 
-Hermes manipulate by some documents. Each document, for simplisity, represented by two sets of blocks. Blocks are binary data, whitch stored separeted from documents with refference to it.
-Each block in document has its own access permissions separated from document permisions and separated forn each other blocks.
+Hermes models data sets as 'documents':
 
-Blocks in documnt separated to two sets:
+> **A document** is a set of blocks, some of which are 'public', some are 'protected' or 'private' (naming might still fluctuate across Hermes source), and have shared public ID. 
 
-1. private blocks
-2. public blocks
+According to this logic, JSON document, a row in RDBMS, a file folder, or any set of data blocks can be considered Hermes document. Right now, blocks are considered to be binary data, yet they can be virtually anything - binaries, strings, blobs.
 
-Private blocks by default store in db in encryption form. By default only owner have permissions to read and update it.
-Public blocks store in db in plain form. By default public block have inherited from parent document permisions, but update permisions of public blocks can be changed individualy.
+If the block is private , it is: 
+- encrypted with unique random key
+- they key itself is incrypted into Hermes access structure, which limites further access to the block. 
 
-Note: in current hermes realisation document has one specific public block, that contain all meta information of document and have "same" permisions as document.
+By default, owner (holder of a key, who wrote the data via Hermes) is the only one who has rights to read and update it. 
 
-to use hermes, we need realize 2 separate component:
+Public blocks are stored in plain form. By default, they inherit permissions from the document, but update permissions of public blocks can be changed individually.
 
-1. storage
-2. frontend
+> NOTE: in current Hermes implementation document has one specific block, which contains all metadata and has same permissions as the document itself.
 
-storage must have 3 separate instances:
-1. credential store
+Hermes is split between two core components: 
+- backend (storage)
+- frontend (client)
+
+Storage must have 3 separate parts (they can be allocated virtually in any way, but active compartmentation on database side adds extra layer of security):
+
+1. credential storage
 2. record set
-3. access tokens store.
+3. access tokens storage
+
+**go on from here***
 
 Credential store uses for retrieving public_keys by users id. Hermes does not have ability to Credentian storage manipulation, it can`t add, update, delete records. Access to credential storage is read-only.
 
