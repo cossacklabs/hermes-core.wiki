@@ -4,4 +4,4 @@ Hermes maps rights,— read, write, update, delete — to cryptographic keys, in
 
 Hermes comes is a stand-alone library, which can be easily embedded into networked or local application.  
 
-Presented here is early documentation for Hermes-Core (the way we call this library within [https://www.cossacklabs.com/toughbase/](Toughbase) data lifecycle protection suite). It will grow within next months with plenty of both scientific and practical descriptions of various aspects of Hermes experience. 
+Presented here is early documentation for Hermes-Core (the way we call this library within [Toughbase](https://www.cossacklabs.com/toughbase/) data lifecycle protection suite). It will grow within next months with plenty of both scientific and practical descriptions of various aspects of Hermes experience. 
