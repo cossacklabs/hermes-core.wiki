@@ -8,7 +8,7 @@ Hermes models data sets as 'documents':
 
 According to this logic, JSON document, a row in RDBMS, a file folder, or any set of data blocks can be considered Hermes document. Right now, blocks are considered to be binary data, yet they can be virtually anything - binaries, strings, blobs.
 
-If the block is private , it is: 
+If the block is private, it is: 
 - encrypted with a unique random key
 - the key itself is encrypted within Hermes access structure, which is used to implement access control cryptographically.
 
@@ -21,8 +21,8 @@ Public blocks are stored in plain form. By default, they inherit permissions fro
 # Architecture
 
 Hermes is split between two core components: 
-- backend (storage)
-- frontend (client)
+- backend (storage), outlined in this document
+- frontend (client), outlined in [separate document](Using-Hermes)
 
 ### Storage
 
