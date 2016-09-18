@@ -22,7 +22,7 @@ Public blocks are stored in plain form. By default, they inherit permissions fro
 
 Hermes is split between two core components: 
 - backend (storage), outlined in this document
-- frontend (client), outlined in [separate document](Using-Hermes)
+- frontend (client), outlined in [separate document](Hermes-client)
 
 ### Storage
 
