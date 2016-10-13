@@ -1,12 +1,4 @@
-With certain assumptions ```hermes``` may be called as wrapper to some database.
-But what kind of database will be used with ```hermes``` is no matter.
-To use any of database as frontend of ```hermes``` it must support necessary interfaces.
-
-Because ```hermes``` logical architecture as a backent will be used 3(three) different storages:
-
-1. ```credential store``` - key-value store to associate registered user identifiers (names) with it public keys.
-2. ```record set``` - store main data: documents and blocks, meta data for them etc.
-3. ```key store``` - store data about access  rights for users to documents.
+With certain assumptions ```hermes``` may be called as wrapper around a database, where exact database used does not matter that much. We've designed ```hermes``` to be used in a fashion where different stores (credential store, record set store and key store) can be local, remote, unified or intentionally different architectures. They are passed to ```hermes``` as parameters, and if the implementation fits interface, anything can be used to store ```hermes``` data, including ideas as esoteric as using blockchain as memory for key storage, revocation and validation.
 
 Each of storages have its own interface: see  ```<hermes/hermes_storages.h>``` for main ```storages object``` and: ```<hermes/hermes_credential_store.h>```, ```<hermes/hermes_record_set_store.h>``` and ```<hermes/hermes_access_key_store.h>``` respectively.
 
@@ -19,3 +11,5 @@ hermes_access_key_store_t* hermes_storages_get_access_key_store(hermes_storages_
 ```
 
 each of functions return reference for necessary storage object.
+
+
