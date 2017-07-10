@@ -1,0 +1,1 @@
+_quick guided tour on hermes-core documentation_
