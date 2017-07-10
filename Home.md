@@ -2,7 +2,9 @@ _quick guided tour on hermes-core documentation_
 
 01. [Quickstart](Quickstart) (short about Hermes, getting started, use Hermes Core document as "short about Hermes")
 
-1.1 [Usage-ideas](Oh, the Places You'll Go): what's Hermes useful for.
+
+
+1.1 [Oh, the Places You'll Go](Usage-ideas): what's Hermes useful for.
 
 02. Understanding Hermes (existing document, rewrite/enhance):
 2.1 Roles, records, backends, etc.
