@@ -1,5 +1,5 @@
-# Examples
+# Local CLI example
 
-## Local
+## Python
 
-## Client-server
+## GoLang
