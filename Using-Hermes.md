@@ -1,0 +1,1 @@
+Hermes is a library, which enables achieving certain properties within your application. This section is a brief explanation how you can achieve this. 
