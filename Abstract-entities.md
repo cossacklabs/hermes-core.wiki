@@ -1,4 +1,4 @@
-# Architecture
+# Components
 
 Hermes is split between two core components: 
 - backend (storage), outlined in this document
