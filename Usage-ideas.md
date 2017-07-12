@@ -23,4 +23,4 @@
 
 # Strong cryptographic base
 
-Hermes is build on top of..., which is ....
+Hermes is built on top of Themis(https://github.com/cossacklabs/themis), which is a high-level cryptographic services library that allows you to protect data at rest (in your database, files or wherever you store them in your application) and data in motion (e.g. travelling between client and server, server and server, application and application, etc.)
