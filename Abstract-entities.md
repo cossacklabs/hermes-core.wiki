@@ -1,22 +1,26 @@
 # Components
 
 Hermes is split between two core components: 
-- backend (storage), outlined in this document
+- backend (storage entity), outlined in this document
 - frontend (client), outlined in [separate document](Hermes-client)
 
 ### Storage
 
-Storage must have 3 separate parts (they can be allocated virtually in any way, but active compartmentation on database side adds extra layer of security):
+Storage entity must have 3 separate parts (they can be allocated virtually in any way, but active compartmentation on database side adds an extra layer of security):
 
-1. credential store
-2. record set
-3. access tokens storage
+1. Credential store,
+2. Record set,
+3. Access token store.
 
-**Credential store** is used to retrieve public keys by user identifier. It can be as simple as a function or a table that maps public keys to user ids to fully-blown local certificate authority. 
+**Credential store**
+Credential store is a trusted source of user/service public credentials (and possible key/data store public credentials). Users use the Credential store to wrap ACKs for specific users while distributing access control policy for their data. It’s expected that other entities communicate with the credential store via authenticated channels.
 
-Hermes does not provide you with Credential Store, instead it suggests integration with any PKI you've got. In this example, PKI is read-only set of keys.
+Credential store is used for retrieving public keys by the user identifier. It can be as simple as a function or a table that maps public keys to user IDs to a fully-blown local certificate authority. 
 
-**Record set** is main data storage. Each record (document) in this record_set can be represented by the following fields:
+Hermes does not provide you with Credential Store, instead, it suggests integration with any PKI you've got. In the following example, PKI is a read-only set of keys.
+
+**Record set**
+Data store is main data storage. Each record (document) in this record_set can be represented by the following fields:
 
 1. document id
 2. block id
@@ -26,7 +30,7 @@ Hermes does not provide you with Credential Store, instead it suggests integrati
 
 > NOTE: if document id is equal to block id, we assume that block is "specific public block"
 
-**Access tokens store** is used to store cryptographic access tokens (per user and block):
+**Access token store** is used to store cryptographic access tokens (per user and block):
 
 1. block id
 2. user id
@@ -34,7 +38,7 @@ Hermes does not provide you with Credential Store, instead it suggests integrati
 4. token type (read or update)
 5. token
 
-> NOTE: Mind that user and owner are stored separately. Owner has the right to re-define any rights he previously granted to other users. 
+> NOTE: Mind that user and owner are stored separately. The owner has the right to re-define any rights he/she previously granted to other users. 
 
 
 ### Storage interfaces: 
@@ -60,7 +64,7 @@ db_status_t docs_db_update_block(docs_db_t* db, const char* doc_id, const char* 
 db_status_t docs_db_get_block(docs_db_t* db,  const char* block_id, const char* doc_id, uint8_t** block, size_t* block_length, int is_private);
 ```
 
-**credential storage** interface is defined in <hermes/users_db_interface.h>
+**credential store** interface is defined in <hermes/users_db_interface.h>
 
 ```
 users_db_t* users_db_create(const char* endpoint, const char* db_name);
@@ -69,7 +73,7 @@ db_status_t users_db_destroy(users_db_t* db);
 db_status_t users_db_get_pub_key(users_db_t* db, const char* user_id, buffer_t* res);
 ```
 
-**access tokens storage** interface is defined in <hermes/key_db_interface>
+**access token store** interface is defined in <hermes/key_db_interface>
 
 ```
 keys_db_t* keys_db_create(const char* endpoint, const char* db_name);
