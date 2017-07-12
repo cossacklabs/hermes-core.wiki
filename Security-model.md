@@ -20,6 +20,12 @@ HERMES operates in a very restrictive threat model:
 
 Some possible risks are out of the scope of HERMES, i.e. if authorized users deliberately leak sensitive information via out-of-band channels or when the basic execution environment (hardware and/or operating system) has been compromised.
 
+Trust model
+Users are trusted to properly manage the data they have access to. This means that no security solution can cope if the user publishes the data outside of the infrastructure protected by HERMES (or another security system). Also, the users are trusted to further distribute the access rights to the data they’ve obtained to other users. This means that if the user has level-A access rights, he/she may transfer these access rights of level-A or lower to another user. HERMES is able to enforce the existing access control policy, but neither can generate a new access policy or provide more restrictions than initially requested. A policy of traitor tracing has to be assigned on a higher-level system.
+
+It’s assumed that the execution environment of HERMES’ components operates properly: only HERMES software is running within the address space of each components’ process, and each instruction is handled according to the appropriate CPU manual. Also, it’s assumed that the operating system of HERMES platform is properly managed from the perspective of security: it has proper access control mechanisms and policies, it is regularly patched for security vulnerabilities, and it provides proper compartmentalization and separation of processes.
+
+
 Security guarantees
 
 1) Compromisation of a single entity from the system causes only limited damage;
