@@ -28,31 +28,74 @@ To see Hermes working, you need to:
 
 Installing: 
 ```
-apt-get ...
+apt-get install hermes-core
 ```
+(add about `sudo`)
 
 Building: 
 ```
-git clone ... 
-make ...
+git clone https://github.com/cossacklabs/hermes-core
+cd hermes-core
+make 
+(maybe sudo)make install 
 ```
 
 **Running examples**
 
 Download repository with Hermes source (you can try to build it as well!) and examples: 
 ```
-git clone ...
+git clone https://github.com/cossacklabs/hermes-core
 ```
 
 Make examples: 
 ```
-...
+make examples
 ```
 
 Run local example: 
+local example is located in `docs/examples/c/mid_hermes_ll` folder of repository
+before using this local example you need to register some "users" in Hermes. 
+To register user with id "USER" this type in command line:
 ```
-... 
-...
+cd docs/examples/c/mid_hermes_ll
+mkdir -p ./db/credential_store
+../key_pair_gen USER.priv ./db/credential_store/`echo USER | base64`
+```  
+Now to add block `file1.block` with meta "first block in HERMES" to Hermes by USER type next command:
+```
+./hermes_client_ll USER `cat USER.priv | base64` ba file1.block "first block in Hermes"
+```
+now you can see some new files in Hermes storages:
+```
+./db/data_store/ZmlsZTEuYmxvY2sK/data                - encrypted block
+./db/data_store/ZmlsZTEuYmxvY2sK/mac                 - Update TAG
+./db/data_store/ZmlsZTEuYmxvY2sK/meta                - block meta
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/r/token     - read token
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/r/owner     - read token owner
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/w/token     - update token
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/w/owner     - update token owner
+```
+other commans supported by example can be determined by next command:
+```
+docs/examples/c/hermes_client_ll --help
+using: hermes_client_ll <user id> <base64 encoded user private key> <command> <name of file for proceed> <meta> <for user>
+           <user id>                         - user identificator (need to be alwais registered in credential store)
+           <base64 encoded user private key> - base64 encoded private key of user
+           <command>                         - command to proceed, see below
+           <name of file to proceed>         - file to proceed (file name is used as block ID in hermes system)
+           <meta>                            - some file associated data that be unsecurely stored in db
+           <for user>                        - peer user identifier (need by some command)
+
+commands:
+           ba -  add <name of file for proceed> block with <meta> to Hermes system
+           br -  read <name of file for proceed> block with <meta> from Hermes system
+           bu -  update <name of file for proceed> block with <meta> in Hermes system
+           bd -  delete <name of file for proceed> block from Hermes system
+           u -   rotate <name of file for proceed> block from Hermes system
+           rgr - grant read access for <for user> to <name of file for proceed> block in Hermes system
+           rgu - grant update access for <for user> to <name of file for proceed> block in Hermes system
+           rdr - deny read access for <for user> to <name of file for proceed> block in Hermes system
+           rdu - deny update access for <for user> to <name of file for proceed> block in Hermes system
 ```
 
 Voila! 
