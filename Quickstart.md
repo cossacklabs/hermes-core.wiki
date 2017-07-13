@@ -76,6 +76,7 @@ now you can see some new files in Hermes storages:
 ./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/w/owner     - update token owner
 ```
 > ZmlsZTEuYmxvY2sK - base64 encoded string "file1.block"
+
 > VVNFUgo=         - base64 encoded string "USER"
 
 > hermes don`t have any requirements to format of user and blocks identificators. For Hermes this subjects is only array of bytes. Because of this to use them in filenames we use base4 encoding of identificators. 
