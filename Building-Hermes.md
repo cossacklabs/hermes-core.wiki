@@ -1,5 +1,3 @@
-# Building Hermes
-
 ## Requirements
 to build hermes-core some requirements need to be installed in system.
 for Debian like systems type:
