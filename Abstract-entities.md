@@ -9,8 +9,8 @@ Hermes is split between two core components:
 Storage entity must have 3 separate parts (they can be allocated virtually in any way, but active compartmentation on database side adds an extra layer of security):
 
 1. Credential store,
-2. Record set,
-3. Access token store.
+2. Data store,
+3. Keystore.
 
 **Credential store**
 Credential store is a trusted source of user/service public credentials (and possible key/data store public credentials). Users use the Credential store to wrap ACKs for specific users while distributing access control policy for their data. It’s expected that other entities communicate with the credential store via authenticated channels.
@@ -19,8 +19,8 @@ Credential store is used for retrieving public keys by the user identifier. It c
 
 Hermes does not provide you with Credential Store, instead, it suggests integration with any PKI you've got. In the following example, PKI is a read-only set of keys.
 
-**Record set**
-Data store is main data storage. Each record (document) in this record_set can be represented by the following fields:
+**Data store**
+Data store is main storage for sensitive information. Each record (e.g. document/block) in stored in appropriate recordset which can be represented by the following fields:
 
 1. document id
 2. block id
@@ -30,7 +30,7 @@ Data store is main data storage. Each record (document) in this record_set can b
 
 > NOTE: if document id is equal to block id, we assume that block is "specific public block"
 
-**Access token store** is used to store cryptographic access tokens (per user and block):
+**Keystore** is used to store access control keys or tokens (per user and block):
 
 1. block id
 2. user id
