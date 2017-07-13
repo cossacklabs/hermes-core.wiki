@@ -1,4 +1,6 @@
 # API and processes
+Hermes API is a convenient library, which exposes Hermes high-level functions to consumer applications. Internally, it is a small wrapper around Hermes core remote APIs: it serialises requests from consumer applications and forwards them to Hermes core via communication channels. Since the requests may contain sensitive data, the communication channel between Hermes API and Hermes core is encrypted and mutually authenticated using Secure Session from our Themis cryptographic library. Also because Secure Session is a stream-oriented protocol, the channel is also protected from replay attacks and request reordering.
+
 
 ## Read
 READ access – a permission for a user to read a record, decrypting it with a READ key.
