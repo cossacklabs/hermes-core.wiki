@@ -21,6 +21,7 @@ _quick guided tour on hermes-core documentation_
 * 4.1. [General plan](building-app-plan) / how to approach building Hermes-based apps
 * 4.2. [Core components: Hermes client](building-app-client) (https://github.com/cossacklabs/hermes-core/wiki/Hermes-client) (from C primitives to Python wrapper)
 * 4.3. [Core components: Hermes server](building-app-server) (https://github.com/cossacklabs/hermes-core/wiki/Hermes-client_storages_interface) (from C primitives to Python wrapper)
+* 4.4 - [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/tutorial)
 
 5. Getting really deep
 * 5.1. [What's where](file-map): define function per file (crypto/utility/infrastructure)
