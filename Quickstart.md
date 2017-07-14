@@ -2,15 +2,12 @@
 
 ## What is Hermes-core?
 
-Hermes is end-to-end encryption methodology for manipulating structured records with crypto-controlled CRUD rights.
+Hermes is an end-to-end encryption methodology for manipulating structured records with crypto-controlled CRUD rights.
 
-Hermes maps privileges,— read, write, update, delete — to cryptographic keys, in arbitrary granularity towards protected object’s structure. Hermes does that via cryptographic process, so no attack on Hermes’s execution flow can affect protected data, only lead to denial of service.
+Hermes maps privileges — read, write, update, delete — to cryptographic keys, in arbitrary granularity towards protected object’s structure. Hermes does that via cryptographic process, so no attack on Hermes’s execution flow can affect the protected data - in the worst case, it will lead to nothing worse than a denial of service.
 
-Hermes comes is a stand-alone library, which can be easily embedded into networked or local application.
-
-Hermes is a software framework that aims at simplification of building end-to-end protected data circulation systems, or at securing an existing one. Hermes has a very flexible structured data model, which makes protection of documents, database records, files, and any other data assets possible. 
-
-The protection provided by Hermes extends beyond read permission - it enables developers to implement control mechanisms that limit read, write, and update (classic CRUD set) permissions on any arbitrary chunk of protected data, including implementing arbitrary status flags (i.e. execution). It is done cryptographically, so no tampering with protected records changes their access rights. 
+Hermes is a standalone library, which can be easily embedded into a networked or local application.
+The protection provided by Hermes enables developers to implement control mechanisms that limit the classic CRUD set of permissions on any arbitrary chunk of protected data, including implementing arbitrary status flags (i.e. execution). It is done cryptographically, so no tampering with protected records changes their access rights. 
 
 When used correctly, Hermes allows slicing a single data structure (say, patient’s medical history collected from multiple hospital departments and doctors) and allowing different parties to access various parts of that data structure with different permissions. This significantly limits the attack surface and threat model on the data. 
 
@@ -18,7 +15,7 @@ What’s more important, no significant alteration of the infrastructure is nece
 
 Hermes relies on stacking several cryptographic processes (symmetric and asymmetric encryption without interactive key exchange, MACs) and managing keys/data structures/encryption scopes. It uses battle-proven cryptographic algorithms and their implementations and is built using special encryption abstraction library Themis, which allows swapping problematic crypto-primitives or even whole algorithm families without changing a line of high-level code. 
 
-Access is regulated via private keys, sharing, and permission set assignments. These procedures rely on a use of Public Key infrastructure. A bare bones version of such infrastructure can be implemented using a simple flat file storage because Hermes is aimed at integration with any data and trust sources.
+Access is regulated via private keys, sharing, and permission set assignments. These procedures rely on a use of Public Key Infrastructure. A bare-bones version of such infrastructure can be implemented using a simple flat file storage because Hermes is aimed at integration with any data and trust sources.
   
 ## Getting started
 
@@ -30,7 +27,7 @@ Installing:
 ```
 apt-get install hermes-core
 ```
-(add about `sudo`)
+> Note: Depending on your permissions, sudo might be necessary.
 
 Building: 
 ```
@@ -46,14 +43,15 @@ Download repository with Hermes source (you can try to build it as well!) and ex
 ```
 git clone https://github.com/cossacklabs/hermes-core
 ```
+> Note: Depending on your permissions, sudo might be necessary.
 
 Make examples: 
 ```
 make examples
 ```
 
-Run local example: 
-local example is located in `docs/examples/c/mid_hermes_ll` folder of repository
+Run a local example: 
+The local example can be found in `docs/examples/c/mid_hermes_ll` folder of the repository
 before using this local example you need to register some "users" in Hermes. 
 To register user with id "USER" this type in command line:
 ```
