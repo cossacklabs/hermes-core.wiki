@@ -19,7 +19,9 @@ Access is regulated via private keys, sharing, and permission set assignments. T
   
 ## Getting started
 
-To see Hermes working, you need to: 
+To see Hermes working, you need to perform the following actions.
+
+> Note: Depending on your permissions, adding sudo might be necessary! 
 
 **Install or build Hermes**
 
@@ -27,14 +29,14 @@ Installing:
 ```
 apt-get install hermes-core
 ```
-> Note: Depending on your permissions, sudo might be necessary.
+
 
 Building: 
 ```
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 make 
-(maybe sudo)make install 
+make install 
 ```
 
 **Running examples**
@@ -43,7 +45,6 @@ Download repository with Hermes source (you can try to build it as well!) and ex
 ```
 git clone https://github.com/cossacklabs/hermes-core
 ```
-> Note: Depending on your permissions, sudo might be necessary.
 
 Make examples: 
 ```
