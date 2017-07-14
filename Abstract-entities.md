@@ -44,7 +44,7 @@ Keystore is used for storing access control keys/tokens (per user and block):
 
 ### Storage interfaces: 
 
-**record set** interface is defined in <hermes/docs_db_interface.h>:
+**Record set** interface is defined in <hermes/docs_db_interface.h>:
 ```
 docs_db_t* docs_db_create(const char* endpoint, const char* db_name);
 db_status_t docs_db_destroy(docs_db_t* db);
@@ -65,7 +65,7 @@ db_status_t docs_db_update_block(docs_db_t* db, const char* doc_id, const char* 
 db_status_t docs_db_get_block(docs_db_t* db,  const char* block_id, const char* doc_id, uint8_t** block, size_t* block_length, int is_private);
 ```
 
-**credential store** interface is defined in <hermes/users_db_interface.h>
+**Credential store** interface is defined in <hermes/users_db_interface.h>
 
 ```
 users_db_t* users_db_create(const char* endpoint, const char* db_name);
@@ -74,7 +74,7 @@ db_status_t users_db_destroy(users_db_t* db);
 db_status_t users_db_get_pub_key(users_db_t* db, const char* user_id, buffer_t* res);
 ```
 
-**access token store** interface is defined in <hermes/key_db_interface>
+**Access token store** interface is defined in <hermes/key_db_interface>
 
 ```
 keys_db_t* keys_db_create(const char* endpoint, const char* db_name);
