@@ -86,7 +86,7 @@ docs/examples/c/hermes_client_low_level --help
 using: hermes_client_low_level <user id> <base64 encoded user private key> <command> <name of file for proceed> <meta> <for user>.
            <user id>                         - user identifier (user needs to be registered in Credential store);
            <base64 encoded user private key> - base64 encoded private key of the user;
-           <command>                         - displays the command to be performed by the client, see below;
+           <command>                         - executes the command to be performed by the client, see below;
            <name of file to be processed>    - filename of the file to be processed (file name is used as block ID in Hermes);
            <meta>                            - some data associated with a file that is stored in the database in plaintext;
            <for user>                        - identifier of the user for which permissions are provided/revoked from (this information is needed by some commands).
