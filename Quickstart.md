@@ -25,13 +25,13 @@ To see Hermes working, you need to perform the following actions.
 
 **Install or build Hermes**
 
-Installing: 
+*Installing:* 
 ```
 apt-get install hermes-core
 ```
 
 
-Building: 
+*Building:* 
 ```
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
@@ -41,7 +41,7 @@ make install
 
 **Running examples**
 
-Download repository with Hermes source (you can try to build it as well!) and examples: 
+Download the repository with Hermes source (you can try to build it as well!) and examples: 
 ```
 git clone https://github.com/cossacklabs/hermes-core
 ```
@@ -51,20 +51,20 @@ Make examples:
 make examples
 ```
 
-Run a local example: 
-The local example can be found in `docs/examples/c/mid_hermes_ll` folder of the repository
-before using this local example you need to register some "users" in Hermes. 
-To register user with id "USER" this type in command line:
+Running a local example: 
+The local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
+Before using this local example you need to register some "users" in Hermes. 
+To register a user with ID "USER", type this into the command line:
 ```
-cd docs/examples/c/mid_hermes_ll
+cd docs/examples/c/mid_hermes_low_level
 mkdir -p ./db/credential_store
 ../key_pair_gen USER.priv ./db/credential_store/`echo USER | base64`
 ```  
-Now to add block `file1.block` with meta "first block in HERMES" to Hermes by USER type next command:
+Now add the block `file1.block` with meta "first block in HERMES" to Hermes as a USER, using the following command:
 ```
 ./hermes_client_ll USER `cat USER.priv | base64` ba file1.block "first block in Hermes"
 ```
-now you can see some new files in Hermes storages:
+Now you can see some new files in the Hermes storages:
 ```
 ./db/data_store/ZmlsZTEuYmxvY2sK/data                - encrypted block
 ./db/data_store/ZmlsZTEuYmxvY2sK/mac                 - Update TAG
@@ -78,34 +78,33 @@ now you can see some new files in Hermes storages:
 
 > VVNFUgo=         - base64 encoded string "USER"
 
-> hermes don`t have any requirements to format of user and blocks identificators. For Hermes this subjects is only array of bytes. Because of this to use them in filenames we use base4 encoding of identificators. 
+> Note: Hermes doesn't have any requirements for the format of user and block identifiers. For Hermes, they are nothing more than an array of bytes (which are not necessarily printable). Because of this, we use base4 encoding for identifiers to use them in filenames (making those printable). 
 
-other commans supported by example can be determined by next command:
+You can find the list of all the other commands supported by the example using the following command:
 ```
-docs/examples/c/hermes_client_ll --help
-using: hermes_client_ll <user id> <base64 encoded user private key> <command> <name of file for proceed> <meta> <for user>
-           <user id>                         - user identificator (need to be alwais registered in credential store)
-           <base64 encoded user private key> - base64 encoded private key of user
-           <command>                         - command to proceed, see below
-           <name of file to proceed>         - file to proceed (file name is used as block ID in hermes system)
-           <meta>                            - some file associated data that be unsecurely stored in db
-           <for user>                        - peer user identifier (need by some command)
+docs/examples/c/hermes_client_low_level --help
+using: hermes_client_low_level <user id> <base64 encoded user private key> <command> <name of file for proceed> <meta> <for user>.
+           <user id>                         - user identifier (user needs to be registered in Credential store);
+           <base64 encoded user private key> - base64 encoded private key of the user;
+           <command>                         - displays the command to be performed by the client, see below;
+           <name of file to be processed>    - filename of the file to be processed (file name is used as block ID in Hermes);
+           <meta>                            - some data associated with a file that is stored in the database in plaintext;
+           <for user>                        - identifier of the user for which permissions are provided/revoked from (this information is needed by some commands).
 
 commands:
-           ba -  add <name of file for proceed> block with <meta> to Hermes system
-           br -  read <name of file for proceed> block with <meta> from Hermes system
-           bu -  update <name of file for proceed> block with <meta> in Hermes system
-           bd -  delete <name of file for proceed> block from Hermes system
-           u -   rotate <name of file for proceed> block from Hermes system
-           rgr - grant read access for <for user> to <name of file for proceed> block in Hermes system
-           rgu - grant update access for <for user> to <name of file for proceed> block in Hermes system
-           rdr - deny read access for <for user> to <name of file for proceed> block in Hermes system
-           rdu - deny update access for <for user> to <name of file for proceed> block in Hermes system
+           ba -  add <name of file to be processed> block with <meta> to Hermes system
+           br -  read <name of file to be processed> block with <meta> from Hermes system
+           bu -  update <name of file to be processed> block with <meta> in Hermes system
+           bd -  delete <name of file to be processed> block from Hermes system
+           u -   rotate <name of file to be processed> block from Hermes system
+           rgr - grant read access for <for user> to <name of file to be processed> block in Hermes system
+           rgu - grant update access for <for user> to <name of file to be processed> block in Hermes system
+           rdr - deny read access for <for user> to <name of file to be processed> block in Hermes system
+           rdu - deny update access for <for user> to <name of file to be processed> block in Hermes system
 ```
 
-Voila! 
-Now, as you know that it works, you can:
-- study the source code and architectural overview
-- understand how things work
-- read more in-depth overview of examples
-- simply read the docs one by one.
+Congratulations! Now that you see that Hermes is working, you can:
+- study the source code and architectural overview,
+- understand how things work,
+- read a more in-depth overview of examples,
+- simply [read the docs one by one](https://github.com/cossacklabs/hermes-core/wiki).
