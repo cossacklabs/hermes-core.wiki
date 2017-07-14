@@ -5,6 +5,7 @@ for Debian like systems type:
 $ apt-get install build-essentials openssl-dev 
 ```
 Also need to install [Themis](https://github.com/cossacklabs/themis)
+>and OpenSSL!!!!!!
 
 ## Download and install
 to build Hermes type in terminal:
