@@ -1,10 +1,6 @@
 # Hermes model
 
-Hermes acts as a database wrapper, which stores data securely, with certain specific workflow in mind. 
-It uses a typical modern data-processing model where data sets are stored in one or more (possibly remote) logical data units (databases, KV stores, files, etc.) and a role-based data-access control policy exists to grant access to specific data.
-> Here I would copy paragraphs "Overview and design goals" (partially) and "architecture" from paper:
-
-The main goal of Hermes is to enforce (cryptographically) the data access control policy and minimise the risks of a single (or subset) of the Hermes’ component being compromised. Such enforcements are achieved by:
+The main goal of Hermes is to cryptographically enforce the data access control policy and minimise the risks of a single (or subset) of the Hermes’ component being compromised. Such enforcements are achieved by:
 
 - reducing the risk of potential damage from a security breach by distributing the components of Hermes;
 - limiting/blocking the exposure to sensitive information for each component and in this way securing the perimeter of a potential security breach;
@@ -12,7 +8,7 @@ The main goal of Hermes is to enforce (cryptographically) the data access contro
 - using end-to-end encryption to protect communication channels between the components.
 
 
-Typical Hermes implementation includes the following entities:
+Typical implementations of Hermes include the following entities:
 
 1) Clients (system users/services): these are active entities in the architecture – the ones that produce or consume the data. They may be represented by real people interfacing with the system through some kind of UI or by automated external services. It’s assumed that sensitive data should be processed in plain text only within the execution environments of the system users/services.
 
@@ -21,11 +17,6 @@ Typical Hermes implementation includes the following entities:
 3) Keystore: a physical or logical unit for storing data access control keys. It implements per-record data access control policy by storing and providing record READ/UPDATE keys. Keys are never processed in plain text and the Keystore itself doesn’t have any credentials to obtain the keys’ values. Instead, for each record, the Keystore has one or more copies of READ and UPDATE keys, where each copy is wrapped (asymmetrically encrypted) with a public credential of the respective authorised user. It is assumed that UPDATE access implies READ access. The Keystore never denies key delivery to a respective user and always fetches the user’s key if it’s available. It’s expected that the user will unwrap the key using their private credentials before processing the actual data. The Keystore is populated by users upon distributing access control policy for the data they produce.
 
 4) Credential store: a trusted source of user/service public credentials (and possible Keystore / Data store public credentials). Users use Credential store to wrap ACKs for specific users while distributing access control policy for their data. It’s expected that other entities communicate with the Credential store via authenticated channels.
-
-
-
-> I think we should move this paragraph to "Usage ideas"
-A typical use-case where HERMES could be used is an online medical service where patients securely interact with the staff of the medical institution. For example, a patient would like to share a document with his/her identification data and the results of medical examinations between his/her therapist and the institution’s accountable personal. Thus, the therapist is able to read and modify all documents, while the accountable staff members are only able to read the identification data.
 
 > I would remove this paragraph or move it somewhere else, but on your opinion
 Hermes models data sets as 'documents':
