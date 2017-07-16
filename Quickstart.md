@@ -26,10 +26,42 @@ To see Hermes working, you need to perform the following actions.
 **Install or build Hermes**
 
 *Installing:* 
+
+1. Add CossackLabs’ official GPG key:
+`curl -fsSL https://pkgs.cossacklabs.com/repo.asc | sudo apt-key add -`
+
+2. Verify fingerprint:
+check that the key ID is `29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
 ```
-apt-get install hermes-core
+$ sudo apt-key fingerprint | grep -A3 C8FFFACB`
+
+pub   4096R/C8FFFACB 2017-07-14`
+      Key fingerprint = 29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
+uid                  Cossack Labs Limited <dev@cossacklabs.com>`
 ```
 
+3. Add repository
+_Variant 1_
+```sudo add-apt-repository \
+  "deb https://pkgs.cossacklabs.com/stable/debian \
+  $(lsb_release -cs) \
+  main"
+```
+
+_Variant 2_
+```echo "deb https://pkgs.cossacklabs.com/stable/debian \
+  $(lsb_release -cs) \
+  main" | \
+  sudo tee /etc/apt/sources.list.d/cossacklabs.list
+```
+
+4. Update the apt package index.
+```
+$ sudo apt-get update
+```
+
+5. Install <package_name>
+```$ sudo apt-get install hermes-core```
 
 *Building:* 
 ```
