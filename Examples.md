@@ -70,7 +70,7 @@ access granted successfully
 ```
 all commands available in client, type:
 ```
-$ docs/examples/c/hermes_client_low_level --help
+$ docs/examples/c/mid_hermes/client/client --help
 using: hermes_client_low_level <user id> <base64 encoded user private key> <command> <name of file for proceed> <meta> <for user>.
            <user id>                         - user identifier (user needs to be registered in Credential store);
            <base64 encoded user private key> - base64 encoded private key of the user;
