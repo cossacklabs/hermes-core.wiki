@@ -11,9 +11,13 @@ There are not any requirements for used storages. Hermes require three separae s
 - credential store(`include/hermes/credential_store/db.h`):
 - key store(`include/hermes/key_store/db.h`):
 
-
 02. Plan key lifecycle and trust scheme
+
+All necessary ephemeral key pairs and symmetric keys stores in memory only if it needed and securely frees after usage. The only secret, that user need to control himself is private user key. Main requirement is private key in any case must not leave client machine.
 
 03. Integrate client & server
 
+
+
 04. Implement key lifecycle scheme in client
+Key Lifecycle scheme on client is fully controled by `mid_hermes_t` instance. 
