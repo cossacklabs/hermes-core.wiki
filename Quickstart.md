@@ -27,10 +27,10 @@ To see Hermes working, you need to perform the following actions.
 
 *Installing:* 
 
-1. Add CossackLabs’ official GPG key:
+1. Add CossackLabs’ official GPG key:     
 `curl -fsSL https://pkgs.cossacklabs.com/repo.asc | sudo apt-key add -`
 
-2. Verify fingerprint:
+2. Verify fingerprint:      
 check that the key ID is `29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
 ```
 $ sudo apt-key fingerprint | grep -A3 C8FFFACB`
