@@ -1,152 +1,155 @@
 Hermes client API interface:
 
-hermes_client interface is declared in ```<hermes/hermes_client.h>```
+hermes client component called `mid_hermes_t` is declared in `<hermes/mid_hermes/mid_hermes.h>`
 
-hermes_client includes 3 objects to represent all Hermes functions as simple CRUD interface to an abstract storage:
-1. hermes_c_t - main Hermes client object used for communication with mid_hermes primitives.
-2. hermes_document_t - represents Hermes document as an array of public and private blocks with some meta data.
-3. hermes_document_block_t - represents document block - the smallest possible part of a document
+`mid_hermes_t` represent all Hermes functions as simple CRUD interface to an abstract remote storage
 
-##### hermes_c_t
+##### interface
 
-**hermes_c_create** has the following interface interface:
+(`include/hermes/mid_hermes/mid_hermes.h`):
 ```
-hermes_c_t* hermes_c_create(const char* user_id, const uint8_t* private_key, const size_t private_key_length, hermes_storages_t* storages);
-```
-Creates main Hermes client object for the specified user with a specified private_key. Public key for the user will be retrieved from Credential store. If Credential store does not have appropriate public key, ```hermes_c_create``` will return NULL.
+typedef struct mid_hermes_type mid_hermes_t;
 
-```storages``` parameter using to pass storage objects to *hermes client*. storages' objects must realize necessary interfaces: see ```<hermes/hermes_storages.h>``` for main ```storages object``` and: ```<hermes/hermes_credential_store.h>```, ```<hermes/hermes_record_set_store.h>``` and ```<hermes/hermes_access_key_store.h>``` for necessary subinterfaces of ```storages``` object.
-```storages``` object must be created before add accesible in all lifecircle of ```hermes_client``` object.
+mid_hermes_t *mid_hermes_create(
+        const uint8_t *user_id, const size_t user_id_length,
+        const uint8_t *private_key, const size_t private_key_length,
+        hm_rpc_transport_t *key_store_transport,
+        hm_rpc_transport_t *data_store_transport,
+        hm_rpc_transport_t *credential_store_transport);
 
-**hermes_c_destroy**
-```
-void hermes_c_destroy(hermes_c_t** ctx);
-```
-Destroys the main Hermes client object
+hermes_status_t mid_hermes_destroy(mid_hermes_t **mh);
 
-**hermes_c_get_documents_id_list**
-```
-int hermes_c_get_documents_id_list(hermes_c_t_* ctx, char** docs_ids);
-```
-Retrieves available document IDs from Hermes' record set. This call will return space-separated C-string with IDs of all documents, which user has a READ token for.
+hermes_status_t mid_hermes_create_block(
+        mid_hermes_t *mid_hermes,
+        uint8_t **id, size_t *id_length,
+        const uint8_t *block, const size_t block_length,
+        const uint8_t *meta, const size_t meta_length);
 
-**hermes_c_get_document**
-```
-int hermes_c_get_document(hermes_c_t_* ctx, const char* doc_id, hermes_document_t** doc);
-```
-Retrieves Hermes document from Hermes record set by its ID. The document will be retrieved only if access token storage has the necessary READ token for the current user.
+hermes_status_t mid_hermes_read_block(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t block_id_length,
+        uint8_t **block, size_t *block_length,
+        uint8_t **meta, size_t *meta_length);
 
-**hermes_c_update_document**
-```
-int hermes_c_update_document(hermes_c_t_* ctx, hermes_document_t* doc);
-```
-Update document in record set. Updating a document will initiate updating of all modified blocks in the document's hierarchy.
+hermes_status_t mid_hermes_update_block(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t block_id_length,
+        const uint8_t *block, const size_t block_length,
+        const uint8_t *meta, const size_t meta_length);
 
-**hermes_c_create_document**
-```
-int hermes_c_create_document(hermes_c_t_* ctx, hermes_document_t* doc);
-```
-Adds new document to Record set.
+hermes_status_t mid_hermes_delete_block(
+        mid_hermes_t *mid_hermes, const uint8_t *block_id, const size_t block_id_length);
 
-**hermes_c_delete_document**
-```
-int hermes_c_delete_document(hermes_c_t_* ctx, hermes_document_t* doc);
+hermes_status_t mid_hermes_rotate_block(
+        mid_hermes_t *mid_hermes, const uint8_t *block_id, const size_t block_id_length);
 
-```
-Delete the document from record_set.
+hermes_status_t mid_hermes_grant_read_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
 
-NOTE: removing the document from Record set is available only via having a correct MAC of the stored document, which can only be calculated after fully retrieving all document data from record_set. Because of this, deletion by document ID is not supported by Hermes (or needs to be wrapped in higher-level abstraction, as it is done in [Toughbase](https://www.cossacklabs.com/toughbase/).
+hermes_status_t mid_hermes_grant_update_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
 
-##### hermes_document_t
+hermes_status_t mid_hermes_deny_read_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
 
-**hermes_document_t** represents the main document structure of Hermes. Hermes document stores 2 sets of blocks - private and public:
+hermes_status_t mid_hermes_deny_update_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
+```
+To construct `mid_hermes_t` instance function `mid_hermes_create` except user id and user private key (sk) need three transport instances to credential, data and key store respectively.
 
-1. Private blocks are stored in record_set in encrypted form while public blocks are not.
-2. Public blocks inherit READ permissions from the parent document. Permissions for each private block are controlled separately. By default, a private block can only be READ, and only the document owner has update permissions.
+Typical `mid_hermes_t` instance creation looks like:
+```
+  hm_rpc_transport_t* cs_transport=server_connect(CREDENTIAL_STORE_CONNECTION_PARAMS);
+  hm_rpc_transport_t* ks_transport=server_connect(KEY_STORE_CONNECTION_PARAMS);
+  hm_rpc_transport_t* ds_transport=server_connect(DATA_STORE_CONNECTION_PARAMS);
+  mid_hermes_t* mh=NULL;
+  if(!cs_transport
+     || !ds_transport
+     || !ks_transport
+     || !(mh=mid_hermes_create(id, id_length, sk, sk_length, ks_transport, ds_transport, cs_transport))){
+    transport_destroy(&cs_transport);
+    transport_destroy(&ds_transport);
+    transport_destroy(&ks_transport);
+    return FAIL;
+  }
+  // mid_hermes_t created successfully
+```
+> CREDENTIAL_STORE_CONNECTION_PARAM, KEY_STORE_CONNECTION_PARAM, DARA_STORE_CONNECTION_PARAMS - backend specific parameters necessary for such connections initialization (in TCP/IP case these are IP and PORT).
 
-**hermes_document_t** has the following interface:
+After successfully creating `mid_hermes_t` instance each of interface method can be called. Each `mid_hermes_t` interface method represent one of hermes operation:
 
-**hermes_document_create**
+1. create block
 ```
-hermes_document_t* hermes_document_create(const char* owner_id, const char* name, const char* desc);
+hermes_status_t mid_hermes_read_block(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t block_id_length,
+        uint8_t **block, size_t *block_length,
+        uint8_t **meta, size_t *meta_length);
 ```
-Creates the main document stucture, with specified name, owner and description.
 
-**hermes_document_create_from_blob**
+2. read block
 ```
-hermes_document_t* hermes_document_create_from_blob(const uint8_t* blob, const size_t blob_length);
+hermes_status_t mid_hermes_read_block(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t block_id_length,
+        uint8_t **block, size_t *block_length,
+        uint8_t **meta, size_t *meta_length);
 ```
-Creates the main document structure from blob, previously created by ```hermes_document_to_blob``` function.
 
-**hermes_document_to_blob**
+3. update block
 ```
-int hermes_document_to_blob(hermes_document_t* doc, uint8_t** blob, size_t* blob_length);
+hermes_status_t mid_hermes_update_block(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t block_id_length,
+        const uint8_t *block, const size_t block_length,
+        const uint8_t *meta, const size_t meta_length);
 ```
-Serialises document to BLOB for storage.
 
-> NOTE: The resulting blob contains only one public block with the document`s meta data. Other blocks must be stored separately.
-
-**hermes_document_destroy**
+4. delete block
 ```
-void hermes_document_destroy(hermes_document_t** doc);
+hermes_status_t mid_hermes_delete_block(
+        mid_hermes_t *mid_hermes, 
+        const uint8_t *block_id, const size_t block_id_length);
 ```
-Destroys all the allocated data including with all the blocks of the document.
-
-**hermes_document_add_block**
+5. rotate block
 ```
-int hermes_document_add_block(hermes_document_t** doc, hermes_document_block_t* block);
+hermes_status_t mid_hermes_rotate_block(
+        mid_hermes_t *mid_hermes, 
+        const uint8_t *block_id, const size_t block_id_length);
 ```
-Adds block_to document structure.
-
-**hermes_document_update_block**
+6. grant read access
 ```
-int hermes_document_update_block(hermes_document_t** doc, hermes_document_block_t* block);
+hermes_status_t mid_hermes_grant_read_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
 ```
-Updates block in document structure by recursively writing all the changed blocks.
-
-**hermes_document_delete_block**
+7. grant update access
 ```
-int hermes_document_delete_block(hermes_document_t** doc, hermes_document_block_t* block);
+hermes_status_t mid_hermes_grant_update_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
 ```
-Updates block in document structure via document data.
-
-**hermes_document_delete_block_by_id**
+8. deny read access
 ```
-int hermes_document_delete_block_by_id(hermes_document_t** doc, const char* block_id);
+hermes_status_t mid_hermes_deny_read_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
 ```
-Deletes block from document via block_id.
-
-##### hermes_document_block_t
-
-**hermes_document_block_t** represents the smallest possible part of a Hermes document - a binary block.
-
-**hermes_document_block_t** has the following interface:
+9. deny update access
 ```
-hermes_document_block_t* hermes_document_block_create(const char* owner_id, const char* doc_id, const char* name, const uint8_t* data, const size_t data_length);
+hermes_status_t mid_hermes_deny_update_access(
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id, const size_t bloc_id_length,
+        const uint8_t *user_id, const size_t user_id_length);
 ```
-Creates document (do_id) block with the name and data.
-
-```
-hermes_document_block_t* hermes_document_block_create_from_blob(const char* user_id, const uint8_t* blob, const size_t blob_length);
-```
-Restores block from blob, previously created with hermes_document_block_to_blob.
-
-```
-void hermes_document_block_destroy(hermes_document_block_t** block);
-```
-Deallocates block object.
-
-```
-int hermes_document_block_update(hermes_document_block_t* block);
-```
-Saves block to record_set.
-
-```
-int hermes_document_block_grant_access(hermes_document_block_t* block, const char* user_id, const uint32_t rights_mask);
-```
-Grants access to the block.
-
-```
-int hermes_document_block_to_blob(hermes_document_block_t* block, uint8_t** blob, size_t* blob_length);
-```
-Serialises the block to blob.
