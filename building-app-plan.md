@@ -1,6 +1,7 @@
 # Strategy
 
 01. Understand integration points
+
 As an abstract framework, Hermes not include any communication and storage components, only interfaces. Communication and storage must be realized before using Hermes.
 
 There is only one requirement to hermes components communications - security. For this reason Hermes have, a built in wrapper, that create Themis secure session communication channel under abstract transport, that need to be realized by user. Transport can be realized by any available mechanism and must implement next interface (`include/hermes/rpc/transport.h`):
