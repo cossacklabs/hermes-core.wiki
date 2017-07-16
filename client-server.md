@@ -144,3 +144,43 @@ simple file system based key storage realization can be found in examples `docs/
 To check key store storage interfaces for Python and Go see appropriate examples (`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
 
 ## Step by step
+after implementation all necessary interfaces all Hermes components may be created by:
+
+### credential store, data store, key store
+use appropriate service helper (`include/hermes/credential_store/service.h` or `include/hermes/data_store/service.h` or `include/hermes/key_store/service.h`), like:
+```
+hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
+```
+`service` helper is realized an infinite loop of command execution. To more efficient implementation each service, need to be created in separate thread. 
+Default data/credential/key store thread implementation may look like:
+```
+void* data_store(void* arg){
+  //create previously implemented transport instance (implement include/hermes/rpc/transport.h)
+  hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
+  if(!client_transport){
+    //transport creation error
+    return NULL;
+  }
+  //create previously implemented store instance (implement include/hermes/data_store/db.h)
+  hm_ds_db_t* db=db_create();
+  if(!db){
+    //data base creation error
+    return NULL;
+  }
+  //create service instance
+  hm_data_store_service_t* service=hm_data_store_service_create(client_transport, db);
+  if(!service){
+    // service instance creation error
+    transport_destroy(&client_transport);
+    return NULL;
+  }
+  //start service loop
+  hm_data_store_service_start(service);
+  //service loop exited (by default by pressing Ctrl+C)
+  //destroy service instance
+  hm_data_store_service_destroy(&service);
+  //destroy transport instance
+  transport_destroy(&client_transport);
+  return NULL;
+}
+```  
