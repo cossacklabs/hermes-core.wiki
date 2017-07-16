@@ -20,4 +20,5 @@ All necessary ephemeral key pairs and symmetric keys stores in memory only if it
 
 
 04. Implement key lifecycle scheme in client
+
 Key Lifecycle scheme on client is fully controled by `mid_hermes_t` instance. 
