@@ -1,15 +1,19 @@
 # How to implement changes in Hermes
 
-Suppose you want to change something. In a complex project like Hermes, it isn't so easy. 
+Hermes is a complex project. Changing something in Hermes is not easy, but quite possible. The following instructions will guide you through the steps necessary to do that. 
 
-## Paper
+## Read the paper
 
-Initially, you might want to re-read the paper to understand that all functions and models are interconnected.
+Initially, you might want to re-read the scientific paper accompanying Hermes to understand that all its functions and models are interconnected.
 
-## When changing data structures, change them everywhere. 
+## When changing data structures, change them everywhere 
 
-All used in hermes data structures are point to realize current hermes architecture. Extending and changing one or more of structures need to change it implementation and implementation of component that use changed structure. In most parts hermes use object-oriented approach for component implementation. That do more simple to find and change all necessary part of hermes after changing ssome part of it.    
+All the data structures used in Hermes are aimed at implementing the current Hermes architecture.
+If you want to extend or change one or more structure, don't forget to change its implementation and the implementation of the component that uses the changed structure. In most parts of Hermes, you should use object-oriented approach for implementation of components. 
 
-## Processes can be changed discretely. 
+???That do more simple to find and change all necessary part of Hermes after changing some part of it.???    
 
-All processes in hermes is separated to different functions and primitives and can be changed independently if interface will not changed. If interface changing happens there is necessity to check and change all it using parts.
+
+## Processes can be changed discretely 
+
+All the processes in Hermes are separated into different functions and primitives and can be changed independently if the interface remains unchanged. If the interface changes, the necessity to check and change all the parts it is using will arise.
