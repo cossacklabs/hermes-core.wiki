@@ -1,22 +1,22 @@
 ## Requirements
-to build hermes-core some requirements need to be installed in system.
-for Debian like systems type:
+To build Hermes, some dependencies need to be satisfied in the system first.
+> Note: Depending on your permissions, adding sudo might be necessary!    
+
+For Debian-like systems install the following:
 ```
 $ apt-get install build-essentials openssl-dev 
 ```
-Also need to install [Themis](https://github.com/cossacklabs/themis)
->and OpenSSL!!!!!!
+You also need to install [Themis](https://github.com/cossacklabs/themis)
 
 ## Download and install
-to build Hermes type in terminal:
+To build Hermes, open the terminal and type in the following command:
 ```
 $ git clone https://github.com/cossacklabs/hermes-core
 $ cd hermes-core
 $ make
-$ (maybe sudo) make install
 ``` 
 ## Verifying Hermes
-to verify hermes build run tests:
+To verify Hermes, build and run the tests:
 ```
 $ make test 
 $ ./build/hermes-test
