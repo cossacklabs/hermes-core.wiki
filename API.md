@@ -40,9 +40,9 @@ The process of granting access practically matches the access distribution polic
 ## Revoke access
 Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the record Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
 
-# Low level API 
+# Low-level API 
 
-Apart from high-level calls, Hermes contains low-level API, which allows the developer to call parts of the process separately, for complex integration cases. It is located in ... 
+Apart from high-level calls, Hermes contains low-level API, which allows the developer to call parts of the process separately, for complex integration cases. The headers are located [here](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) and the implementations can be found [here](https://github.com/cossacklabs/hermes-core/tree/master/src/mid_hermes_ll).
 
-However, it is far from being documented and is not recommended for use without interaction with Cossack Labs engineers.
+However, the low-level API is not documented for the time being, and it is not recommended for use without interaction with Cossack Labs engineers. If you would still like to have your way with low-level API, contact us via info@cossacklabs.com. 
 
