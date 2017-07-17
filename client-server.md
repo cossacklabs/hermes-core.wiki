@@ -2,19 +2,19 @@
 
 ## Intro
 
-for now hermes-core include examples on C, Python and Go. Main Hermes application architecture require four main system components:
-1. Credential Store
-2. Data Store
-3. Credential Store
-4. Client 
+Currently, Hermes includes examples in C, Python, and Go. The main Hermes application architecture requires four main system components:
+1. Credential Store.
+2. Data Store.
+3. Keystore.
+4. Client. 
 
-Moreover, for security reasons all system components need to be physically distributed (placed on different computers).
+Moreover, for security reasons all the system components need to be physically distributed (placed on different computers).
 
 ## Architecture and design
-As an abstract framework, Hermes not include any communication and storage components, only interfaces. communication and storage must be realized before using Hermes.
+As an abstract framework, Hermes doesn't include any communication and storage components, only interfaces. Communication and storage must be implemented before using Hermes.
 
-### communication
-There is only one requirement to hermes components communications - security. For this reason Hermes have, a built in wrapper, that create Themis secure session communication channel under abstract transport, that need to be realized by user. Transport can be realized by any available mechanism and must implement next interface (`include/hermes/rpc/transport.h`):
+### Communication
+There is only one requirement towards communication between the components of Hermes - security. For this reason, Hermes has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under abstract transport that needs to be implemented by user. Transport can be implemented using any available mechanism and it must implement next following interface (`include/hermes/rpc/transport.h`):
 ```
 
 typedef uint32_t(*hm_rpc_transport_send_t)(void *transport, const uint8_t *buffer, const size_t buffer_length);
@@ -30,12 +30,16 @@ typedef struct hm_rpc_transport_type {
     void *user_data;
 } hm_rpc_transport_t;
 ```
-simple TCP/IP socket transport realization can be found in examples `docs/examples/c/mid_hermes/common/transport.h` `docs/examples/c/mid_hermes/common/transport.c`
+A simple TCP/IP socket transport implementation can be found in the following examples:
+`docs/examples/c/mid_hermes/common/transport.h`
+`docs/examples/c/mid_hermes/common/transport.c`
 
-To check transport interfaces for Python and Go see appropriate examples (`docs/examples/python/hermes_client.py` and `docs/examples/go/hermes_client.py`)
+To check transport interfaces for Python and Go, see the corresponding examples:
+- [Python example](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py),
+- [Go example](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go).
 
-### data store
-hermes have not any requirements for data store data base. Data base need to implement next interface(`include/hermes/data_store/db.h`):
+### Data store
+Hermes doen't have specific requirements for the Data store database. Such database needs to be able to implement the following interface(`include/hermes/data_store/db.h`):
 ```
 typedef uint32_t(*hm_ds_db_insert_block)(
         void* db, const uint8_t* block, const size_t block_length,
@@ -76,12 +80,14 @@ typedef struct hm_ds_db_type{
 }hm_ds_db_t;
 ```
 
-simple file system based data storage realization can be found in examples `docs/examples/c/mid_hermes/data_storage_service/db.h` `docs/examples/c/mid_hermes/data_storage_service/db.c`
+A simple filesystem-based data storage implementation can be found in examples [docs/examples/c/mid_hermes/data_store_service/db.h](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h) and [docs/examples/c/mid_hermes/data_store_service/db.c](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c).
 
-To check data store storage interfaces for Python and Go see appropriate examples (`docs/examples/python/data_store.py` and `docs/examples/go/data_store.py`)
+To check out the data store interfaces for Python and Go, see the appropriate examples:
+- [Python example](),
+- [Go example](). (`docs/examples/python/data_store.py` and `docs/examples/go/data_store.py`)
 
-### credential store
-hermes have not any requirements for credential storage data base. Data base need to implement next interface(`include/hermes/credential_store/db.h`):
+### Сredential store
+Hermes doesn't have special requirements towards Credential store database. The database needs to be able to implement the following interface - [include/hermes/credential_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h):
 ```
 
 typedef uint32_t(*hm_cs_db_get_pub_by_id_t)(void *db, const uint8_t *id, const size_t id_length, uint8_t **key, size_t *key_length);
@@ -94,12 +100,12 @@ typedef struct hm_cs_db_type {
 
 ```
 
-simple file system based credential storage realization can be found in examples `docs/examples/c/mid_hermes/credential_storage_service/db.h` `docs/examples/c/mid_hermes/credential_storage_service/db.c`
+A simple filesystem-based Credential store realization can be found in the examples `docs/examples/c/mid_hermes/credential_storage_service/db.h` `docs/examples/c/mid_hermes/credential_storage_service/db.c`
 
-To check credential store storage interfaces for Python and Go see appropriate examples (`docs/examples/python/credential_store.py` and `docs/examples/go/credential_store.py`)
+To check out the Credential store storage interfaces for Python and Go, see the corresponding examples: (`docs/examples/python/credential_store.py` and `docs/examples/go/credential_store.py`)
 
-### key store
-hermes have not any requirements for key storage data base. Data base need to implement next interface(`include/hermes/key_store/db.h`):
+### Keystore
+Hermes doesn't have special requirements towards Keystore database. The database needs to be able to implement the following interface (`include/hermes/key_store/db.h`):
 ```
 typedef uint32_t(*hm_ks_db_set_token)(
         void* db, const uint8_t* block_id, const size_t block_id_length,
@@ -139,20 +145,21 @@ typedef struct hm_ks_db_type{
 }hm_ks_db_t;
 ```
 
-simple file system based key storage realization can be found in examples `docs/examples/c/mid_hermes/key_storage_service/db.h` `docs/examples/c/mid_hermes/key_storage_service/db.c`
+A simple filesystem-based Keystorage realization can be found in the following examples: `docs/examples/c/mid_hermes/key_storage_service/db.h` `docs/examples/c/mid_hermes/key_storage_service/db.c`
 
-To check key store storage interfaces for Python and Go see appropriate examples (`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
+To check out the Keystore storage interfaces for Python and Go, see the corresponding examples:(`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
 
 ## Step by step
-after implementation all necessary interfaces all Hermes components may be created by:
+After implementing all the necessary interfaces, the Hermes components can be created using the following method.
 
-### credential store, data store, key store
-use appropriate service helper (`include/hermes/credential_store/service.h` or `include/hermes/data_store/service.h` or `include/hermes/key_store/service.h`), like:
+### Credential store, Data store, Keystore
+Use an appropriate service helper: `include/hermes/credential_store/service.h` or `include/hermes/data_store/service.h` or `include/hermes/key_store/service.h`, i.e.:
 ```
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
-`service` helper is realized an infinite loop of command execution. To more efficient implementation each service, need to be created in separate thread. 
-Default data/credential/key store thread implementation may look like:
+`service` is a helper object which launches an infinite loop after the 'start' method has been called: receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking methodm so for a more efficient implementation, each service needs to be created in a separate thread. 
+
+The default Data/Credential/Keystore thread implementation may look like this:
 ```
 void* data_store(void* arg){
   //create previously implemented transport instance (implement include/hermes/rpc/transport.h)
@@ -185,8 +192,8 @@ void* data_store(void* arg){
 }
 ```  
 
-### client
-main hermes componennt for client creation is `mid_hermes_t` with next interface (`include/hermes/mid_hermes/mid_hermes.h`):
+### Client
+The component of Hermes that is the most important for the creation of client is `mid_hermes_t` with the following interface (`include/hermes/mid_hermes/mid_hermes.h`):
 ```
 typedef struct mid_hermes_type mid_hermes_t;
 
@@ -243,9 +250,9 @@ hermes_status_t mid_hermes_deny_update_access(
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-To construct `mid_hermes_t` instance function `mid_hermes_create` except user id and user private key (sk) need three transport instances to credential, data and key store respectively.
+To construct `mid_hermes_t` instance function `mid_hermes_create`, besides a user ID and a user private key (sk), three transports instances to Credential store, Data store, and Key store are needed respectively.
 
-Typical `mid_hermes_t` instance creation looks like:
+A typical process of creation of `mid_hermes_t` instance looks like this:
 ```
   hm_rpc_transport_t* cs_transport=server_connect(CREDENTIAL_STORE_CONNECTION_PARAMS);
   hm_rpc_transport_t* ks_transport=server_connect(KEY_STORE_CONNECTION_PARAMS);
@@ -264,9 +271,9 @@ Typical `mid_hermes_t` instance creation looks like:
 ```
 > CREDENTIAL_STORE_CONNECTION_PARAM, KEY_STORE_CONNECTION_PARAM, DARA_STORE_CONNECTION_PARAMS - backend specific parameters necessary for such connections initialization (in TCP/IP case these are IP and PORT).
 
-After successfully creating `mid_hermes_t` instance each of interface method can be called. Each `mid_hermes_t` interface method represent one of hermes operation:
+After a successful creation of `mid_hermes_t` instance, each intance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
 
-1. create block
+1. CREATE block
 ```
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -275,7 +282,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-2. read block
+2. READ block
 ```
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -284,7 +291,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-3. update block
+3. UPDATE block
 ```
 hermes_status_t mid_hermes_update_block(
         mid_hermes_t *mid_hermes,
@@ -293,40 +300,40 @@ hermes_status_t mid_hermes_update_block(
         const uint8_t *meta, const size_t meta_length);
 ```
 
-4. delete block
+4. DELETE block
 ```
 hermes_status_t mid_hermes_delete_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-5. rotate block
+5. ROTATE block
 ```
 hermes_status_t mid_hermes_rotate_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-6. grant read access
+6. GRANT read access
 ```
 hermes_status_t mid_hermes_grant_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-7. grant update access
+7. GRANT update access
 ```
 hermes_status_t mid_hermes_grant_update_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-8. deny read access
+8. DENY read access
 ```
 hermes_status_t mid_hermes_deny_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-9. deny update access
+9. DENY update access
 ```
 hermes_status_t mid_hermes_deny_update_access(
         mid_hermes_t *mid_hermes,
