@@ -1,4 +1,4 @@
-This table should help you navigate Hermes sources better. 
+This table should help you navigate through the Hermes sources. 
 
 | File | object | Description |
 | -- | -- | -- |
