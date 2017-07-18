@@ -4,13 +4,13 @@
 
 Hermes doesn't include communication and storage components, only interfaces. Communication and storage must be implemented separately (through external means) before using Hermes.
 
-The only strict requirement that Hermes has towards the components for communication and storage is security (secureness).
+The only strict requirement that Hermes has towards the components for communication and storage is security.
 For this reason, Hermes has a built-in wrapper that creates [Themis](https://github.com/cossacklabs/themis) [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under an abstract transport (the transport needs to be implemented by the user). This transport can be implemented through any available mechanism, but it must implement the following interface ([include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)):
 
 Hermes requires three separate storage entities:
-- data store(`include/hermes/data_store/db.h`):
-- credential store(`include/hermes/credential_store/db.h`):
-- key store(`include/hermes/key_store/db.h`):
+- Data store(`include/hermes/data_store/db.h`):
+- Credential store(`include/hermes/credential_store/db.h`):
+- Key store(`include/hermes/key_store/db.h`):
 
 There are no special requirements towards those the storage entities.
 
