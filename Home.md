@@ -2,6 +2,8 @@ _quick guided tour on hermes-core documentation_
 
 **Hermes** – an implementation of practical data security scheme, where the maximum possible number of security guarantees are preserved even in the case when one or more parts of the system are compromised.
 
+**Hermes-core** is a proof of concept...
+
 # Getting started
 1. [Quickstart](Quickstart) (short about Hermes, getting started, use Hermes Core document as "short about Hermes")
 * 1.1 [Oh, the Places You'll Go](Usage-ideas): what's Hermes useful for.
