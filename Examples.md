@@ -154,17 +154,17 @@ To add some `file` (block) with `meta` by user `user1` to Hermes system type:
 $ ./docs/examples/go/hermes_client --id user1 --sk `cat user1.priv | base64` --commnad ba --doc file --meta meta
 block "file" added successfully
 ```
-to read `file` from Hermes system:
+To read `file` from Hermes system:
 ```
 $ ./docs/examples/go/hermes_client --id user1 --sk `cat user1.priv | base64` --commnad br --doc file
 (<file context>, meta)
 ```
-to grant read access to `file` for `user2`:
+To grant read access to `file` for `user2`:
 ```
 $ ./docs/examples/go/hermes_client --id user1 --sk `cat user1.priv | base64` --command rgr --doc file --for_user user2
 access granted successfully
 ```
-all commands available in client, type:
+To see all the commands available in client, type:
 ```
 $ docs/examples/go/hermes_client --help
 usage: hermes_client.py [-h] --id ID --sk SK --command COMMAND --doc
