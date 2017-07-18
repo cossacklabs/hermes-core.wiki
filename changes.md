@@ -9,10 +9,7 @@ Initially, you might want to re-read the scientific paper accompanying Hermes to
 ## When changing data structures, change them everywhere 
 
 All the data structures used in Hermes are aimed at implementing the current Hermes architecture.
-If you want to extend or change one or more structure, don't forget to change its implementation and the implementation of the component that uses the changed structure. In most parts of Hermes, you should use object-oriented approach for implementation of components. 
-
-???That do more simple to find and change all necessary part of Hermes after changing some part of it.???    
-Even though Hermes is written using C (not an OOP language), we try to use the OOP approach everywhere. This is why, as a rule, declaration of data structures is logically (and often also physically) located "close" to the logic that uses them. 
+If you want to extend or change one or more structure, don't forget to change its implementation and the implementation of the component that uses the changed structure. In most parts of Hermes, you should use object-oriented approach for implementation of components. Even though Hermes is written using C (not an OOP language), we try to use the OOP approach everywhere. This is why, as a rule, declaration of data structures is logically (and often also physically) located "close" to the logic that uses them. 
 
 ## Processes can be changed discretely 
 
