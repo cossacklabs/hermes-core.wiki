@@ -16,7 +16,7 @@ There are no special requirements towards those the storage entities.
 
 02. Plan out the key life cycle and the trust scheme
 
-All the necessary ephemeral key pairs and symmetric keys are only stored in memory when they are needed and are securely freed after usage. The only secret that the user needs to control him/herself is the private user key. The main requirement for the private key is that it mustn't ever leave the client machine (as in "leak outside the machine").
+All the necessary ephemeral key pairs and symmetric keys are only stored in memory when they are needed and are securely freed (replaced with zeros) after usage. The only secret that the user needs to control him/herself is the private user key. The main requirement for the private key is that it mustn't ever leave the client machine (as in "leak outside the machine").
 
 03. Integrate client & server    
 
