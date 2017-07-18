@@ -29,7 +29,7 @@ typedef struct hm_rpc_transport_type {
 } hm_rpc_transport_t;
 ```
 
-- communication     
+- Communication     
 Implementing this interface is enough for Hermes to function correctly.
 Hermes uses Themis Secure Session mechanism to create secure communication channels.
 
