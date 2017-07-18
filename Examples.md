@@ -1,27 +1,27 @@
 # Examples
 
-for now hermes-core include examples on C, Python and Go. 
-Main Hermes application architecture require four main system components:
-1. Credential Store
-2. Data Store
-3. Credential Store
-4. Client
-Moreover, for security reasons all system components need to be physically distributed (placed on different computers)
+Hermes-core currently includes examples in C, Python, and Go.     
+The main Hermes application architecture requires the four main system components:
+1. Credential Store,
+2. Data Store,
+3. Keystore,
+4. Client.
+Moreover, for security reasons, all the system components need to be physically distributed to on different computers.   
 
-examples in Hermes use file system as storage for credential store, key store and data store. As transport, examples use simple TCP/IP socket communication.
+The examples in Hermes use the file system as storage for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport.
 
-## Build examples  
-examples are placed in `docs/examples/` folder of repository, and consist of:
-1. `credential_store_service` - credential store
-2. `data_store_service` - data store
-3. `key_store_service` - key store
-4. `client` - hermes client
+## Build examples       
+The examples can be found in `docs/examples/` folder of repository, and the consist of:
+1. `credential_store_service` - Credential store
+2. `data_store_service` - Data store
+3. `key_store_service` - Keystore
+4. `client` - Hermes client.
 
-to build examples, type:
+To build the examples, type:
 ```
 make examples
 ```
-besides of building examples, this command create test database folder structure and register four test users (user1, user2, user3, user4) with private keys in files user1.priv, user2.priv, user3.priv, user4.priv respectively:
+In addition to building examples, this command creates a test database folder structure and registers four test users (user1, user2, user3, user4) with private keys in files user1.priv, user2.priv, user3.priv, user4.priv respectively:
 ```
 $ find db/
 db/
@@ -33,14 +33,14 @@ db/credential_store/dXNlcjE=
 db/credential_store/dXNlcjM=
 db/credential_store/dXNlcjQ=
 ``` 
-to generate key pair and register another user with USER_ID in test hermes credential store type:
+To generate a keypair and register another user with USER_ID in test Hermes Credential store, type:
 ```
 ./docs/examples/c/key_gen/key_pair_gen <file for private key store> ./db/credential_store/`echo -ne USER_ID | base64`
 ```
 
 ## C
 
-now start all necessary services. Type in separate terminals:
+You'll need to start all the necessary services. Type the following in separate terminals:
 ```
 $ ./docs/examples/c/credential_store_service/cs
 ```
@@ -51,7 +51,7 @@ $ ./docs/examples/c/data_store_service/ds
 $ ./docs/examples/c/key_store_service/ks
 ```
 
-Now examples are ready for use:
+Now the examples are ready to be used:
 to add some `file` (block) with `meta` by user `user1` to Hermes system type:
 ```
 $ ./docs/examples/c/mid_hermes/client/client user1 `cat user1.priv | base64` ba file meta
@@ -63,9 +63,9 @@ $ ./docs/examples/c/mid_hermes/client/client user1 `cat user1.priv | base64` br 
 <file context>
 meta
 ```
-to grant read access to `file` for `user2`:
+To grant read access to `file` to `user2`:
 ```
-$ ./docs/examples/c/mid_hermes/client/client user1 `cat user1.priv | base64` rgr file user2
+$ ./docs/examples/c/mid_hermes/client/client user1 `cat user1.priv | base64` rgr file user2     
 access granted successfully
 ```
 all commands available in client, type:
@@ -93,7 +93,7 @@ commands:
 
 ## Python
 
-To start all necessary services. Type in separate terminals:
+To start all necessary services, type the following in separate terminals:
 ```
 $ ./docs/examples/python/credential_store
 ```
@@ -104,22 +104,22 @@ $ ./docs/examples/python/data_store
 $ ./docs/examples/python/key_store
 ```
 
-To add some `file` (block) with `meta` by user `user1` to Hermes system type:
+To add some `file` (block) with `meta` by user `user1` to Hermes system, type:
 ```
 $ ./docs/examples/python/hermes_client --id user1 --sk `cat user1.priv | base64` --commnad ba --doc file --meta meta
 block "file" added successfully
 ```
-to read `file` from Hermes system:
+To read `file` from Hermes system:
 ```
 $ ./docs/examples/python/hermes_client --id user1 --sk `cat user1.priv | base64` --commnad br --doc file
 (<file context>, meta)
 ```
-to grant read access to `file` for `user2`:
+To grant read access rights to `file` for `user2`:
 ```
 $ ./docs/examples/python/hermes_client --id user1 --sk `cat user1.priv | base64` --command rgr --doc file --for_user user2
 access granted successfully
 ```
-all commands available in client, type:
+To see all commands available in client, type:
 ```
 $ docs/examples/python/hermes_client --help
 usage: hermes_client.py [-h] --id ID --sk SK --command COMMAND --doc
@@ -129,12 +129,12 @@ Hermes client example.
 
 optional arguments:
   -h, --help           show this help message and exit
-  --id ID              user identificator
+  --id ID              user identifier
   --sk SK              base64 encoded user private key)
   --command COMMAND    command [ba|br|bu|bd|rgr|rgu|rdr|rdu])
   --doc DOC_FILE_NAME  document file name
   --meta META          document meta data
-  --for_user FOR_USER  peer user identificator
+  --for_user FOR_USER  peer user identifier
 ```
 
 ## Go
