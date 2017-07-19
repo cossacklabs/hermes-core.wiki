@@ -1,21 +1,23 @@
 # Local CLI example
 
-The main Hermes client class is `mid_hermes_t` located in `include/hermes/mid_hermes/mid_hermes.t`, and We recomend to use only this class for hermes-based application. However, in some cases using of `mid_hermes_t` is not very comfortable. In this cases low level mid_hermes (include/hermes/mid_hermes_ll/...) may be more useful.
+The main Hermes client class is `mid_hermes_t` which can be found in `include/hermes/mid_hermes/mid_hermes.t` (in [mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h). We recommend using only this class forHermes applications. However, in some cases, use of `mid_hermes_t` is not very comfortable. In such cases, low-level [mid_hermes](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more useful.
 
-## low level mid_hermes
-low level interface of mid_hermes include next 4 classes:
+## Low-level mid_hermes
+The low-level interface of mid_hermes includes the following 4 classes:
 
 1. `mid_hermes_ll_block_t` - main data block type
 2. `mid_hermes_ll_buffer_t` - {data, size} type
 3. `mid_hermes_ll_user_t` - user type
 4. `mid_hermes_ll_tocken_t` - read/update token type
 
-Using of low level interface, require to control all communication and data, keys and tokens storage by user. Use it very carefully.
+The use of low-level interface requires all the communication, data, keys, and tokens storage to be controlled by the user. Use it very carefully.
 
-hermes-core repository include example of usage low level mid_hermes in `docs/examples/c/mid_hermes_low_level` directory.
+Hermes-core repository includes an example of usage for low level mid_hermes in [docs/examples/c/mid_hermes_low_level](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) directory.
 
-example not use any communication and assume that all parts of hermes are located on local machine.
-to build low level example type:
+The example doen't use any communication and assumes that all the parts of Hermes are on local machine.     
+
+To build the low-level example, type:
+
 ```
 $ cd docs/examples/c/mid_hermes_low_level
 $ make
