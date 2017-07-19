@@ -99,6 +99,66 @@ Here we are using our key generator and command it to save a private key in a fo
 
 > Note: It is important that the filename is in the correct base64 format as consequently it will be used  as as user identifier.    
 
+Now let's create another user with `user2` identifier.:
 
+```
+./docs/examples/c/key_gen/key_pair_gen  user2.priv db/credential_store/`echo -ne user2 | base64`
+```
+
+Now we need to launch all the necessary services that we have built. They can all be launched in separate console tabs:
+
+Credential store
+```
+./docs/examples/c/mid_hermes/credential_store_service/cs
+```
+
+Keystore 
+```
+./docs/examples/c/mid_hermes/key_store_service/ks
+```
+
+Data store
+```
+./docs/examples/c/mid_hermes/data_store_service/ds
+```
+
+Now all the parts of Hermes are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+
+So now let's install the Python client for Hermes:
+```
+sudo apt install python3 virtualenv
+virtualenv --python=python3 hermes_env
+source hermes_env/bin/activate
+cd pyhermes
+python setup.py install
+cd -
+```
+Our client app is ready to be used. Now this is where the fun begins. 
+Let's add some data - for example let's create a file with simple content:
+
+```
+echo "some content" > testfile
+```
+
+```
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc testfile --add --meta first-file
+
+added <.testfile> with meta <first-file>
+done
+```
+
+* `--id user1` - specifying the identifier of the user from which we are executing an operation. This ID will tell Hermes which public key to use in its operations. 
+* `--sk ../user1.priv ` - here we're specifying our private key - the user1.priv key, convert it to base64 format and pass as an argument for `sk`.
+* `--doc testfile` - indicating where to read our file from.
+* `--add` - indicating that it is a command for adding data.
+* `--meta first-file` - additional metadata that might be used by the current implementation of the Data store.
+?????????????????????????
+Now let's try to read this data:
+```
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
+
+('some content\n', 'first-file')
+done
+```
 
 
