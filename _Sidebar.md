@@ -20,7 +20,7 @@
   * [4.0. Build your own Hermes app](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app)
   * [4.1. General plan](https://github.com/cossacklabs/hermes-core/wiki/building-app-plan)
   * [4.2. Hermes client](https://github.com/cossacklabs/hermes-core/wiki/Hermes-client)
-  * [4.3. Hermes server]()
+  * [4.3. Hermes server](https://github.com/cossacklabs/hermes-core/wiki/Hermes-storages-interfaces)
 
 - **Getting really deep**
   * [What's where - navigating files](https://github.com/cossacklabs/hermes-core/wiki/file-map)
