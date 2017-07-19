@@ -1,12 +1,12 @@
 Hermes client API interface:
 
-hermes client component called `mid_hermes_t` is declared in `<hermes/mid_hermes/mid_hermes.h>`
+The client-side component of Hermes is called `mid_hermes_t` and is declared in [`<hermes/mid_hermes/mid_hermes.h>`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h).
 
-`mid_hermes_t` represent all Hermes functions as simple CRUD interface to an abstract remote storage
+`mid_hermes_t` represents all the Hermes' functions as a simple CRUD interface to an abstract remote storage.
 
-##### interface
+##### Interface
 
-(`include/hermes/mid_hermes/mid_hermes.h`):
+[`include/hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h):
 ```
 typedef struct mid_hermes_type mid_hermes_t;
 
@@ -63,9 +63,9 @@ hermes_status_t mid_hermes_deny_update_access(
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-To construct `mid_hermes_t` instance function `mid_hermes_create` except user id and user private key (sk) need three transport instances to credential, data and key store respectively.
+To construct the `mid_hermes_t` instance function `mid_hermes_create`, besides the user id and user private key (sk), three transport instances to Credential store, Data store, and Keystore are also necessary.
 
-Typical `mid_hermes_t` instance creation looks like:
+A typical process of creation for `mid_hermes_t` instance looks like this:
 ```
   hm_rpc_transport_t* cs_transport=server_connect(CREDENTIAL_STORE_CONNECTION_PARAMS);
   hm_rpc_transport_t* ks_transport=server_connect(KEY_STORE_CONNECTION_PARAMS);
@@ -82,11 +82,11 @@ Typical `mid_hermes_t` instance creation looks like:
   }
   // mid_hermes_t created successfully
 ```
-> CREDENTIAL_STORE_CONNECTION_PARAM, KEY_STORE_CONNECTION_PARAM, DARA_STORE_CONNECTION_PARAMS - backend specific parameters necessary for such connections initialization (in TCP/IP case these are IP and PORT).
+> Note: CREDENTIAL_STORE_CONNECTION_PARAM, KEY_STORE_CONNECTION_PARAM, DARA_STORE_CONNECTION_PARAMS are backend specific parameters necessary for such connections initialization (in TCP/IP case these are IP and PORT).
 
-After successfully creating `mid_hermes_t` instance each of interface method can be called. Each `mid_hermes_t` interface method represent one of hermes operation:
+After a successful creation of `mid_hermes_t` instance, each of the interface methods can be called. Each `mid_hermes_t` interface method represents one of the operations that can be performed by Hermes:
 
-1. create block
+1. Create block
 ```
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -95,7 +95,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-2. read block
+2. Read block
 ```
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -104,7 +104,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-3. update block
+3. Update block
 ```
 hermes_status_t mid_hermes_update_block(
         mid_hermes_t *mid_hermes,
@@ -113,40 +113,40 @@ hermes_status_t mid_hermes_update_block(
         const uint8_t *meta, const size_t meta_length);
 ```
 
-4. delete block
+4. Delete block
 ```
 hermes_status_t mid_hermes_delete_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-5. rotate block
+5. Rotate block
 ```
 hermes_status_t mid_hermes_rotate_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-6. grant read access
+6. Grant read access
 ```
 hermes_status_t mid_hermes_grant_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-7. grant update access
+7. Grant update access
 ```
 hermes_status_t mid_hermes_grant_update_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-8. deny read access
+8. Deny read access
 ```
 hermes_status_t mid_hermes_deny_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-9. deny update access
+9. Deny update access
 ```
 hermes_status_t mid_hermes_deny_update_access(
         mid_hermes_t *mid_hermes,
