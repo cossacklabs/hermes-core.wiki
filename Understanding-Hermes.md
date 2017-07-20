@@ -20,7 +20,7 @@ Hermes achieves these security goals by ... defining cryptographic processes for
 
 >this is an important thought we need to emphasize everywhere - how exactly is Hermes used? 
 
-By using these processes through high-level API, consumer applications can secure their data using Hermes-based access control. 
+By using these processes through high-level API and implementing certain wrappers for Hermes abstractions and ur databes/PKIs/etc., consumer applications can secure their data using Hermes-based access control. 
 
 # Hermes entities
 
