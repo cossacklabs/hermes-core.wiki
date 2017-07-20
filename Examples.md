@@ -130,10 +130,10 @@ Hermes client example.
 optional arguments:
   -h, --help           show this help message and exit
   --id ID              user identifier
-  --sk SK              base64 encoded user private key)
-  --command COMMAND    command [ba|br|bu|bd|rgr|rgu|rdr|rdu])
-  --doc DOC_FILE_NAME  document file name
-  --meta META          document meta data
+  --sk SK              base64 encoded user private key
+  --command COMMAND    command [ba|br|bu|bd|rgr|rgu|rdr|rdu]
+  --doc DOC_FILE_NAME  document filename
+  --meta META          document metadata
   --for_user FOR_USER  peer user identifier
 ```
 
