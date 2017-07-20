@@ -160,5 +160,108 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 ('some content\n', 'first-file')
 done
 ```
+The command looks the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commands the changes will most often touch the change of command type and the `--meta` parameter will be added/deleted.
+
+So now the content and the meta data we transferred before is displayed for us.
+All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in base64 format - `c29tZWZpbGU=`.
+This `ls ../db/data_store/c29tZWZpbGU=` folder will contain 3 files:
+
+```
+data
+mac
+meta
+```
+
+To check if your data is truly encrypted, you can display it using:
+```
+cat ../db/data_store/c29tZWZpbGU=/data
+```
+The output will be unprintable because the encrypted data is in binary state and you will not find the traces of initial data in it. 
+Currently, only the person who added the data can make can make changes to it. 
+But let's change the initial file and update it in Hermes:
+```
+echo "some new content" > somefile
+```
+
+Let's take another look at what is stored in Hermes:
+```
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
+
+('some content\n', 'first-file')
+```
+
+Let's now update the data while using the identifier (ID) and the key that belong to another user:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
+
+Traceback (most recent call last):
+  File "hermes_client.py", line 110, in <module>
+    mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
+hermes.error: MidHermes.delBlock error
+```
+As a result, we get an error. But now let's perform the update on behalf of the previous user - user1(who was the entity that added the data in the first place):
+
+```
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --update --meta first-file
+
+updated <somefile> with meta <first-file>
+done
+```
+
+Let's now output (display) the data to make sure it was indeed updated:
+```
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
+
+('some new content\n', 'first-file')
+```
+And let's make sure that user2 has no access to the data:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+
+Traceback (most recent call last):
+  File "hermes_client.py", line 110, in <module>
+    print(mid_hermes.getBlock(args.doc_file_name.encode()))
+hermes.error: MidHermes.getBlock error
+```
+
+As we can see - user2 indeed has no access to the data. But let's now grant READ permission to user2:
+```
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --grant_read --for_user=user2
+
+granted read access <somefile> for user <user2>
+done
+```
+
+Here we added a new argument `--for_user=user` to indicate to which user we are granting the access (READ permission in this instance). 
+So let's try and read the file using the key belonging to user2:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+
+('some new content\n', 'first-file')
+```
+
+Making sure that user2 didn't also receive the update permissions alongside with read permissions:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
+
+Traceback (most recent call last):
+  File "hermes_client.py", line 110, in <module>
+    mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
+hermes.error: MidHermes.delBlock error
+```
+Ok, we got an error so everything is functioning as intended. Now let's grant the permission to update to user2:
+```
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --grant_update --for_user=user2
+
+granted update access <somefile> for user <user2>
+done
+```
+
+
+
+
+
+
+
 
 
