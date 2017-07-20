@@ -29,3 +29,4 @@
 
 - **Tutorials**
   * [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
+  * [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
