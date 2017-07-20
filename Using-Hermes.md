@@ -1,6 +1,6 @@
 > Plan for you:
 
-01. Definition of what is Hermes, use-case driven. 
+01. Definition of what is Hermes, usage scenario driven. 
 02. To use Hermes, you need to integrate it into your application (or write your application from the ground up using Hermes). 
 03. There are 4 components to be integrated: 
 - 3 stores: these could be generic or specialized stores, for which you need to implement some "driver" and point Hermes to talk to it. 
