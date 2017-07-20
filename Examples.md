@@ -8,7 +8,7 @@ The main Hermes application architecture requires the four main system component
 4. Client.
 Moreover, for security reasons, all the system components need to be physically distributed to on different computers.   
 
-The examples in Hermes use the file system as storage for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport.
+The examples in Hermes use the file system as storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport.
 
 ## Build examples       
 The examples can be found in `docs/examples/` folder of repository, and the consist of:
