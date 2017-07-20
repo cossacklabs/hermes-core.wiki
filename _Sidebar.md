@@ -28,4 +28,4 @@
   * [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/testing-hermes)
 
 - **Tutorials**
-  * [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/tutorial)
+  * [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
