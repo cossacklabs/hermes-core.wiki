@@ -7,9 +7,9 @@ The main client components are implemented by `mid_hermes_t` class and carry out
 
 ## Server
 The server-side of Hermes is represented by Data store, Keystore, and Credential store.
-By default, the server part of Hermes шы represented by 3 independent standalone servers: Data store, Keystore, and Credential store. For more abstraction, Hermes doesn't include thread-dependent mechanisms. This is done because we assume that Hermes-bases application may be created using any modern programming language, most of which include more comfortable and portable thread control mechanisms than plain POSIX threads.
+By default, the server part of Hermes is represented by 3 physically independent standalone servers: Data store, Keystore, and Credential store. For more abstraction, Hermes doesn't include thread-dependent mechanisms. This is done because we assume that Hermes-bases application may be created using any modern programming language, most of which include more comfortable and portable thread control mechanisms than plain POSIX threads.
 
-> For security reasons, it is recommended to physically distribute Hermes server components [].   
+> For security reasons, it is recommended to physically distribute Hermes server components in space (to different machines).   
 
 ## Client-server communication
 
