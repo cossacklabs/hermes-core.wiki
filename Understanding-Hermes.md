@@ -7,8 +7,26 @@ The main goal of Hermes is to cryptographically enforce the data access control 
 - relying on strong cryptography for proper access control to sensitive information rather than on organisational operational guidelines and proper software implementation and operation;
 - using end-to-end encryption to protect communication channels between the components.
 
+# Hermes process
+
+Hermes achieves these security goals by ... defining cryptographic processes for: 
+- creating new records
+- reading records...
+...
+- giving rights
+- revoking rights
+
+... in a way, in which Hermes-generated structure can be accessed only with Hermes client with corresponding keys. 
+
+>this is an important thought we need to emphasize everywhere - how exactly is Hermes used? 
+
+By using these processes through high-level API, consumer applications can secure their data using Hermes-based access control. 
+
+# Hermes entities
 
 Typical implementations of Hermes include the following entities:
+
+0) Your application, that provides means to generate and display the data.
 
 1) Clients (system users/services): these are active entities in the architecture – the ones that produce or consume the data. They may be represented by real people interfacing with the system through some kind of UI or by automated external services. It’s assumed that sensitive data should be processed in plain text only within the execution environments of the system users/services.
 
