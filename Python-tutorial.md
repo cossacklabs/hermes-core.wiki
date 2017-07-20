@@ -256,7 +256,122 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 granted update access <somefile> for user <user2>
 done
 ```
+Let's now update and read the file:
+```
+echo "user 2 data" > somefile
+```
 
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
+
+updated <somefile> with meta <first-file>
+done
+```
+
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+('user 2 data\n', 'first-file')
+done
+```
+
+### Granting permissions to the 3rd user
+
+Let's now add user3 just as we did before with user2 to be able to grant permissions from user2 to user3:
+
+```
+cd ..
+../docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/`echo -ne user3 | base64`
+cd -
+```
+
+Granting access/permissions now:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --grant_read --for_user=user3
+
+granted read access <somefile> for user <user3>
+done
+```
+
+Let's try to read the data now as the user3:
+```
+python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --read
+
+('user 2 data\n', 'first-file')
+done
+```
+
+Making sure that user3 has no permission to perform update on the data just yet:
+```
+python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --update --meta first-file
+
+Traceback (most recent call last):
+  File "hermes_client.py", line 110, in <module>
+    mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
+hermes.error: MidHermes.delBlock error
+```
+
+Let's also revoke the read access from user3:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
+revoked read access <somefile> for user <user3>
+done
+```
+Attempting to read the data now as user3 will predictably lead to an error:
+```
+python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --read
+
+Traceback (most recent call last):
+  File "hermes_client.py", line 110, in <module>
+    print(mid_hermes.getBlock(args.doc_file_name.encode()))
+hermes.error: MidHermes.getBlock error
+```
+
+Let's now have some fun and revoke access to the data from both user3 *and* user1:
+*revoking access from user3*
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
+
+revoked read access <somefile> for user <user3>
+done
+
+*revoking access from user1, the initial data owner*
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user1
+
+revoked read access <somefile> for user <user1>
+done
+```
+
+Now only the user2 has the right to read/update/etc. for the data:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+
+('user 2 data\n', 'first-file')
+done
+```
+
+Let's elegantly finish this transfer of rights to the data by deleting the record altogether:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --delete
+
+deleted <somefile>
+done
+```
+
+And let's make sure that the data now is indeed gone - if it is, we'll see an error:
+```
+python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+
+Traceback (most recent call last):
+  File "hermes_client.py", line 110, in <module>
+    print(mid_hermes.getBlock(args.doc_file_name.encode()))
+hermes.error: MidHermes.getBlock error
+```
+
+So the data is gone, deleted by user2 who gained all the permissions.
+
+### Summary
+Summary about the tutorial. (in the process of discussion). 
 
 
 
