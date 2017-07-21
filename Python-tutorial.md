@@ -327,12 +327,14 @@ hermes.error: MidHermes.getBlock error
 ```
 
 Let's now have some fun and revoke access to the data from both user3 *and* user1:
-*revoking access from user3*
+*revoking access from user3*     
+
 ```
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
 
 revoked read access <somefile> for user <user3>
 done
+```
 
 *revoking access from user1, the initial data owner*
 ```
@@ -358,7 +360,7 @@ deleted <somefile>
 done
 ```
 
-And let's make sure that the data now is indeed gone - if it is, we'll see an error:
+And let's make sure that the data now is indeed gone - if it is, we'll see an error:    
 ```
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
 
