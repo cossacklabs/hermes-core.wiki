@@ -365,8 +365,9 @@ python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
-hermes.error: MidHermes.getBlock error
+hermes.error: MidHermes.getBlock error    
 ```
+
 
 So the data is gone, deleted by user2 who gained all the permissions.
 
@@ -374,7 +375,7 @@ So the data is gone, deleted by user2 who gained all the permissions.
 Summary about the tutorial. (in the process of discussion). 
 
 
-Similar tutorial is also available for the C language [here](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/).
+The similar tutorial is also available for the C language [here](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/).
 
 
 
