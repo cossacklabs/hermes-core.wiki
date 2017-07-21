@@ -99,7 +99,7 @@ Here we are using our key generator and command it to save a private key in a fo
 
 > Note: It is important that the filename is in the correct base64 format as consequently it will be used  as as user identifier.    
 
-Now let's create another user with `user2` identifier.:
+Now let's create another user with `user2` identifier:
 
 ```
 ./docs/examples/c/key_gen/key_pair_gen  user2.priv db/credential_store/`echo -ne user2 | base64`
@@ -133,8 +133,8 @@ cd pyhermes
 python setup.py install
 cd -
 ```
-Our client app is ready to be used. Now this is where the fun begins. 
-Let's add some data - for example let's create a file with simple content:
+Our client app is ready to be used. Now, this is where the fun begins. 
+Let's add some data - for example, let's create a file with simple content:
 
 ```
 echo "some content" > testfile
