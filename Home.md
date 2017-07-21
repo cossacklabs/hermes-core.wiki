@@ -29,7 +29,7 @@ _quick guided tour on hermes-core documentation_
 * 4.3. [Core components: Hermes server](building-app-server) (https://github.com/cossacklabs/hermes-core/wiki/Hermes-storages-interfaces) (from C primitives to Python wrapper)
 
 # Tutorials
-* 4.4 - [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
+* 4.4  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
 
 #  Getting really deep
 5. Getting really deep
