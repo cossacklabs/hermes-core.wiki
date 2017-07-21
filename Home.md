@@ -30,6 +30,7 @@ _quick guided tour on hermes-core documentation_
 
 # Tutorials
 * 4.4  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
+* 4.5  [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
 
 #  Getting really deep
 5. Getting really deep
