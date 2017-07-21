@@ -374,7 +374,7 @@ So the data is gone, deleted by user2 who gained all the permissions.
 Summary about the tutorial. (in the process of discussion). 
 
 
-
+Similar tutorial is also available for the C language [here](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/).
 
 
 
