@@ -333,4 +333,4 @@ Summary.
 Links to other tutorials. 
 
 
-
+The similar tutorial is also available for Python [here](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial).
