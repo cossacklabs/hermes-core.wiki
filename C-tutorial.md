@@ -123,4 +123,214 @@ Data store
 ```
 
 Now all the parts of Hermes are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+So now let's install the C client for Hermes:
+
+```
+cd docs/examples/c/mid_hermes/client
+make
+cd -
+```
+
+Our client app is ready to be used. Now, this is where the fun begins. 
+Let's add some data - for example, let's create a file with simple content:
+
+```
+echo "some content" > testfile
+```
+
+```
+./docs/examples/c/mid_hermes/client/client ba user1 `cat  user1.priv|base64` "somefile" "first-file"
+```
+
+The first 4 parameters for this console client always follow this order:
+
+1. The command `ba|bu|bd|rgr|rgu|rdr|rdu|u` (block add, block update, block_delete, grant read, grant update, deny read,
+deny update, rotate) (`ba` is used in the example above).
+>Maybe a smart cross-link?
+
+2. User's identifier (`user1` in the example above).
+
+3. User's private key in the base64 fprmat (`cat  user1.priv|base64` in the example above).
+
+4. The path the file that acts as a block on which all the (Hermes') operations are performed (`somefile` in the example above).
+
+Some commands also have a 5th parameter which accepts the metadata information (`first-file` in the example above).
+
+Now let's try to read this data:
+```
+./docs/examples/c/mid_hermes/client/client br user1 `cat  user1.priv|base64` "somefile"
+new content
+first-file
+```
+The command looks the same, it's only that `ba` was switched for `db` and we don't have to set the 5th metadata parameter. In all the following commands we'll most often see the change in the command type and addition/deletion of the 5-th parameter that contains metadata.
+
+So now we're seeing the content and metadata that we'd previously passed. All this data is stored in the folder that was created earlier - `ls ../db/data_store` which will contain a folder 
+
+So now the content and the meta data we transferred before is displayed for us.
+All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in base64 format - `c29tZWZpbGU=`.
+This `ls ../db/data_store/c29tZWZpbGU=` folder will contain 3 files:
+
+```
+data
+mac
+meta
+```
+
+To check if your data is truly encrypted, you can display it using:
+```
+cat ../db/data_store/c29tZWZpbGU=/data
+```
+The output will be unprintable because the encrypted data is in binary state and you will not find the traces of initial data in it. 
+Currently, only the person who added the data can make can make changes to it. 
+But let's change the initial file and update it in Hermes:
+```
+echo "some new content" > somefile
+```
+
+Let's take another look at what is stored in Hermes:
+```
+./docs/examples/c/mid_hermes/client/client br user1 `cat  user1.priv|base64` "somefile"
+new content
+first-file
+```
+
+Let's now update the data while using the identifier (ID) and the key that belong to another user:
+```
+./docs/examples/c/mid_hermes/client/client bu user2 `cat  user2.priv|base64` "somefile" "first-file"
+error: block adding error
+```
+
+As a result, we get an error. But now let's perform the update on behalf of the previous user - user1(who was the entity that added the data in the first place):
+```
+./docs/examples/c/mid_hermes/client/client bu user1 `cat  user1.priv|base64` "somefile" "first-file"
+```
+
+Let's now output (display) the data to make sure it was indeed updated:
+```
+./docs/examples/c/mid_hermes/client/client br user1 `cat  user1.priv|base64` "somefile"
+some new content
+first-file
+```
+
+And let's make sure that user2 has no access to the data:
+```
+./docs/examples/c/mid_hermes/client/client br user2 `cat  user2.priv|base64` "somefile"
+error: block getting error
+```
+As we can see - user2 indeed has no access to the data. But let's now grant READ permission to user2:
+```
+./docs/examples/c/mid_hermes/client/client rgr user1 `cat  user1.priv|base64` "somefile" "user2"
+```
+
+Here the identifier of `user2` was set as the 5th argument. 
+
+So let's try and read the file using the key belonging to user2:
+```
+./docs/examples/c/mid_hermes/client/client br user2 `cat  user2.priv|base64` "somefile"
+some new content
+first-file
+```
+
+And let's make sure that the user2 still has no permission to edit/update data:
+```
+./docs/examples/c/mid_hermes/client/client bu user2 `cat  user2.priv|base64` "somefile" "first-file"
+error: block adding error
+```
+
+But let's grant that permission now:
+```
+./docs/examples/c/mid_hermes/client/client rgu user1 `cat  user1.priv|base64` "somefile" "user2"
+```
+
+Let's edit the file, update it and read it:
+```
+echo "user 2 data" > somefile
+```
+
+```
+./docs/examples/c/mid_hermes/client/client bu user2 `cat  user2.priv|base64` "somefile" "first-file"
+```
+
+```
+./docs/examples/c/mid_hermes/client/client br user2 `cat  user2.priv|base64` "somefile"
+user 2 data
+first-file
+```
+
+And now let's add a 3rd user - `user3` just as we did earlier, to be able to grant permissions to this 3rd user using the credentials of `user2`:
+```
+./docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/`echo -ne user3 | base64`
+```
+
+So let's grant the permissions to `user3` using the permissions granted to `user2`:
+```
+./docs/examples/c/mid_hermes/client/client rgr user2 `cat  user2.priv|base64` "somefile" "user3"
+```
+
+And let's read the data now:
+>it is unclear here who reads the data
+```
+./docs/examples/c/mid_hermes/client/client br user3 `cat  user3.priv|base64` "somefile"
+user 2 data
+first-file
+```
+
+Making sure `user3` still has no permission to perform the write command:
+```
+./docs/examples/c/mid_hermes/client/client bu user3 `cat  user3.priv|base64` "somefile" "first-file"
+error: block adding error
+```
+
+Now let's revoke the right to read from `user3` (acting as `user2`):
+```
+./docs/examples/c/mid_hermes/client/client rdr user2 `cat  user2.priv|base64` "somefile" "user3"
+```
+
+Trying to perform `read` now as `user3` and getting an error as the result because the permission has been revoked:
+```
+./docs/examples/c/mid_hermes/client/client br user3 `cat  user3.priv|base64` "somefile"
+error: block getting error
+```
+
+Now let's revoke the permissions from the initial data owner - the `user1`:
+
+```
+./docs/examples/c/mid_hermes/client/client rdu user2 `cat  user2.priv|base64` "somefile" "user1"
+```
+
+Let's check if the revocation of rights was successful:
+```
+./docs/examples/c/mid_hermes/client/client bu user1 `cat  user1.priv|base64` "somefile" "first-file"
+error: block adding error
+```
+The attempt to edit (update) the data by `user1` ended with an error, which means that the revocation of rights was successful.
+
+Let's now revoke all rights to the data from the `user1`:
+```
+./docs/examples/c/mid_hermes/client/client rdr user2 `cat  user2.priv|base64` "somefile" "user1"
+```
+
+Now it is only the `user2` who has any rights to the data:
+```
+./docs/examples/c/mid_hermes/client/client br user2 `cat  user2.priv|base64` "somefile"
+user 2 data
+first-file
+```
+
+Let's end with deleting the record:
+```
+./docs/examples/c/mid_hermes/client/client bd user2 `cat  user2.priv|base64` "somefile"
+```
+
+Checking if the data was deleted:
+```
+./docs/examples/c/mid_hermes/client/client br user2 `cat  user2.priv|base64` "somefile"
+error: block getting error
+```
+The `block getting error` confirms that it's now impossible to get the block as it had been deleted.
+
+Summary.
+Links to other tutorials. 
+
+
 
