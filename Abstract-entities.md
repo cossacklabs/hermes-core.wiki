@@ -30,17 +30,21 @@ Data store is the main storage entity for sensitive information. Each record (e.
 
 > NOTE: If the document ID matches the block ID, we assume that such block is a "specific public block"
 
-**Keystore**
+**Keystore**      
 Keystore is used for storing access control keys/tokens (per user and block):
 
-1. block ID
-2. user ID
-3. owner ID 
-4. key/token type (read or update)
-5. key/token
+1. block ID - ID of the data block for which the token is designated,
+2. user ID - ID of the user for which the token is designated,
+3. owner ID - ID of the user who issued the token,
+4. key/token type (read or update) - type of the permissions granted with the token,
+5. key/token - the actual key/token.
 
-> NOTE: Remember that the user and owner are stored separately. The owner has the right to re-define any rights he/she previously granted to other users. 
+каждый токен хранится как {block-id - id блока для которого токен, user_id - id юзера для которого токен, token - сам токен, owner_id - id пользователя который выдал токен}. Чтобы токеном воспользоваться, пользователю с user_id нужен его приватный ключ и публичный ключ пользователя с owner_id
 
+> IMPORTANT: Remember that the role of an "owner" is a conditional and transient one. As long as a user possesses the access rights to some data, he/she is considered to be the "owner" of that data and has the right to re-define any rights to that data he/she previously granted to other users. 
+Once this "owner" grants somebody else the UPDATE rights to the data, such "owner" turns into a regular "user" because the new "owner" of the data can revoke the rights from him/her.
+
+Each access control key(token) is stored as a combination of separate tokens: block ID + user ID + token + owner ID. To be able to use the token, a user with the user ID needs his/her private key and a public user key with the owner ID.
 
 ### Storage interfaces: 
 
