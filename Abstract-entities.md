@@ -39,8 +39,6 @@ Keystore is used for storing access control keys/tokens (per user and block):
 4. key/token type (read or update) - type of the permissions granted with the token,
 5. key/token - the actual key/token.
 
-каждый токен хранится как {block-id - id блока для которого токен, user_id - id юзера для которого токен, token - сам токен, owner_id - id пользователя который выдал токен}. Чтобы токеном воспользоваться, пользователю с user_id нужен его приватный ключ и публичный ключ пользователя с owner_id
-
 > IMPORTANT: Remember that the role of an "owner" is a conditional and transient one. As long as a user possesses the access rights to some data, he/she is considered to be the "owner" of that data and has the right to re-define any rights to that data he/she previously granted to other users. 
 Once this "owner" grants somebody else the UPDATE rights to the data, such "owner" turns into a regular "user" because the new "owner" of the data can revoke the rights from him/her.
 
