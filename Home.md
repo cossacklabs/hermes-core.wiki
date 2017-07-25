@@ -4,7 +4,7 @@
 
 **Hermes-core** is a proof of concept for Hermes - a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
 
-# Roadmap to Hermes
+# Navigating Hermes Documentation
 
 ## Getting started
 1. [Quickstart](Quickstart) (short about Hermes, getting started, use Hermes Core document as "short about Hermes")
