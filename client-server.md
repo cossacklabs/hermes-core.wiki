@@ -2,16 +2,16 @@
 
 ## Intro
 
-Currently, Hermes includes examples in C, Python, and Go. The main Hermes application architecture requires four main system components:
-1. Credential Store.
-2. Data Store.
-3. Keystore.
-4. Client. 
+Currently, Hermes includes examples in C, Python, and Go. The Hermes application architecture requires four main system components:
+1. Credential Store: quick definition
+2. Data Store: quick definition
+3. Keystore: quick definition
+4. Client: quick definition
 
-Moreover, for security reasons all the system components need to be physically distributed (placed on different computers).
+Moreover, for security reasons all the system components need to be physically distributed (placed on different servers). KeyStore and Data Store can theoretically be situated together.
 
 ## Architecture and design
-As an abstract framework, Hermes doesn't include any communication and storage components, only interfaces. Communication and storage must be implemented before using Hermes.
+As an abstract framework, Hermes doesn't include any communication and storage components, only interfaces. Communication and storage (data store, credential store, key store) must be implemented before using Hermes.
 
 ### Communication
 There is only one requirement towards communication between the components of Hermes - security. For this reason, Hermes has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under abstract transport that needs to be implemented by user. Transport can be implemented using any available mechanism and it must implement next following interface (`include/hermes/rpc/transport.h`):
