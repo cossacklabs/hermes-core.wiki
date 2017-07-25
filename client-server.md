@@ -3,18 +3,18 @@
 ## Intro
 
 Currently, Hermes includes examples in C, Python, and Go. The Hermes application architecture requires four main system components:
-1. Credential Store: quick definition
-2. Data Store: quick definition
-3. Keystore: quick definition
-4. Client: quick definition
+1. Credential Store: a trusted source of user/service public credentials.
+2. Data Store: a physical or logical unit for storing system data.
+3. Keystore: a physical or logical unit for storing data access control keys.
+4. Client: an active entity in the architecture that produces or consumes the data.
 
-Moreover, for security reasons all the system components need to be physically distributed (placed on different servers). KeyStore and Data Store can theoretically be situated together.
+Moreover, for security reasons all the system components need to be physically distributed (placed on different servers). Keystore and Data Store can theoretically be situated together.
 
 ## Architecture and design
 As an abstract framework, Hermes doesn't include any communication and storage components, only interfaces. Communication and storage (data store, credential store, key store) must be implemented before using Hermes.
 
 ### Communication
-There is only one requirement towards communication between the components of Hermes - security. For this reason, Hermes has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under abstract transport that needs to be implemented by user. Transport can be implemented using any available mechanism and it must implement next following interface (`include/hermes/rpc/transport.h`):
+There is only one requirement towards communication between the components of Hermes - security. For this reason, Hermes has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under abstract transport that needs to be implemented by the user. Transport can be implemented using any available mechanism and it must implement next following interface (`include/hermes/rpc/transport.h`):
 ```
 
 typedef uint32_t(*hm_rpc_transport_send_t)(void *transport, const uint8_t *buffer, const size_t buffer_length);
