@@ -23,14 +23,15 @@ To see Hermes working, you need to perform the following actions.
 
 > Note: Depending on your permissions, adding sudo might be necessary! 
 
-**Install or build Hermes**
+### **Install or build Hermes**
 
-*Installing:* 
+**_Installing for Debian:_** 
 
-1. Add CossackLabs’ official GPG key:     
-`curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -`
-
-2. Verify fingerprint:      
+1. Add CossackLabs’ official GPG key:
+```     
+curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
+```
+2. Verify fingerprint:                   
 check that the key ID is `29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
 ```
 $ sudo apt-key fingerprint | grep -A3 C8FFFACB`
@@ -40,28 +41,59 @@ pub   4096R/C8FFFACB 2017-07-14`
 uid                  Cossack Labs Limited <dev@cossacklabs.com>`
 ```
 
-3. Add repository
-_Variant 1_
-```sudo add-apt-repository \
+3. Add repository     
+
+_Variant 1_    
+```
+sudo add-apt-repository \
   "deb https://pkgs.cossacklabs.com/stable/debian \
   $(lsb_release -cs) \
   main"
 ```
 
-_Variant 2_
-```echo "deb https://pkgs.cossacklabs.com/stable/debian \
+_Variant 2_    
+```
+echo "deb https://pkgs.cossacklabs.com/stable/debian \
   $(lsb_release -cs) \
   main" | \
   sudo tee /etc/apt/sources.list.d/cossacklabs.list
 ```
 
-4. Update the apt package index.
+4. Update the apt package index.     
 ```
 $ sudo apt-get update
 ```
 
 5. Install <package_name>
 ```$ sudo apt-get install hermes-core```
+
+**_Installing for CentOS:_**
+ 
+1. Add repository
+_Variant 1_
+```
+yum install -y yum-utils
+sudo yum-config-manager \
+    --add-repo \
+    https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo
+```
+
+_Variant 2_
+```
+curl -fsSL https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
+  sudo tee /etc/yum.repos.d/cossacklabs.repo
+```
+
+2. Update the yum package index
+```
+sudo yum makecache fast
+```
+
+3. Install packages
+```
+sudo yum install <hermes-core>
+```
+
 
 *Building:* 
 ```
@@ -71,7 +103,7 @@ make
 make install 
 ```
 
-**Running examples**
+### **Running examples**
 
 Download the repository with Hermes source (you can try to build it as well!) and examples: 
 ```
