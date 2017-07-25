@@ -1,6 +1,6 @@
 # Hermes model
 
-The main goal of Hermes is to cryptographically enforce the data access control policy and minimise the risks of a single (or subset) of the Hermes’ component being compromised. Such enforcements are achieved by:
+The main goal of Hermes is to cryptographically enforce the data access control policy and to minimise the risks of compromisation of a single Hermes’ component (or a subset of such components). Such enforcements are achieved by:
 
 - reducing the risk of potential damage from a security breach by distributing the components of Hermes;
 - limiting/blocking the exposure to sensitive information for each component and in this way securing the perimeter of a potential security breach;
@@ -10,17 +10,16 @@ The main goal of Hermes is to cryptographically enforce the data access control 
 # Hermes process
 
 Hermes achieves these security goals by ... defining cryptographic processes for: 
-- creating new records
-- reading records...
-...
-- giving rights
+- creating new records,
+- reading records,
+- updating records,
+- deleting records,
+- giving rights,
 - revoking rights
 
-... in a way, in which Hermes-generated structure can be accessed only with Hermes client with corresponding keys. 
+in such a way, in which Hermes-generated structure can be accessed only through a Hermes client with corresponding keys (belonging to the users that have corresponding permissions). 
 
->this is an important thought we need to emphasize everywhere - how exactly is Hermes used? 
-
-By using these processes through high-level API and implementing certain wrappers for Hermes abstractions and ur databes/PKIs/etc., consumer applications can secure their data using Hermes-based access control. 
+By using these processes through high-level API and implementing certain wrappers for Hermes abstractions and our databes/PKIs/etc., consumer applications can secure their data using Hermes-based access control. 
 
 # Hermes entities
 
