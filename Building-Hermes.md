@@ -1,5 +1,5 @@
 ## Requirements
-To build Hermes, some dependencies need to be satisfied in the system first.
+To build Hermes, some dependencies need to be installed in the system first.
 > Note: Depending on your permissions, adding sudo might be necessary!    
 
 For Debian-like systems install the following:
