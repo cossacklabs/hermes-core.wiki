@@ -168,7 +168,7 @@ commands:
 ```
 
 Congratulations! Now that you see that Hermes is working, you can:
-- study the source code and architectural overview,
+- study the source code and the architectural overview,
 - understand how things work,
-- read a more in-depth overview of examples,
-- simply [read the docs one by one](https://github.com/cossacklabs/hermes-core/wiki).
+- read a more in-depth overview of the examples,
+- simply [read all the docs one by one](https://github.com/cossacklabs/hermes-core/wiki).
