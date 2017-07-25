@@ -31,6 +31,7 @@
 ## Tutorials
 * 5.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
 * 5.2  [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
+* 5.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
 
 ##  Getting really deep
 * 6.1. [What's where](file-map): define function per file (crypto/utility/infrastructure)
