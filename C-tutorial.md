@@ -1,5 +1,4 @@
 # C Tutorial for Hermes
-(Work-in-progress note: derived from [this](https://ph.cossacklabs.com/w/hermes/c-tutorial/))
 
 In this tutorial we are going to launch storage entities for data, public and encryption keys and will save\delete\edit the data with the help of a Hermes console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
 
@@ -122,7 +121,8 @@ Data store
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
-Now all the parts of Hermes are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+Now all the parts of Hermes are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.    
+
 So now let's install the C client for Hermes:
 
 ```
@@ -146,11 +146,10 @@ The first 4 parameters for this console client always follow this order:
 
 1. The command `ba|bu|bd|rgr|rgu|rdr|rdu|u` (block add, block update, block_delete, grant read, grant update, deny read,
 deny update, rotate) (`ba` is used in the example above).
->Maybe a smart cross-link?
 
 2. User's identifier (`user1` in the example above).
 
-3. User's private key in the base64 fprmat (`cat  user1.priv|base64` in the example above).
+3. User's private key in the base64 format (`cat  user1.priv|base64` in the example above).
 
 4. The path the file that acts as a block on which all the (Hermes') operations are performed (`somefile` in the example above).
 
