@@ -1,4 +1,4 @@
-It's a bit of a stretch, but Hermes might be called a wrapper around a database where exact database-type used does not matter. We've designed Hermes to be used in a fashion where different stores (Credential store, Data store, and Keystore) can be local, remote, unified, or have intentionally different architectures. They are passed to Hermes as parameters, and if the implementation fits the interface, anything can be used for storing Hermes' data, including with ideas *as esoteric as possible usage of blockchain as a memory for Keystorage, revocation and validation.*
+Hermes might be also described as a wrapper around a database where the exact database-type used does not matter. We've designed Hermes to be used in a fashion where different stores (Credential store, Data store, and Keystore) can be local, remote, unified, or have intentionally different architectures. They are passed to Hermes as parameters, and if the implementation fits the interface, anything can be used for storing Hermes' data, including with means as esoteric as possible usage of blockchain as a memory for Keystore, revocation and validation.
 
 Each of the storage entities for hermes has its own interface: see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h), [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h), and [`<include/hermes/key_store/db.h>`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h) respectively.
 
@@ -112,10 +112,7 @@ A simple filesystem-based Keystore database realization can be found in examples
 To check key store storage interfaces for Python and Go see appropriate examples (`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
 
 ## Step by step
-After implementing all the necessary interfaces, all the Hermes components may be created by:
-
-### Credential store, Data store, Keystore
-Use an appropriate service helper ([`include/hermes/credential_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/service.h) or [`include/hermes/data_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h), or [`include/hermes/key_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)), for example:
+After implementing all the necessary interfaces, all the Hermes components may be created by an appropriate service helper ([`include/hermes/credential_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/service.h) or [`include/hermes/data_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h), or [`include/hermes/key_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)), for example:
 ```
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
