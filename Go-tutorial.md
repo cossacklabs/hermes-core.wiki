@@ -130,3 +130,16 @@ Let's add some data - for example, let's create a file with simple content:
 ```
 echo "some content" > testfile
 ```
+
+```
+go run docs/examples/go/hermes_client.go -command=ba -doc somefile -id=user1 -sk=`cat user1.priv | base64` -meta="some meta data"
+success
+```
+
+`-command=ba` - is the command that is executed. In this case `ba` stands for adding a block. This parameter accepts the following command types:
+`ba|bu|bd|rgr|rgu|rdr|rdu|brotate (block add, block update, block delete, rights grant read, rights grant update, rights deny read, rights deny update, block rotate)`      
+> Clarify!!!     
+
+- `doc somefile` - путь к файлу, данные которого считаются и добавятся в гермес
+- `id=user1` - идентификатор пользователя от имени которого будет выполняться команда
+- `-sk=cat user1.priv | base64` - передаем приватный ключ пользователя от имени которого выполняем команду.
