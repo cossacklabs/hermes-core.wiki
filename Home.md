@@ -1,9 +1,10 @@
-# **Hermes-core official documentation page**
+# **HERMES-CORE OFFICIAL DOCUMENTATION**
 
 **Hermes** is a unified key/encryption management scheme that provides a number of security guarantees through access compartmentalization and distribution of CRUD permissions to data blocks cryptographically.
 
 **Hermes-core** is a proof of concept for Hermes - a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
 
+# INDEX
 ## Getting started
 1. [Quickstart](Quickstart) (short about Hermes, getting started, use Hermes Core document as "short about Hermes")
 * 1.1 [Oh, the Places You'll Go](Usage-ideas): what's Hermes useful for.
