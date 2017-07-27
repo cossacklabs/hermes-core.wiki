@@ -192,6 +192,163 @@ go run docs/examples/go/hermes_client.go -command=update_block -doc somefile -id
 panic: MidHermes update block error
 ```
 
+As a result, we get an error. But now let's perform the update on behalf of the previous user - user1 (who was the entity that added the data in the first place):
+```
+go run docs/examples/go/hermes_client.go -command=update_block -doc somefile -id=user1 -private_key=`cat user1.priv | base64` -meta="some new meta data"
+success
+```
+
+Let's now output (display) the data to make sure it was indeed updated:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user1 -private_key=`cat user1.priv | base64`  
+some new content
+
+some new meta data
+success
+```
+
+And let's make sure that user2 has no access to the data:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64`
+panic: MidHermes read block error
+```
+
+As we can see - user2 indeed has no access to the data. But let's now grant READ permission to user2:
+```
+go run docs/examples/go/hermes_client.go -command=grant_read_access -doc somefile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2
+success
+```
+Here we added a new argument `-for_user=user` to indicate to which user we are granting the access (READ permission in this instance).
+So let's try and read the file using the key belonging to user2:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64`
+some new content
+
+some new meta data
+success
+```
+
+Making sure that user2 didn't also receive UPDATE permissions alongside with READ permissions:
+```
+go run docs/examples/go/hermes_client.go -command=update_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta"
+panic: MidHermes update block error
+```
+Ok, we got an error so everything is functioning as intended. Now let's grant the permission to update to user2:
+```
+go run docs/examples/go/hermes_client.go -command=grant_update_access -doc somefile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2
+success
+```
+
+Let's now update and read the file:
+```
+echo "user 2 data" > somefile
+```
+
+```
+go run docs/examples/go/hermes_client.go -command=update_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta"
+success
+```
+
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64`
+user 2 data
+
+some user2 meta
+success
+```
+
+Let's now add user3 just as we did before with user2 to be able to grant permissions from user2 to user3:
+```
+./docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/`echo -ne user3 | base64`
+```
+
+Granting access/permissions now from user2 to user3:
+```
+go run docs/examples/go/hermes_client.go -command=grant_read_access -doc somefile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3
+success
+```
+
+Let's try to read the data now as the user3:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user3 -private_key=`cat user3.priv | base64`
+user 2 data
+
+some user2 meta
+success
+```
+
+Making sure that user3 has no permission to perform UPDATE on the data just yet:
+```
+go run docs/examples/go/hermes_client.go -command=update_block -doc somefile -id=user3 -private_key=`cat user3.priv | base64` -meta "some user2 meta"
+panic: MidHermes update block error
+```
+
+Let's also revoke the READ access from user3:
+```
+go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc somefile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3
+success
+```
+Attempting to read the data now as user3 will predictably lead to an error:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user3 -private_key=`cat user3.priv | base64`
+panic: MidHermes read block error
+```
+Let's now (acting as user2) revoke UPDATE access from the initial data "owner" - user1:     
+```
+go run docs/examples/go/hermes_client.go -command=revoke_update_access -doc somefile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1
+success
+```
+
+Checking in:
+```
+go run docs/examples/go/hermes_client.go -command=update_block -doc somefile -id=user1 -private_key=`cat user1.priv | base64` -meta "some user2 meta"
+panic: MidHermes update block error
+```
+
+Let's now revoke all access rights from user1:
+```
+go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc somefile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1
+success
+```
+
+Now user2 is the only entity that has READ permissions:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64`user 2 data
+
+some user2 meta
+success
+```
+
+Let's elegantly finish this transfer of rights to the data by deleting the record altogether:
+```
+go run docs/examples/go/hermes_client.go -command=delete_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64`
+success
+```
+
+And let's make sure that the data now is indeed gone - if it is, we'll see an error:  
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64`
+panic: MidHermes read block error
+```
+
+So the data is gone, deleted by user2 who gained all the permissions.
+
+### Summary
+Summary about the tutorial. (in the process of discussion). 
+
+
+The similar tutorial is also available for the C language [here](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/) and Python.
+
+
+
+
+
+
+
+
+
+
+
 
 
 
