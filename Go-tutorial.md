@@ -132,14 +132,66 @@ echo "some content" > testfile
 ```
 
 ```
-go run docs/examples/go/hermes_client.go -command=ba -doc somefile -id=user1 -sk=`cat user1.priv | base64` -meta="some meta data"
+go run docs/examples/go/hermes_client.go -command=add_block -doc somefile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data"
 success
 ```
 
-`-command=ba` - is the command that is executed. In this case `ba` stands for adding a block. This parameter accepts the following command types:
-`ba|bu|bd|rgr|rgu|rdr|rdu|brotate (block add, block update, block delete, rights grant read, rights grant update, rights deny read, rights deny update, block rotate)`      
-> Clarify!!!     
+`-command=add_block` - is the command that is executed. This parameter also accepts the following command types:
+`add_block`, `read_block`, `update_block`, `delete_block`, `grant_read_access`, `grant_update_access`, `revoke_read_access`, `revoke_update_access`).
+    
 
-- `doc somefile` - путь к файлу, данные которого считаются и добавятся в гермес
-- `id=user1` - идентификатор пользователя от имени которого будет выполняться команда
-- `-sk=cat user1.priv | base64` - передаем приватный ключ пользователя от имени которого выполняем команду.
+- `doc somefile` - path to the file that will be read and adde to Hermes.
+- `id=user1` - identifier of the user on behalf of which the command will be executed.
+- `-private_key=cat user1.priv | base64` - passing the private key of the user on behalf of which the command is executed.
+
+The key is in `base64` format.
+- `-meta="some meta data"` - metadata for this block. This parameter is only used when something is added or changed in the data block.
+
+Now let's try to read this data:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data"
+some content
+
+some meta data
+success
+```
+The command remains the same, only `add_block` was changed to `read_block` and this time we don't have to set the `meta` parameter. In all the following commands the changes will most often touch the change of command type and the `--meta` parameter will be added/deleted.
+
+So now the content and the meta data we transferred before is displayed for us.
+All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in base64 format - `c29tZWZpbGU=`.
+This `ls ../db/data_store/c29tZWZpbGU=` folder will contain 3 files:
+
+```
+data
+mac
+meta
+```
+To make sure that your data is truly encrypted, you can display it using:
+```
+cat ../db/data_store/c29tZWZpbGU=/data
+```
+The output will be unprintable because the encrypted data is in binary state and you will not find the traces of initial data in it. 
+Currently, only the person who added the data can make can make changes to it. 
+But let's change the initial file and update it in Hermes:
+
+```
+echo "some new content" > somefile
+```
+
+Let's take another look at what is stored in Hermes:
+```
+go run docs/examples/go/hermes_client.go -command=read_block -doc somefile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data"
+some content
+
+some meta data
+success
+```
+Let's now try updating the data while using the identifier (ID) and the key that belong to a different user:    
+```
+go run docs/examples/go/hermes_client.go -command=update_block -doc somefile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta"
+panic: MidHermes update block error
+```
+
+
+
+
