@@ -3,7 +3,7 @@ Current Hermes implementation uses typical client-server interaction.
 
 ## Client
 The client side is represented by the users.
-The main client components are implemented by `mid_hermes_t` class and carry out all the operations necessary for the functioning of Hermes. Moreover, the `hermes-base` repository includes wrappers for implementing Hermes-based applications with Python and Go.
+The main client components are implemented by `mid_hermes_t` class and carry out all the operations necessary for the functioning of Hermes. Moreover, the `hermes-core` repository includes wrappers for implementing Hermes-based applications with Python and Go.
 
 ## Server
 The server-side of Hermes is represented by Data store, Keystore, and Credential store.
