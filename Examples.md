@@ -1,14 +1,16 @@
 # Examples
 
-Hermes-core currently includes examples in C, Python, and Go.     
+Hermes-core currently includes examples in [C](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), and [Go](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial).    
+     
 The main Hermes application architecture requires the four main system components:
-1. Credential Store,
-2. Data Store,
-3. Keystore,
-4. Client.
-Moreover, for security reasons, all the system components need to be physically distributed to on different computers.   
+1. **Credential Store**,
+2. **Data Store**,
+3. **Keystore**,
+4. **Client**.    
 
-The examples in Hermes use the file system as storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport.
+>Note: For security reasons, all the system components need to be physically distributed to on different computers.   
+
+The examples in Hermes use the file system as a storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport.
 
 ## Build examples       
 The examples can be found in `docs/examples/` folder of repository, and the consist of:
