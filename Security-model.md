@@ -1,8 +1,5 @@
 # Security model
 
-Brief outline of security model.
-
-
 Hermes cryptographically enforces the data access control policy and minimises the risks of compromisation of a single component. Such enforcements are achieved by:
 
 - reducing the risk of potential damage from a security breach by distributing the components of HERMES;
