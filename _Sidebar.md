@@ -15,7 +15,7 @@
     * [Building Hermes](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes)
     * [Building and using example apps](https://github.com/cossacklabs/hermes-core/wiki/Examples)
     * [Local](https://github.com/cossacklabs/hermes-core/wiki/example-local)
-    * [Cleint-server](https://github.com/cossacklabs/hermes-core/wiki/client-server)
+    * [Client-server](https://github.com/cossacklabs/hermes-core/wiki/client-server)
 
 - **Customising Hermes**
   * [Build your own Hermes app](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app)
