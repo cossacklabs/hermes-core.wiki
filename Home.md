@@ -6,9 +6,9 @@
 
 # INDEX
 ## Getting started
-1.1 [What is Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/What-is-Hermes-core)
-1.2 [Quickstart](Quickstart) 
-1.3 [Oh, the Places You'll Go](Usage-ideas): what's Hermes useful for.
+1.1 [What is Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/What-is-Hermes-core)      
+1.2 [Quickstart](Quickstart)       
+1.3 [Oh, the Places You'll Go](Usage-ideas): what's Hermes useful for.     
 
 ## Understanding Hermes
 2. [Understanding Hermes](Understanding-Hermes) (existing document, rewrite/enhance):
