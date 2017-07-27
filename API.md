@@ -15,7 +15,7 @@ It’s assumed that the system user/service is in the possession of the private 
 - downloads and unwraps READ key EU(KR) from the associated Keystore;
 - downloads and decrypts the encrypted record EKR(R) from the recordset.
 
-The system user/service does not download (nor is permitted to download) the record’s UT, which is considered to be a secret information with respect to the user with READ access
+The system user/service does not download (nor is permitted to download) the record’s UT, which is considered to be a secret information with respect to the user with READ access.
 
 ## Update
 It’s assumed that the system user/service ejected private part of its credential before performing the UPDATE. To UPDATE a record system, the user/service performs the following operations:
@@ -28,14 +28,14 @@ It’s assumed that the system user/service ejected private part of its credenti
 - encrypts the updated data with READ key EKR(Rupd);
 - uploads UT, EKR(Rupd), UTupd to the recordset.
 
-Upon receiving the above-mentioned data, a recordset will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT == UTold. If the equation holds, the data store will overwrite the record with the received EKR(Rupd), UTupd. This way the recordset never processes the records in plain text.
+Upon receiving the abovementioned data, a recordset will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT == UTold. If the equation holds, the data store will overwrite the record with the received EKR(Rupd), UTupd. This way the recordset never processes the records in plain text.
 
 
 ## Delete
 Deleting records is a particular simplified case of record UPDATE, where Rupd == NULL, so there is no need for the updater to calculate and send EKR(Rupd).
 
 ## Grant access
-The process of granting access practically matches the access distribution policy diagram above.r
+The process of granting access practically matches the access distribution policy diagram above.
 
 ## Revoke access
 Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the record Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
