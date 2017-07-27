@@ -1,5 +1,6 @@
 **[Home](https://github.com/cossacklabs/hermes-core/wiki)**
-- **Getting started**
+- **Getting started**    
+    * [what is Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/What-is-Hermes-core)
     * [Quickstart](https://github.com/cossacklabs/hermes-core/wiki/Quickstart)    
     * [Oh, the Places You'll Go](https://github.com/cossacklabs/hermes-core/wiki/Usage-ideas)    
 - **Understanding Hermes**
