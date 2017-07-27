@@ -1,5 +1,4 @@
 # Python Tutorial for Hermes
-(Work-in-progress note: derived from [this](https://ph.cossacklabs.com/w/hermes/python-tutorial/))
 
 In this tutorial we are going to launch storage entities for data, public and encryption keys and will save\delete\edit the data with the help of a Hermes console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
 
@@ -199,7 +198,7 @@ Traceback (most recent call last):
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
 hermes.error: MidHermes.delBlock error
 ```
-As a result, we get an error. But now let's perform the update on behalf of the previous user - user1(who was the entity that added the data in the first place):
+As a result, we get an error. But now let's perform the update on behalf of the previous user - user1 (who was the entity that added the data in the first place):
 
 ```
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --update --meta first-file
@@ -274,8 +273,6 @@ python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc
 done
 ```
 
-### Granting permissions to the 3rd user
-
 Let's now add user3 just as we did before with user2 to be able to grant permissions from user2 to user3:
 
 ```
@@ -284,7 +281,7 @@ cd ..
 cd -
 ```
 
-Granting access/permissions now:
+Granting access/permissions now from user2 to user3:
 ```
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --grant_read --for_user=user3
 
@@ -300,7 +297,7 @@ python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc
 done
 ```
 
-Making sure that user3 has no permission to perform update on the data just yet:
+Making sure that user3 has no permission to perform UPDATE on the data just yet:
 ```
 python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --update --meta first-file
 
