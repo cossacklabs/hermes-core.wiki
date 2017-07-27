@@ -1,4 +1,4 @@
-# Python Tutorial for Hermes
+# Python tutorial for Hermes
 
 In this tutorial we are going to launch storage entities for data, public and encryption keys and will save\delete\edit the data with the help of a Hermes console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
 
