@@ -152,7 +152,7 @@ done
 * `--doc testfile` - indicating where to read our file from.
 * `--add` - indicating that it is a command for adding data.
 * `--meta first-file` - additional metadata that might be used by the current implementation of the Data store.
-?????????????????????????
+
 Now let's try to read this data:
 ```
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
@@ -160,7 +160,7 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 ('some content\n', 'first-file')
 done
 ```
-The command looks the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commands the changes will most often touch the change of command type and the `--meta` parameter will be added/deleted.
+The command remains the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commands the changes will most often touch the change of command type and the `--meta` parameter will be added/deleted.
 
 So now the content and the meta data we transferred before is displayed for us.
 All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in base64 format - `c29tZWZpbGU=`.
@@ -172,7 +172,7 @@ mac
 meta
 ```
 
-To check if your data is truly encrypted, you can display it using:
+To make sure that your data is truly encrypted, you can display it using:
 ```
 cat ../db/data_store/c29tZWZpbGU=/data
 ```
@@ -190,7 +190,7 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 ('some content\n', 'first-file')
 ```
 
-Let's now update the data while using the identifier (ID) and the key that belong to another user:
+Let's now try updating the data while using the identifier (ID) and the key that belong to a different user:
 ```
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
 
