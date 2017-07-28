@@ -1,5 +1,7 @@
 # Hermes model
 
+What is Hermes? It is library to build on. Hermes provides high-level API to perform typical operations with the data. 
+
 The main goal of Hermes is to cryptographically enforce the data access control policy and to minimise the risks of compromisation of a single Hermes’ component (or a subset of such components). Such enforcements are achieved by:
 
 - reducing the risk of potential damage from a security breach by distributing the components of Hermes;
