@@ -37,5 +37,5 @@
 
 ##  Getting really deep
 * 6.1. [What's where](file-map)(crypto/utility/infrastructure)
-* 6.2. [How to change something in Hermes](changes)
+* 6.2. [How to change something in Hermes](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes)
 * 6.3. [Industrial tests](testing-hermes)
