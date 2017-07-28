@@ -25,7 +25,7 @@
 
 - **Getting really deep**
   * [What's where - navigating files](https://github.com/cossacklabs/hermes-core/wiki/file-map)
-  * [Changing Hermes](https://github.com/cossacklabs/hermes-core/wiki/changes)
+  * [Changing Hermes](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes)
   * [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/testing-hermes)
 
 - **Tutorials**
