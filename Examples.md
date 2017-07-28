@@ -1,6 +1,6 @@
 # Examples
 
-Hermes-core currently includes examples in C, Python, and Go (see also tutorials for [C](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), and [Go](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)).    
+Hermes-core currently includes examples in C, Python, and Go.     
      
 The main Hermes application architecture requires the four main system components:
 1. **Credential Store**,
