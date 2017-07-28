@@ -2,33 +2,33 @@
 
 **Hermes** is a unified key/encryption management scheme that provides a number of security guarantees through access compartmentalization and distribution of CRUD permissions to data blocks cryptographically.
 
-**Hermes-core** is a proof of concept for Hermes - a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
+**Hermes-core** is a proof of concept for Hermes – a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
 
 # INDEX
 ## Getting started
 * 1.1 [What is Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/What-is-Hermes-core)      
 * 1.2 [Quickstart](Quickstart)       
-* 1.3 [Oh, the Places You'll Go](Usage-ideas): what's Hermes useful for.     
+* 1.3 [Oh, the Places You'll Go](Usage-ideas): What's Hermes useful for.     
 
 ## Understanding Hermes
-2. [Understanding Hermes](Understanding-Hermes) (existing document, rewrite/enhance):
+2. [Understanding Hermes](Understanding-Hermes)
 * 2.1. [Abstract entities](Abstract-entities): Roles, records, backends, etc.
-* 2.2. [Hermes components architecture](Components): what serves which purpose
-* 2.3. [API](API): Hermes processes and API description
-* 2.4. [Hermes security model](Security-model) (brief extract from paper)
+* 2.2. [Hermes components architecture](Components): what serves which purpose.
+* 2.3. [API](API): Hermes processes and API description.
+* 2.4. [Hermes security model](Security-model)
 
 ## Using Hermes
 3. [Using Hermes](Using-Hermes)
-* 3.1. [Building Hermes](Building-Hermes), building and verifying dependencies
+* 3.1. [Building Hermes](Building-Hermes), building and verifying dependencies.
 * 3.2. Building and using [example](Examples) apps: 
   * 3.2.1. [Local](example-local)
   * 3.2.2. [Client-server](client-server)
 
 ## Customising Hermes
-4. How to [build your own](building-your-own-app) Hermes-based application? 
-* 4.1. [General plan](building-app-plan) / how to approach building Hermes-based apps
-* 4.2. [Core components: Hermes client](building-app-client) (from C primitives to Python wrapper)
-* 4.3. [Core components: Hermes server](building-app-server) (https://github.com/cossacklabs/hermes-core/wiki/Hermes-storage-interfaces) (from C primitives to Python wrapper)
+4. How to [build your own](building-your-own-app) Hermes-based application. 
+* 4.1. [General plan](building-app-plan) / How to approach building Hermes-based apps
+* 4.2. [Core components: Hermes client](building-app-client) (from C primitives to a Python wrapper)
+* 4.3. [Core components: Hermes server](building-app-server) (https://github.com/cossacklabs/hermes-core/wiki/Hermes-storage-interfaces) (from C primitives to a Python wrapper)
 
 ## Tutorials
 * 5.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
@@ -36,6 +36,6 @@
 * 5.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
 
 ##  Getting really deep
-* 6.1. [What's where](file-map): define function per file (crypto/utility/infrastructure)
+* 6.1. [What's where](file-map)(crypto/utility/infrastructure)
 * 6.2. [How to change something in Hermes](changes)
 * 6.3. [Industrial tests](testing-hermes)
