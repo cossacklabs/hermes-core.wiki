@@ -21,7 +21,7 @@
 3. [Using Hermes](Using-Hermes)
 * 3.1. [Building Hermes](Building-Hermes), building and verifying dependencies.
 * 3.2. Building and using [example](Examples) apps: 
-  * 3.2.1. [Local](example-local)
+  * 3.2.1. [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example): Low-level all-in-one approach.
   * 3.2.2. [Client-server](client-server)
 
 ## Customising Hermes
