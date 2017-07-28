@@ -1,6 +1,6 @@
 # Strategy
 
-## 01. Understand integration points
+**01. Understand integration points**
 
 Hermes doesn't include communication and storage components, only interfaces. Communication and storage must be implemented separately (through external means) before using Hermes.
 
@@ -14,13 +14,12 @@ Hermes requires three separate storage entities:
 
 There are no special requirements towards those the storage entities.
 
-## 02. Plan out the key life cycle and the trust scheme
+**02. Plan out the key life cycle and the trust scheme**
 
 All the necessary ephemeral key pairs and symmetric keys are only stored in memory when they are needed and are securely zero-filled (replaced with zeros) after usage. The only secret that the user needs to control him/herself is the private user key. The main requirement for the private key is that it mustn't ever leave the client machine (as in "leak outside the machine").
 
-## 03. Integrate Client & Server    
+**03. Integrate Client & Server**       
 
-
-04. Implement key lifecycle scheme in Client    
+**04. Implement key lifecycle scheme in Client**      
 
 The Key Lifecycle scheme on the Client is fully controlled by `mid_hermes_t` instance. 
