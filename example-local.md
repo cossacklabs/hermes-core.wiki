@@ -1,6 +1,6 @@
 # Local CLI example
 
-The main Hermes client class is `mid_hermes_t` which can be found in `include/hermes/mid_hermes/mid_hermes.t` (in [mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h). We recommend using only this class for Hermes applications. However, in some cases, the use of `mid_hermes_t` is not very comfortable. In such cases, low-level [mid_hermes](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more useful.
+The main Hermes client class is `mid_hermes_t` which can be found in `include/hermes/mid_hermes/mid_hermes.t` (in [mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)). We recommend using only this class for Hermes applications. However, in some cases, the use of `mid_hermes_t` is not very comfortable. In such cases, low-level [mid_hermes](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more useful.
 
 ## Low-level mid_hermes
 The low-level interface of mid_hermes includes the following 4 classes:
