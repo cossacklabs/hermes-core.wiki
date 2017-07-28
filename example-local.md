@@ -1,4 +1,6 @@
-# Local CLI example
+# Local CLI example   
+
+This is an example of using low-level functions of Hermes in order to implement all of Hermes’ server parts (Data store, Credential store, and Keystore) through a single app, which also serves as the Client entity.    
 
 The main Hermes client class is `mid_hermes_t` which can be found in `include/hermes/mid_hermes/mid_hermes.t` (in [mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)). We recommend using only this class for Hermes applications. However, in some cases, the use of `mid_hermes_t` is not very comfortable. In such cases, low-level [mid_hermes](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more useful.
 
@@ -12,9 +14,9 @@ The low-level interface of mid_hermes includes the following 4 classes:
 
 The use of low-level interface requires all the communication, data, keys, and tokens storage to be controlled by the user. Use it very carefully.
 
-Hermes-core repository includes an example of usage for low level mid_hermes in [docs/examples/c/mid_hermes_low_level](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) directory.
+Hermes-core repository includes an example of usage for low-level mid_hermes in [docs/examples/c/mid_hermes_low_level](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) directory.
 
-The example doesn't use any communication and assumes that all the parts of Hermes are on local machine.     
+The example doesn't use any communication and assumes that all of the parts of Hermes are on a local machine.     
 
 To build the low-level example, type:
 
