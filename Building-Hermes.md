@@ -22,8 +22,58 @@ $ make
 ## Verifying Hermes
 To verify Hermes, build and run the tests:
 ```
-$ make test 
-$ ./build/hermes-test
-...
+$ make test
+$ make check
+build/tests/rpc_test
+```
+You're going to see a similar output on success:
+```
+== Entering suite #1, "rpc test" ==
+
+--> 3 check(s), 3 ok, 0 failed (0.00%)
+
+==> 3 check(s) in 1 suite(s) finished after 0.00 second(s),
+    3 succeeded, 0 failed (0.00%)
+
+[SUCCESS]
+
+build/tests/credential_store_test
+== Entering suite #1, "credential_store test" ==
+
+--> 97 check(s), 97 ok, 0 failed (0.00%)
+
+==> 97 check(s) in 1 suite(s) finished after 1.00 second(s),
+    97 succeeded, 0 failed (0.00%)
+
+[SUCCESS]
+
+build/tests/data_store_test
+== Entering suite #1, "data_store test" ==
+
+--> 28 check(s), 28 ok, 0 failed (0.00%)
+
+==> 28 check(s) in 1 suite(s) finished after 1.00 second(s),
+    28 succeeded, 0 failed (0.00%)
+
+[SUCCESS]
+
+build/tests/key_store_test
+== Entering suite #1, "key_store test" ==
+
+--> 26 check(s), 26 ok, 0 failed (0.00%)
+
+==> 26 check(s) in 1 suite(s) finished after 1.00 second(s),
+    26 succeeded, 0 failed (0.00%)
+
+[SUCCESS]
+
+build/tests/client_test
+== Entering suite #1, "client test" ==
+
+--> 93 check(s), 93 ok, 0 failed (0.00%)
+
+==> 93 check(s) in 1 suite(s) finished after 1.00 second(s),
+    93 succeeded, 0 failed (0.00%)
+
 [SUCCESS]
 ```
