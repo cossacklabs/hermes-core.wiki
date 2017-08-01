@@ -1,9 +1,9 @@
 # Component architecture
-Current Hermes implementation uses typical client-server interaction.
+The current Hermes implementation uses typical client-server interaction.
 
 ## Client
 The client side is represented by the users.
-The main client components are implemented by `mid_hermes_t` class and carry out all the operations necessary for the functioning of Hermes. Moreover, the `hermes-core` repository includes wrappers for implementing Hermes-based applications with Python and Go.
+The main client-side components are implemented by `mid_hermes_t` class (can be found in [mid_hermes/mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/a1abea3bd18e4c211c161c25291e3b05028667c3/include/hermes/mid_hermes/mid_hermes.h#L31) and [mid_hermes/client/hermes_client.c](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c#L81)) and carry out all the operations necessary for the functioning of Hermes. Moreover, the `hermes-core` repository includes wrappers for implementing Hermes-based applications with Python and Go.
 
 ## Server
 The server-side of Hermes is represented by Data store, Keystore, and Credential store.
@@ -13,7 +13,7 @@ By default, the server part of Hermes is represented by 3 physically independent
 
 ## Client-server communication
 
-For the reasons of abstraction Hermes doesn't include predefined communication mechanisms. Instead, Hermes includes an interface `hm_rpc_transport_t` (`include/hermes/rpc/transport.h`) which includes tje following function definitions:
+For the reasons of abstraction Hermes doesn't include predefined communication mechanisms. Instead, Hermes includes an interface `hm_rpc_transport_t` (`[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c)`) which includes tje following function definitions:
 ```
 typedef uint32_t(*hm_rpc_transport_send_t)(void *transport, const uint8_t *buffer, const size_t buffer_length);
 
