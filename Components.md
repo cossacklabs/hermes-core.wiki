@@ -13,7 +13,7 @@ By default, the server part of Hermes is represented by 3 physically independent
 
 ## Client-server communication
 
-For the reasons of abstraction Hermes doesn't include predefined communication mechanisms. Instead, Hermes includes an interface `hm_rpc_transport_t` (`[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c)`) which includes tje following function definitions:
+For the reasons of abstraction Hermes doesn't include predefined communication mechanisms. Instead, Hermes includes an interface `hm_rpc_transport_t` (see [`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c)) which includes the following function definitions:
 ```
 typedef uint32_t(*hm_rpc_transport_send_t)(void *transport, const uint8_t *buffer, const size_t buffer_length);
 
@@ -30,8 +30,8 @@ typedef struct hm_rpc_transport_type {
 ```
 
 - Communication     
-Implementing this interface is enough for Hermes to function correctly.
-Hermes uses Themis Secure Session mechanism to create secure communication channels.
+Implementing this interface is enough for Hermes-core to function correctly.
+Hermes-core uses Themis Secure Session mechanism to create secure communication channels.
 
-- RPC     
-For abstraction and simplicity, all the components of Hermes use internal remote procedure call protocol.
+- Remote Procedure Call     
+For abstraction and simplicity, all the components of Hermes-core use internal remote procedure call protocol.
