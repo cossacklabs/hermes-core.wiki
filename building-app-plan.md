@@ -37,8 +37,7 @@ A typical usage of helper objects looks like this:
   hm_credential_store_service_destroy(&service);
 ```
 
-For implementing the client side, Hermes-core provides an object `mid_hermes_t`, which provides an interface that includes all the necessary functions. You can see an example implementation of `mid_hermes_t` in [docs/examples/c/mid_hermes/client/hermes_client.c](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c#L81)
-
 **04. Implement key lifecycle scheme in Client.**      
 
-The Key Lifecycle scheme on the Client is fully controlled by `mid_hermes_t` instance. 
+For implementing the client side, Hermes-core provides an object `mid_hermes_t`, which provides an interface that includes all the necessary functions. You can see an example implementation of `mid_hermes_t` in [docs/examples/c/mid_hermes/client/hermes_client.c](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c).
+The Key Lifecycle scheme on the Client is fully controlled by the `mid_hermes_t` instance. 
