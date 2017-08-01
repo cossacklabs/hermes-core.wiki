@@ -20,7 +20,7 @@ Credential store is used for retrieving public keys by the user identifier (user
 Hermes does not provide you with Credential store, instead, it suggests integrating with any PKI you've got. In the example that follows on the page below, PKI is a read-only set of keys.
 
 **Data store**          
-Data store is the main gloabal storage entity for storing sensitive information. Each recordset (a document that consists of blocks) is stored in an appropriate recordset, which can be represented by the following fields:
+Data store is the main global storage entity for storing sensitive information. Each recordset (a document that consists of blocks) is stored in an appropriate recordset, which can be represented by the following fields:
 
 1. document ID
 2. block ID
