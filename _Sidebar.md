@@ -13,7 +13,7 @@
 - **Using Hermes**
     * [Using Hermes](https://github.com/cossacklabs/hermes-core/wiki/Using-Hermes)
     * [Building Hermes](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes)
-    * [Building and using example apps](https://github.com/cossacklabs/hermes-core/wiki/Examples)
+    * [Building and using example apps](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples)
     * [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example)
     * [Client-server](https://github.com/cossacklabs/hermes-core/wiki/client-server)
 
