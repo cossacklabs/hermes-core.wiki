@@ -3,7 +3,7 @@ The current Hermes implementation uses typical client-server interaction.
 
 ## Client
 
-The client side is represented by the users.
+The client-side is represented by the users.
 The main client-side components are implemented by `mid_hermes_t` class (can be found in [`mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/a1abea3bd18e4c211c161c25291e3b05028667c3/include/hermes/mid_hermes/mid_hermes.h#L31) and [`mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c#L81)) and carry out all the operations necessary for the functioning of Hermes. Moreover, the `hermes-core` repository includes wrappers for implementing Hermes-based applications with Python and Go.
 
 ## Server
