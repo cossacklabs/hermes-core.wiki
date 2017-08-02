@@ -12,7 +12,7 @@ The main Hermes application architecture requires the four main system component
 >Note: For security reasons, all the system components need to be physically distributed to on different computers.   
 
 ## Build examples       
-The examples can be found in `docs/examples/` folder of repository, and the consist of:
+The examples can be found in [docs/examples/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples) folder of repository, and they consist of:
 1. `credential_store_service` - Credential store
 2. `data_store_service` - Data store
 3. `key_store_service` - Keystore
@@ -22,7 +22,7 @@ To build the examples, type:
 ```
 make examples
 ```
-In addition to building examples, this command creates a test database folder structure and registers four test users (user1, user2, user3, user4) with private keys in files user1.priv, user2.priv, user3.priv, user4.priv respectively:
+In addition to building the examples, this command creates a test database folder structure and registers four test users (user1, user2, user3, user4) with private keys in files user1.priv, user2.priv, user3.priv, user4.priv respectively:
 ```
 $ find db/
 db/
