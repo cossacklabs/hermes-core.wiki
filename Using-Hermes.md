@@ -21,8 +21,8 @@ After implementing the 4 components mentioned above, the assembly of Hermes’ p
 1. Client. It consists of [`mid_hermes`](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes) (with all corresponding dependencies) and transport.   
 
 **On Server:**        
-1. Credential store. It includes credential database, transport and credential store server (see include/hermes/credential_store/server.h).    
-2. Data store. It includes data database, transport, and data store server (see include/hermes/data_store/server.h).    
-3. Keystore. It includes keys’ database, transport, and keystore server (see include/hermes/key_store/server.h). 
+1. Credential store. It includes credential database, transport and credential store server (see [`include/hermes/credential_store/server.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/server.h)).    
+2. Data store. It includes data database, transport, and data store server (see [`include/hermes/data_store/server.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/server.h)).    
+3. Keystore. It includes keys’ database, transport, and keystore server (see [`include/hermes/key_store/server.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/server.h)). 
   
 
