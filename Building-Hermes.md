@@ -1,9 +1,8 @@
 ## Requirements   
 
-To build Hermes-core, some dependencies need to be satisfied in the system first.     
+> Note: Depending on your permissions, adding `sudo` might be necessary!
 
-> Note: Depending on your permissions, adding `sudo` might be necessary!       
-
+To build Hermes-core, some dependencies need to be satisfied in the system first.         
 For Debian-like systems, install the following:
 ```
 $ apt-get install build-essentials openssl-dev 
