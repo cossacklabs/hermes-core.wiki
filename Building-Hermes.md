@@ -19,7 +19,7 @@ $ cd hermes-core
 $ make
 ``` 
 ## Verifying Hermes
-To verify Hermes, build and run the tests:
+To verify Hermes-core, build and run the tests:
 ```
 $ make test
 $ make check
