@@ -1,24 +1,24 @@
-Hermes is a library, which enables achieving certain properties within your application. This section is a brief explanation how you can achieve this.
+Hermes-core is a library, which enables achieving certain properties within your application. This section is a brief explanation how you can achieve this.
 
 To use Hermes, 4 components need to be implemented - 3 storage entities and a transport interface. 
 The storage entities require databases (generic or specialised) and some “driver” needs to be implemented to act as a point of communication with Hermes.
 
 ### Databases     
 
-1. Data database - data storage entity, which implements the hm_ds_db_t  interface (see include/hermes/data_store/db.h).    
-2. Credential database - data storage entity, which implements the hm_cs_db_t interface (see include/hermes/credential_store/db.h).    
-3. Keys’ database (Keystore) - data storage entity, which implements the hm_ks_db_t interface (see include/hermes/key_store/db.h).  
+1. Data database - data storage entity, which implements the `hm_ds_db_t` interface (see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)).    
+2. Credential database - data storage entity, which implements the `hm_cs_db_t` interface (see [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)).    
+3. Keys’ database (Keystore) - data storage entity, which implements the `hm_ks_db_t` interface (see [`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)).  
 
 ### Transport 
     
 The transport interface is basically the API.
-Transport(s) is the transport_t interface interface (see include/hermes/rpc/transport.h). In fact, each instance of communication between the components of the system can be carried out with the help of different transports.     
+Transport(s) is the `transport_t` interface (see [`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)). In fact, each instance of communication between the components of the system can be implemented with the help of different transports (i.e. sockets). Transport interfaces primarily need to be able to carry out the `receive` and `send` functionality.      
       
 ### Assembling Hermes
-After implementing the above mentioned 4 components, the assembly of Hermes’ parts follows. These are the entities you’ll need to implement:    
+After implementing the 4 components mentioned above, the assembly of Hermes’ parts follows. These are the entities you’ll need to implement:    
 
 **On Client:**
-1. Client. It consists of mid_hermes (with all corresponding dependencies) and transport.   
+1. Client. It consists of [`mid_hermes`](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes) (with all corresponding dependencies) and transport.   
 
 **On Server:**        
 1. Credential store. It includes credential database, transport and credential store server (see include/hermes/credential_store/server.h).    
