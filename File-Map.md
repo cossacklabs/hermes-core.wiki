@@ -10,28 +10,28 @@ This table should help you navigate through the Hermes-core sources.
 |[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)| RPC transport interface |hm_rpc_transport_t | 
 |[include/hermes/common/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/utils.h)|Some useful defines|  |
 |[include/hermes/common/hash_table.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/hash_table.h)|Hash table data type | hm_hash_table_t | 
-|[include/hermes/common/errors.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/errors.h)| | Definitions and handlers for error codes |
-|[include/hermes/common/buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/buffer.h)| hm_buffer_t | {buffer, size} type |
-|[include/hermes/key_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/server.h)| hm_key_store_server_t | Keystore server component |
-|[include/hermes/key_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)| hm_key_store_service_t | Keystore service creation helper |
-|[include/hermes/key_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/client.h)| hm_key_store_client_sync_t | Synchronous Keystore client component |
-|[include/hermes/key_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)| hm_ks_db_t | Keystore database interface |
-|[include/hermes/mid_hermes/mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)| mid_hermes_t | The main hermes client component |
-|[include/hermes/data_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/server.h)| hm_key_data_server_t | Data store server component |
-|[include/hermes/data_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h)| hm_data_store_service_t | Data store service creation helper |
-|[include/hermes/data_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/client.h)| hm_data_store_client_sync_t | Synchronous data store client component |
-|[include/hermes/data_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)| hm_ds_db_t | Data store database interface |
-|[include/hermes/credential_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/server.h)| hm_credential_data_server_t | Credential store server component |
-|[include/hermes/credential_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h)| hm_credential_store_service_t | Credential store service creation helper |
-|[include/hermes/credential_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/client.h)| hm_credential_store_client_sync_t | Synchronous credential store client component |
-|[include/hermes/credential_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)| hm_ds_db_t | Credential store database interface |
-|[include/hermes/mid_hermes_ll/mid_hermes_ll_rights_list.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_rights_list.h)| mid_hermes_ll_rights_list_t | Low-level Hermes-core bindings for list of block access rights |
-|[include/hermes/mid_hermes_ll/mid_hermes_ll_token.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_token.h)| mid_hermes_ll_token_t | Low-level Hermes-core READ/UPDATE token class |
-|[include/hermes/mid_hermes_ll/mid_hermes_ll_block.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_block.h)| mid_hermes_ll_block_t | Low-level Hermes-core block class |
-|[include/hermes/mid_hermes_ll/interfaces/credential_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/credential_store.h)| hermes_credential_store_t | Low-level Hermes-core Credential store interface |
-|[include/hermes/mid_hermes_ll/interfaces/key_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/key_store.h)| hermes_key_store_t | Low-level Hermes-core Keystore interface |
-|include/hermes/mid_hermes_ll/interfaces/data_store.h| hermes_data_store_t | low level hermes data store interface |
-|include/hermes/mid_hermes_ll/mid_hermes_ll_buffer.h| mid_hermes_ll_buffer_t | low level hermes buffer class |
+|[include/hermes/common/errors.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/errors.h)|Definitions and handlers for error codes | | 
+|[include/hermes/common/buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/buffer.h)|  {buffer, size} type |hm_buffer_t |
+|[include/hermes/key_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/server.h)| Keystore server component |hm_key_store_server_t |
+|[include/hermes/key_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)|Keystore service creation helper | hm_key_store_service_t | 
+|[include/hermes/key_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/client.h)| Synchronous Keystore client component |hm_key_store_client_sync_t | 
+|[include/hermes/key_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)| Keystore database interface |hm_ks_db_t | 
+|[include/hermes/mid_hermes/mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)| The main hermes client component | mid_hermes_t | 
+|[include/hermes/data_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/server.h)| Data store server component |hm_key_data_server_t | 
+|[include/hermes/data_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h)|  Data store service creation helper |hm_data_store_service_t |
+|[include/hermes/data_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/client.h)| Synchronous data store client component |hm_data_store_client_sync_t | 
+|[include/hermes/data_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)| Data store database interface |hm_ds_db_t | 
+|[include/hermes/credential_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/server.h)| Credential store server component |hm_credential_data_server_t | 
+|[include/hermes/credential_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h)| Credential store service creation helper |hm_credential_store_service_t | 
+|[include/hermes/credential_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/client.h)|Synchronous credential store client component | hm_credential_store_client_sync_t | 
+|[include/hermes/credential_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)| Credential store database interface |hm_ds_db_t | 
+|[include/hermes/mid_hermes_ll/mid_hermes_ll_rights_list.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_rights_list.h)| Low-level Hermes-core bindings for list of block access rights |mid_hermes_ll_rights_list_t |
+|[include/hermes/mid_hermes_ll/mid_hermes_ll_token.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_token.h)|  Low-level Hermes-core READ/UPDATE token class |mid_hermes_ll_token_t |
+|[include/hermes/mid_hermes_ll/mid_hermes_ll_block.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_block.h)| Low-level Hermes-core block class |mid_hermes_ll_block_t | 
+|[include/hermes/mid_hermes_ll/interfaces/credential_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/credential_store.h)| Low-level Hermes-core Credential store interface |hermes_credential_store_t | 
+|[include/hermes/mid_hermes_ll/interfaces/key_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/key_store.h)| Low-level Hermes-core Keystore interface |hermes_key_store_t | 
+|[include/hermes/mid_hermes_ll/interfaces/data_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/data_store.h)|Low-level Hermes-core datastore interface | hermes_data_store_t | 
+|[include/hermes/mid_hermes_ll/mid_hermes_ll_buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_buffer.h)| Low-level Hermes-core buffer class |mid_hermes_ll_buffer_t | 
 |include/hermes/mid_hermes_ll/mid_hermes_ll_user.h| mid_hermes_ll_user_t | low level hermes user class |
 |tests/rpc/rpc_test.c| | hermes PRC tests |
 |tests/rpc/param_pack_test.c| | hermes RPC param_pack test |
