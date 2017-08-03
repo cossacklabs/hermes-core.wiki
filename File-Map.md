@@ -1,4 +1,6 @@
-This table should help you navigate through the Hermes sources. 
+This table should help you navigate through the Hermes-core sources. 
+
+> Note: The following table consists of 3 columns: File, Description, Object. Scroll down and use the slider below the table to see the Object column contents where available.
 
 | File | Object | Description |
 | -- | -- | -- |
