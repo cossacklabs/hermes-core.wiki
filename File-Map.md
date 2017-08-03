@@ -2,10 +2,10 @@ This table should help you navigate through the Hermes-core sources.
 
 > Note: The following table consists of 3 columns: File, Description, Object. Scroll down and use the slider below the table to see the Object column contents where available.
 
-| File | Object | Description |
+| File | Description | Object |
 | -- | -- | -- |
-|[include/hermes/rpc/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/server.h)| hm_rpc_server_t| Server part of RPC |
-|[include/hermes/rpc/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/client.h)| hm_rpc_client_t | Client part of RPC |
+|[include/hermes/rpc/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/server.h)|  Server part of RPC|hm_rpc_server_t|
+|[include/hermes/rpc/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/client.h)| Client part of RPC|hm_rpc_client_t| 
 |[include/hermes/rpc/param_pack.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/param_pack.h)| hm_param_pack_t | RPC parameter serialiser |
 |[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)| hm_rpc_transport_t | RPC transport interface |
 |[include/hermes/common/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/utils.h)| | Some useful defines |
