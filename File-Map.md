@@ -1,23 +1,23 @@
 This table should help you navigate through the Hermes sources. 
 
-| File | object | Description |
+| File | Object | Description |
 | -- | -- | -- |
-|[include/hermes/rpc/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/server.h)| hm_rpc_server_t| server part of RPC |
-|[include/hermes/rpc/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/client.h)| hm_rpc_client_t | client part of RPC |
+|[include/hermes/rpc/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/server.h)| hm_rpc_server_t| Server part of RPC |
+|[include/hermes/rpc/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/client.h)| hm_rpc_client_t | Client part of RPC |
 |[include/hermes/rpc/param_pack.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/param_pack.h)| hm_param_pack_t | RPC parameter serialiser |
 |[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)| hm_rpc_transport_t | RPC transport interface |
-|[include/hermes/common/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/utils.h)| | some useful defines |
-|[include/hermes/common/hash_table.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/hash_table.h)| hm_hash_table_t | hash table data type |
+|[include/hermes/common/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/utils.h)| | Some useful defines |
+|[include/hermes/common/hash_table.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/hash_table.h)| hm_hash_table_t | Hash table data type |
 |[include/hermes/common/errors.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/errors.h)| | definitions and handlers for error codes |
 |[include/hermes/common/buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/buffer.h)| hm_buffer_t | {buffer, size} type |
-|[include/hermes/key_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/server.h)| hm_key_store_server_t | keystore server component |
-|[include/hermes/key_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)| hm_key_store_service_t | keystore service creation helper |
-|[include/hermes/key_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/client.h)| hm_key_store_client_sync_t | synchronous keystore client component |
+|[include/hermes/key_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/server.h)| hm_key_store_server_t | Keystore server component |
+|[include/hermes/key_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)| hm_key_store_service_t | Keystore service creation helper |
+|[include/hermes/key_store/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/client.h)| hm_key_store_client_sync_t | Synchronous Keystore client component |
 |[include/hermes/key_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)| hm_ks_db_t | keystore database interface |
-|include/hermes/mid_hermes/mid_hermes.h| mid_hermes_t | main hermes client component |
-|include/hermes/data_store/server.h| hm_key_data_server_t | data store server component |
-|include/hermes/data_store/service.h| hm_data_store_service_t | data store service creation helper |
-|include/hermes/data_store/client.h| hm_data_store_client_sync_t | synchronous data store client component |
+|[include/hermes/mid_hermes/mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)| mid_hermes_t | The main hermes client component |
+|[include/hermes/data_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/server.h)| hm_key_data_server_t | Data store server component |
+|[include/hermes/data_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h)| hm_data_store_service_t | Data store service creation helper |
+|include/hermes/data_store/client.h| hm_data_store_client_sync_t | Synchronous data store client component |
 |include/hermes/data_store/db.h| hm_ds_db_t | data store data base interface |
 |include/hermes/credential_store/server.h| hm_credential_data_server_t | credential store server component |
 |include/hermes/credential_store/service.h| hm_credential_store_service_t | credential store service creation helper |
