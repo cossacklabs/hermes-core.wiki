@@ -10,7 +10,7 @@ This table should help you navigate through the Hermes-core sources.
 |[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)| RPC transport interface |hm_rpc_transport_t | 
 |[include/hermes/common/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/utils.h)|Some useful defines|  |
 |[include/hermes/common/hash_table.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/hash_table.h)|Hash table data type | hm_hash_table_t | 
-|[include/hermes/common/errors.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/errors.h)|Definitions and handlers for error codes | | 
+|[include/hermes/common/errors.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/errors.h)|Definitions and handlers for error codes |- | 
 |[include/hermes/common/buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/buffer.h)|  {buffer, size} type |hm_buffer_t |
 |[include/hermes/key_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/server.h)| Keystore server component |hm_key_store_server_t |
 |[include/hermes/key_store/service.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)|Keystore service creation helper | hm_key_store_service_t | 
@@ -33,11 +33,11 @@ This table should help you navigate through the Hermes-core sources.
 |[include/hermes/mid_hermes_ll/interfaces/data_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/data_store.h)|Low-level Hermes-core datastore interface | hermes_data_store_t | 
 |[include/hermes/mid_hermes_ll/mid_hermes_ll_buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_buffer.h)| Low-level Hermes-core buffer class |mid_hermes_ll_buffer_t | 
 |[include/hermes/mid_hermes_ll/mid_hermes_ll_user.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_user.h)| Low-level Hermes-core user class |mid_hermes_ll_user_t | 
-|[tests/rpc/rpc_test.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/rpc/rpc_test.c)| Hermes-core PRC tests | |
-|tests/rpc/param_pack_test.c| Hermes-core RPC param_pack test | | 
-|tests/rpc/server_test.c| | hermes RPC client server test |
-|tests/common/test_transport.c| | common transport test | 
-|tests/common/test_utils.h| | tests utils header |
+|[tests/rpc/rpc_test.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/rpc/rpc_test.c)| Hermes-core PRC tests |-|
+|[tests/rpc/param_pack_test.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/rpc/param_pack_test.c)| Hermes-core RPC param_pack test |-| 
+|[tests/rpc/server_test.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/rpc/server_test.c)| Hermes-core RPC client server test | - | 
+|[tests/common/test_transport.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_transport.c)| Common transport test | - | 
+|[tests/common/test_utils.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_utils.h)|Tests utils header | - | 
 |tests/common/test_utils.c| | tests utils |
 |tests/common/test_key_store_db.h| | key store tests |
 |tests/common/test_credential_store_db.c| | test credential store |
