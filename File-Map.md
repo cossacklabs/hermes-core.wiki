@@ -45,22 +45,22 @@ This table should help you navigate through the Hermes-core sources.
 |[tests/common/test_credential_store_db.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_credential_store_db.h)| Credential store header test |-| 
 |[tests/common/test_data_store_db.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_data_store_db.c)| Data store test |-| 
 |[tests/common/test_data_store_db.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_data_store_db.h)|Data store header test |- | 
-|tests/common/sput.h| | test framework |
-|tests/common/test_key_store_db.c| | test key store |
-|tests/key_store/key_store_tests.c| | key store tests |
-|tests/data_store/data_store_tests.c| | data store tests |
-|tests/credential_store/credential_store_tests.c| | credential store tests |
-|pyhermes/pyhermes.c| | python bindings for Hermes |
-|pyhermes/transport.c| | python bindings for abstract Hermes transport |
-|pyhermes/setup.py| | main pyHermes setup script |
-|pyhermes/transport.h| | python bindings for abstract Hermes transport header |
-|libs/themis| | Themis library reference |
-|src/rpc/server.c| | RPC server implementation |
-|src/rpc/param_pack.c| | RPC parameters pack implementation |
-|src/rpc/client.c| | RPC sync client implenetation |
-|src/common/buffer.c| | {buffer, size} type implementation |
-|src/common/hm_hash_table.c| | hash table type implementation |
-|src/key_store/functions.c| | key store functions, proxies and stubs implementation  |
+|[tests/common/sput.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/sput.h)|Test framework |- | 
+|[tests/common/test_key_store_db.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_key_store_db.c)| Keystore test | - |
+|[tests/key_store/key_store_tests.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/key_store/key_store_tests.c) | Keystore tests |-|
+|[tests/data_store/data_store_tests.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/data_store/data_store_tests.c)| Data store tests |-| 
+|[tests/credential_store/credential_store_tests.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/credential_store/credential_store_tests.c)|Credential store tests |- | 
+|[pyhermes/pyhermes.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/pyhermes.c)| Python bindings for Hermes |-|
+|[pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c)|Python bindings for abstract Hermes-core transport |-| 
+|[pyhermes/setup.py](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/setup.py)|The main pyHermes setup script |-| 
+|[pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h)| Python bindings for abstract Hermes transport header |-| 
+|[libs/themis](https://github.com/cossacklabs/hermes-core/tree/master/libs)| Themis library reference |-| 
+|[src/rpc/server.c](https://github.com/cossacklabs/hermes-core/blob/master/src/rpc/server.c)| RPC server implementation |-|
+|[src/rpc/param_pack.c](https://github.com/cossacklabs/hermes-core/blob/master/src/rpc/param_pack.c)| RPC parameters pack implementation |-|
+|[src/rpc/client.c](https://github.com/cossacklabs/hermes-core/blob/master/src/rpc/client.c)| RPC sync client implenetation |-|
+|[src/common/buffer.c](https://github.com/cossacklabs/hermes-core/blob/master/src/common/buffer.c)|{buffer, size} type implementation |-|
+|[src/common/hm_hash_table.c](https://github.com/cossacklabs/hermes-core/blob/master/src/common/hm_hash_table.c)| Hash table type implementation |-|
+|[src/key_store/functions.c](https://github.com/cossacklabs/hermes-core/blob/master/src/key_store/functions.c)| Keystore functions, proxies, and stubs' implementation  |-|
 |src/key_store/server.c| | key store server implementation |
 |src/key_store/functions.h| | key store functions, proxies and stubs definitions |
 |src/key_store/client.c| | key store synchronous client implementation  |
