@@ -1,6 +1,6 @@
 This table should help you navigate through the Hermes-core sources. 
 
-> Note: The following table consists of 3 columns: File, Description, Object. Scroll down and use the slider below the table to see the Object column contents where available.
+> Note: The following table consists of 3 columns: File, Description, Object. Use arrow keys to see the Object column contents where available.
 
 | File | Description | Object |
 | -- | -- | -- |
@@ -38,13 +38,13 @@ This table should help you navigate through the Hermes-core sources.
 |[tests/rpc/server_test.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/rpc/server_test.c)| Hermes-core RPC client server test | - | 
 |[tests/common/test_transport.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_transport.c)| Common transport test | - | 
 |[tests/common/test_utils.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_utils.h)|Tests utils header | - | 
-|tests/common/test_utils.c| | tests utils |
-|tests/common/test_key_store_db.h| | key store tests |
-|tests/common/test_credential_store_db.c| | test credential store |
-|tests/common/test_transport.h| | transport tests |
-|tests/common/test_credential_store_db.h| | test credential store header |
-|tests/common/test_data_store_db.c| | test data store |
-|tests/common/test_data_store_db.h| | test data store header |
+|[tests/common/test_utils.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_utils.c)| Tests utils | - | 
+|[tests/common/test_key_store_db.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_data_store_db.h)| Keystore tests |- | 
+|[tests/common/test_credential_store_db.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_credential_store_db.c)|Credential store tests| -| 
+|[tests/common/test_transport.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_transport.h)|Transport tests |- | 
+|[tests/common/test_credential_store_db.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_credential_store_db.h)| Credential store header test |-| 
+|[tests/common/test_data_store_db.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_data_store_db.c)| Data store test |-| 
+|[tests/common/test_data_store_db.h](https://github.com/cossacklabs/hermes-core/blob/master/tests/common/test_data_store_db.h)|Data store header test |- | 
 |tests/common/sput.h| | test framework |
 |tests/common/test_key_store_db.c| | test key store |
 |tests/key_store/key_store_tests.c| | key store tests |
