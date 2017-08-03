@@ -6,10 +6,10 @@ This table should help you navigate through the Hermes-core sources.
 | -- | -- | -- |
 |[include/hermes/rpc/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/server.h)|  Server part of RPC|hm_rpc_server_t|
 |[include/hermes/rpc/client.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/client.h)| Client part of RPC|hm_rpc_client_t| 
-|[include/hermes/rpc/param_pack.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/param_pack.h)| hm_param_pack_t | RPC parameter serialiser |
-|[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)| hm_rpc_transport_t | RPC transport interface |
-|[include/hermes/common/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/utils.h)| | Some useful defines |
-|[include/hermes/common/hash_table.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/hash_table.h)| hm_hash_table_t | Hash table data type |
+|[include/hermes/rpc/param_pack.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/param_pack.h)| RPC parameter serialiser |hm_param_pack_t | 
+|[include/hermes/rpc/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)| RPC transport interface |hm_rpc_transport_t | 
+|[include/hermes/common/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/utils.h)|Some useful defines|  |
+|[include/hermes/common/hash_table.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/hash_table.h)|Hash table data type | hm_hash_table_t | 
 |[include/hermes/common/errors.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/errors.h)| | Definitions and handlers for error codes |
 |[include/hermes/common/buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/common/buffer.h)| hm_buffer_t | {buffer, size} type |
 |[include/hermes/key_store/server.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/server.h)| hm_key_store_server_t | Keystore server component |
