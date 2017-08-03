@@ -61,15 +61,15 @@ This table should help you navigate through the Hermes-core sources.
 |[src/common/buffer.c](https://github.com/cossacklabs/hermes-core/blob/master/src/common/buffer.c)|{buffer, size} type implementation |-|
 |[src/common/hm_hash_table.c](https://github.com/cossacklabs/hermes-core/blob/master/src/common/hm_hash_table.c)| Hash table type implementation |-|
 |[src/key_store/functions.c](https://github.com/cossacklabs/hermes-core/blob/master/src/key_store/functions.c)| Keystore functions, proxies, and stubs' implementation  |-|
-|src/key_store/server.c| | key store server implementation |
-|src/key_store/functions.h| | key store functions, proxies and stubs definitions |
-|src/key_store/client.c| | key store synchronous client implementation  |
-|src/key_store/service.c| | key store service helper implementation |
-|src/mid_hermes/mid_hermes.c| | mid hermes implementation |
-|src/mid_hermes/data_store_impl.h| | mid hermes data store bindings definition |
-|src/mid_hermes/key_store_impl.h| | mid hermes key store bindings definition |
-|src/mid_hermes/key_store_impl.c| | mid hermes key store bindings implementation |
-|src/mid_hermes/credential_store_impl.c| | mid hermes credential store bindings implementation |
+|[src/key_store/server.c](https://github.com/cossacklabs/hermes-core/blob/master/src/key_store/server.c)| Keystore server implementation |-|
+|[src/key_store/functions.h](https://github.com/cossacklabs/hermes-core/blob/master/src/key_store/functions.h)| Keystore functions, proxies, and stubs definitions |-|
+|[src/key_store/client.c](https://github.com/cossacklabs/hermes-core/blob/master/src/key_store/client.c)| Keystore synchronous client implementation  |-|
+|[src/key_store/service.c](https://github.com/cossacklabs/hermes-core/blob/master/src/key_store/service.c)| Keystore service helper implementation |-|
+|[src/mid_hermes/mid_hermes.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes/mid_hermes.c)| Mid Hermes implementation |-|
+|[src/mid_hermes/data_store_impl.h](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes/data_store_impl.h)| Mid Hermes Data store bindings definition |-|
+|[src/mid_hermes/key_store_impl.h](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes/key_store_impl.h)| Mid Hermes Keystore bindings definition |-|
+|[src/mid_hermes/key_store_impl.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes/key_store_impl.c)| Mid Hermes Keystore bindings implementation |-|
+|[src/mid_hermes/credential_store_impl.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes/credential_store_impl.c)| Mid Hermes Credential store bindings implementation |-|
 |src/mid_hermes/credential_store_impl.h| | mid hermes credential store bindings definitions |
 |src/mid_hermes/data_store_impl.c| | mid hermes data store bindings implementation |
 |src/data_store/functions.c| | data store functions, proxies and stubs implementation |
