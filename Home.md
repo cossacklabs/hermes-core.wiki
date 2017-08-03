@@ -28,7 +28,7 @@
 4. How to [build your own](building-your-own-app) Hermes-based application. 
 * 4.1. [General plan](building-app-plan) / How to approach building Hermes-based apps
 * 4.2. [Core components: Hermes client](building-app-client) (from C primitives to a Python wrapper)
-* 4.3. [Core components: Hermes server](building-app-server) (https://github.com/cossacklabs/hermes-core/wiki/Hermes-storage-interfaces) (from C primitives to a Python wrapper)
+* 4.3. [Core components: Hermes server](building-app-server) (from C primitives to a Python wrapper)
 
 ## Tutorials
 * 5.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
