@@ -32,9 +32,9 @@ This table should help you navigate through the Hermes-core sources.
 |[include/hermes/mid_hermes_ll/interfaces/key_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/key_store.h)| Low-level Hermes-core Keystore interface |hermes_key_store_t | 
 |[include/hermes/mid_hermes_ll/interfaces/data_store.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/interfaces/data_store.h)|Low-level Hermes-core datastore interface | hermes_data_store_t | 
 |[include/hermes/mid_hermes_ll/mid_hermes_ll_buffer.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_buffer.h)| Low-level Hermes-core buffer class |mid_hermes_ll_buffer_t | 
-|include/hermes/mid_hermes_ll/mid_hermes_ll_user.h| mid_hermes_ll_user_t | low level hermes user class |
-|tests/rpc/rpc_test.c| | hermes PRC tests |
-|tests/rpc/param_pack_test.c| | hermes RPC param_pack test |
+|[include/hermes/mid_hermes_ll/mid_hermes_ll_user.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes_ll/mid_hermes_ll_user.h)| Low-level Hermes-core user class |mid_hermes_ll_user_t | 
+|[tests/rpc/rpc_test.c](https://github.com/cossacklabs/hermes-core/blob/master/tests/rpc/rpc_test.c)| Hermes-core PRC tests | |
+|tests/rpc/param_pack_test.c| Hermes-core RPC param_pack test | | 
 |tests/rpc/server_test.c| | hermes RPC client server test |
 |tests/common/test_transport.c| | common transport test | 
 |tests/common/test_utils.h| | tests utils header |
