@@ -92,7 +92,7 @@ This table should help you navigate through the Hermes-core sources.
 |[docs/examples/c/mid_hermes/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes) | Mid Hermes example on C |-|
 |[docs/examples/c/utils/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/utils) | Some common examples for utils function |-|
 |[docs/examples/c/mid_hermes_low_level/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) | Mid Hermes low-level example on C |-|
-|[docs/examples/c/key_gen/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/key_gen)| | Key pair generator |
+|[docs/examples/c/key_gen/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/key_gen)| Key pair generator |-|
 |[docs/examples/python/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/python)| pyHermes example |-|
 |[docs/examples/go/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/go)| Golang example| -|
 
