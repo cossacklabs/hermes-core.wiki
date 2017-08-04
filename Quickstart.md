@@ -12,7 +12,7 @@ curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```
 2. Verify fingerprint:    
                    
-check that the key ID is `29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
+Make sure that the key ID is `29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
 ```
 $ sudo apt-key fingerprint | grep -A3 C8FFFACB`
 
@@ -149,8 +149,9 @@ commands:
            revoke_update - deny update access for <for user> to <name of file to be processed> block in Hermes system
 ```
 
-Congratulations! Now that you see that Hermes is working, you can:
-- study the source code and the architectural overview,
-- understand how things work,
-- read a more in-depth overview of the examples,
+Congratulations!   
+Now that you see that Hermes-core is working, you can:
+- study the [source code](https://github.com/cossacklabs/hermes-core) and the [architectural overview](https://github.com/cossacklabs/hermes-core/wiki/Components),
+- understand [how things work](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes),
+- read a more in-depth overview of the [examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples),
 - simply [read all the docs](https://github.com/cossacklabs/hermes-core/wiki).
