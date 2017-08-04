@@ -15,7 +15,8 @@
 * 2.1. [Abstract entities](Abstract-entities): Roles, records, backends, etc.
 * 2.2. [Hermes components architecture](Components): What serves which purpose.
 * 2.3. [API](API): Hermes processes and API description.
-* 2.4. [Hermes security model](Security-model)
+* 2.4. [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
+* 2.5. [Hermes security model](Security-model)
 
 ## Using Hermes
 3. [Using Hermes](Using-Hermes)
