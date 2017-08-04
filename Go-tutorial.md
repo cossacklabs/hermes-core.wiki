@@ -1,10 +1,10 @@
-# Go tutorial for Hermes
+# Go tutorial for Hermes-core
 
-In this tutorial, we are going to launch storage entities for data, public and encryption keys and will save\delete\edit the data with the help of a Hermes console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
+In this tutorial, we are going to launch storage entities for data, public and encryption keys, and will save\delete\edit the data with the help of a Hermes-co console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically.  
 
 ## Launching the storage entities
 
-The infrastructure of Hermes is divided into 3 parts (you can read more about each entity here and in the paper):
+The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity here and in the paper):
 - Data store (data storage entity),
 - Keystore (storage entity for keys with the help of which the data is encrypted),
 - Credential store (storage entity for the users' public keys with the help of which the authentification and authorisation take place).
@@ -75,7 +75,7 @@ cd -
 
 ## Creating folder structure for the services
 
-With the following command we are creating a folder structure in which the services we are creating will store the data:
+With the following command, we are creating a folder structure in which the services we are creating will store the data:
 
 ```
 # create folder structure
@@ -92,11 +92,9 @@ User 1
 ./docs/examples/c/key_gen/key_pair_gen  user1.priv db/credential_store/`echo -ne user1 | base64`
 ```
 
-Here we are using our key generator and tell it to save the private key (to one of the folders we'd created earlier - it will be used as database).
-
 Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in base64. In our case, it is going to be `user1`.
 
-> Note: It is important that the filename is in the correct base64 format as consequently it will be used  as as user identifier.    
+> Note: It is important that the filename is in the correct base64 format as consequently it will be used as user identifier.    
 
 Now let's create another user with `user2` identifier:
 
@@ -122,9 +120,10 @@ Data store
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
-Now all the parts of Hermes are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
 
-Since we've installed Golang in the beginning of this tutorial (as it is one of Themis' dependencies), our client app is ready to be used. Now, this is where the fun begins. 
+Since we've installed Golang in the beginning of this tutorial (as it is one of Themis' dependencies), our client app is ready to be used. Now, this is where the fun begins.    
+
 Let's add some data - for example, let's create a file with simple content:
 
 ```
@@ -136,15 +135,12 @@ go run docs/examples/go/hermes_client.go -command=add_block -doc somefile -id=us
 success
 ```
 
-`-command=add_block` - is the command that is executed. This parameter also accepts the following command types:
+- `-command=add_block` - is the command that is executed. This parameter also accepts the following command types:
 `add_block`, `read_block`, `update_block`, `delete_block`, `grant_read_access`, `grant_update_access`, `revoke_read_access`, `revoke_update_access`).
     
-
 - `doc somefile` - path to the file that will be read and adde to Hermes.
 - `id=user1` - identifier of the user on behalf of which the command will be executed.
-- `-private_key=cat user1.priv | base64` - passing the private key of the user on behalf of which the command is executed.
-
-The key is in `base64` format.
+- `-private_key=cat user1.priv | base64` - passing the private key of the user on behalf of which the command is executed. The key is in `base64` format.   
 - `-meta="some meta data"` - metadata for this block. This parameter is only used when something is added or changed in the data block.
 
 Now let's try to read this data:
