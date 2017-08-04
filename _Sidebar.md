@@ -8,6 +8,7 @@
     * [Abstract entities](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities)
     * [Architecture of Hermes components](https://github.com/cossacklabs/hermes-core/wiki/Components)
     * [API description](https://github.com/cossacklabs/hermes-core/wiki/API)
+    * [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
     * [Security model](https://github.com/cossacklabs/hermes-core/wiki/Security-model)
 
 - **Using Hermes**
