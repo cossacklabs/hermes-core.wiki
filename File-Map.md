@@ -73,24 +73,26 @@ This table should help you navigate through the Hermes-core sources.
 |[src/mid_hermes/credential_store_impl.h](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes/credential_store_impl.h)| Mid Hermes Credential store bindings definitions |-|
 |[src/mid_hermes/data_store_impl.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes/data_store_impl.c)| Mid Hermes Data store bindings implementation |-|
 |[src/data_store/functions.c](https://github.com/cossacklabs/hermes-core/blob/master/src/data_store/functions.c)| Data store functions, proxies, and stubs implementation |-|
-|src/data_store/server.c|Data store server implementation |-|
-|src/data_store/functions.h| | data store functions, proxies and stubs definitions |
-|src/data_store/client.c| | data store synchronous client implementation |
-|src/data_store/service.c| | data store service helper implementation |
-|src/credential_store/functions.c| | credential store functions, proxies and stubs implementation |
-|src/credential_store/server.c| | credential store server implementation |
-|src/credential_store/functions.h| | credential store functions, proxies and stubs definitions |
-|src/credential_store/client.c| | credential store synchronous client implementation |
-|src/credential_store/service.c| | credential store service helper implementation |
-|src/mid_hermes_ll/mid_hermes_ll_buffer.c| | mid_hermes_ll_buffer_t implenetation |
-|src/mid_hermes_ll/mid_hermes_ll_token.c| | mid_hermes_ll_token_t implenetation |
-|src/mid_hermes_ll/utils.h| | hermes main cryptography functions definition |
-|src/mid_hermes_ll/mid_hermes_ll_rights_list.c| | mid_hermes_ll_rights_list_t implenetation |
-|src/mid_hermes_ll/mid_hermes_ll_block.c| | mid_hermes_ll_block_t implenetation |
-|src/mid_hermes_ll/mid_hermes_ll_user.c| | mid_hermes_ll_user_t implenetation |
-|src/mid_hermes_ll/utils.c| | hermes main cryptography functions implenetation |
-|docs/examples/c/mid_hermes/ | | mid hermes example on C |
-|docs/examples/c/utils/ | | some common examples utils function |
-|docs/examples/c/mid_hermes_low_level/ | | mid hermes low level example on C  |
-|docs/examples/c/key_gen/| | key pair generator |
-|docs/examples/python/| | pyHermes example |
+|[src/data_store/server.c](https://github.com/cossacklabs/hermes-core/blob/master/src/data_store/server.c)|Data store server implementation |-|
+|[src/data_store/functions.h](https://github.com/cossacklabs/hermes-core/blob/master/src/data_store/functions.h)| Data store functions, proxies, and stubs definitions |-|
+|[src/data_store/client.c](https://github.com/cossacklabs/hermes-core/blob/master/src/data_store/client.c)| Data store synchronous client implementation | -|
+|[src/data_store/service.c](https://github.com/cossacklabs/hermes-core/blob/master/src/data_store/service.c)| Data store service helper implementation |-|
+|[src/credential_store/functions.c](https://github.com/cossacklabs/hermes-core/blob/master/src/credential_store/functions.c)| Credential store functions, proxies, and stubs implementation |-| 
+|[src/credential_store/server.c](https://github.com/cossacklabs/hermes-core/blob/master/src/credential_store/server.c)| Credential store server implementation | -|
+|[src/credential_store/functions.h](https://github.com/cossacklabs/hermes-core/blob/master/src/credential_store/functions.h)| Credential store functions, proxies and stubs definitions |-|
+|[src/credential_store/client.c](https://github.com/cossacklabs/hermes-core/blob/master/src/credential_store/client.c)| Credential store synchronous client implementation | -|
+|[src/credential_store/service.c](https://github.com/cossacklabs/hermes-core/blob/master/src/credential_store/service.c)| Credential store service helper implementation | -|
+|[src/mid_hermes_ll/mid_hermes_ll_buffer.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/mid_hermes_ll_buffer.c)| mid_hermes_ll_buffer_t implenetation | - |
+|[src/mid_hermes_ll/mid_hermes_ll_token.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/mid_hermes_ll_token.c)| mid_hermes_ll_token_t implenetation |-|
+|[src/mid_hermes_ll/utils.h](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/utils.h)|Hermes-core main cryptography functions definition | -|
+|[src/mid_hermes_ll/mid_hermes_ll_rights_list.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/mid_hermes_ll_rights_list.c)| mid_hermes_ll_rights_list_t implenetation |-|
+|[src/mid_hermes_ll/mid_hermes_ll_block.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/mid_hermes_ll_block.c)| mid_hermes_ll_block_t implenetation |-|
+|[src/mid_hermes_ll/mid_hermes_ll_user.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/mid_hermes_ll_user.c)| mid_hermes_ll_user_t implenetation |-|
+|[src/mid_hermes_ll/utils.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/utils.c)| Hermes-core main cryptography functions implenetation | -|
+|[docs/examples/c/mid_hermes/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes) | Mid Hermes example on C |-|
+|[docs/examples/c/utils/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/utils) | Some common examples for utils function |-|
+|[docs/examples/c/mid_hermes_low_level/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) | Mid Hermes low-level example on C |-|
+|[docs/examples/c/key_gen/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/key_gen)| | Key pair generator |
+|[docs/examples/python/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/python)| pyHermes example |-|
+|[docs/examples/go/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/go)| Golang example| -|
+
