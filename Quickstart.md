@@ -106,7 +106,7 @@ mkdir -p ./db/credential_store
 ```  
 Now add the block `file1.block` with meta "first block in HERMES" to Hermes as a USER, using the following command:
 ```
-./hermes_client_ll USER `cat USER.priv | base64` ba file1.block "first block in Hermes"
+./hermes_client_ll add_block USER `cat USER.priv | base64` file1.block "first block in Hermes"
 ```
 Now you can see some new files in the Hermes storages:
 ```
