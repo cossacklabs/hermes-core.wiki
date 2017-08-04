@@ -2,9 +2,9 @@ To see Hermes working, you need to perform the following actions.
 
 > Note: Depending on your permissions, adding sudo might be necessary! 
 
-### **Install or build Hermes**
+# **Install or build Hermes-core**
 
-**_Installing for Debian:_** 
+## Installing for Debian
 
 1. Add CossackLabs’ official GPG key:
 ```     
@@ -47,7 +47,7 @@ $ sudo apt-get update
 5. Install <package_name>
 ```$ sudo apt-get install hermes-core```
 
-**_Installing for CentOS:_**
+## Installing for CentOS
  
 1. Add repository
 _Variant 1_
@@ -75,7 +75,7 @@ sudo yum install <hermes-core>
 ```
 
 
-*Building:* 
+## Building Hermes-core 
 ```
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
@@ -83,9 +83,9 @@ make
 make install 
 ```
 
-### **Running examples**
+# Running examples
 
-Download the repository with Hermes source (you can try to build it as well!) and examples: 
+Download the repository with Hermes-core source (you can try to build it as well!) and examples: 
 ```
 git clone https://github.com/cossacklabs/hermes-core
 ```
@@ -95,9 +95,11 @@ Make examples:
 make examples
 ```
 
-Running a local example: 
+## Running a local example
+
 The local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
-Before using this local example you need to register some "users" in Hermes. 
+Before using this local example you need to register some "users" in Hermes.   
+
 To register a user with ID "USER", type this into the command line:
 ```
 cd docs/examples/c/mid_hermes_low_level
@@ -151,4 +153,4 @@ Congratulations! Now that you see that Hermes is working, you can:
 - study the source code and the architectural overview,
 - understand how things work,
 - read a more in-depth overview of the examples,
-- simply [read all the docs one by one](https://github.com/cossacklabs/hermes-core/wiki).
+- simply [read all the docs](https://github.com/cossacklabs/hermes-core/wiki).
