@@ -127,24 +127,24 @@ Now you can see some new files in the Hermes storages:
 You can find the list of all the other commands supported by the example using the following command:
 ```
 docs/examples/c/hermes_client_low_level --help
-using: hermes_client_low_level <user id> <base64 encoded user private key> <command> <name of file for proceed> <meta> <for user>.
+usage: client <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
+           <command>                         - executes the command to be performed by the client, see below;
            <user id>                         - user identifier (user needs to be registered in Credential store);
            <base64 encoded user private key> - base64 encoded private key of the user;
-           <command>                         - executes the command to be performed by the client, see below;
            <name of file to be processed>    - filename of the file to be processed (file name is used as block ID in Hermes);
            <meta>                            - some data associated with a file that is stored in the database in plaintext;
            <for user>                        - identifier of the user for which permissions are provided/revoked from (this information is needed by some commands).
 
 commands:
-           ba -  add <name of file to be processed> block with <meta> to Hermes system
-           br -  read <name of file to be processed> block with <meta> from Hermes system
-           bu -  update <name of file to be processed> block with <meta> in Hermes system
-           bd -  delete <name of file to be processed> block from Hermes system
-           u -   rotate <name of file to be processed> block from Hermes system
-           rgr - grant read access for <for user> to <name of file to be processed> block in Hermes system
-           rgu - grant update access for <for user> to <name of file to be processed> block in Hermes system
-           rdr - deny read access for <for user> to <name of file to be processed> block in Hermes system
-           rdu - deny update access for <for user> to <name of file to be processed> block in Hermes system
+           add_block -  add <name of file to be processed> block with <meta> to Hermes system
+           read_block -  read <name of file to be processed> block with <meta> from Hermes system
+           update_block -  update <name of file to be processed> block with <meta> in Hermes system
+           delete_block -  delete <name of file to be processed> block from Hermes system
+           rotate -   rotate <name of file to be processed> block from Hermes system
+           grant_read - grant read access for <for user> to <name of file to be processed> block in Hermes system
+           grant_update - grant update access for <for user> to <name of file to be processed> block in Hermes system
+           revoke_read - deny read access for <for user> to <name of file to be processed> block in Hermes system
+           revoke_update - deny update access for <for user> to <name of file to be processed> block in Hermes system
 ```
 
 Congratulations! Now that you see that Hermes is working, you can:
