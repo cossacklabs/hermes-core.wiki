@@ -46,43 +46,83 @@ Each access control key(token) is stored as a combination of separate tokens: bl
 
 ### Storage interfaces: 
 
-**Data store** interface is defined in <hermes/docs_db_interface.h>:
+**Data store** interface is defined in <hermes/data_store/db.h>:
 ```
-docs_db_t* docs_db_create(const char* endpoint, const char* db_name);
-db_status_t docs_db_destroy(docs_db_t* db);
+typedef uint32_t(*hm_ds_db_insert_block)(
+        void* db, const uint8_t* block, const size_t block_length,
+        const uint8_t* meta, const size_t meta_length,
+        const uint8_t* mac, const size_t mac_length,
+        uint8_t** id, size_t* id_length);
+typedef uint32_t(*hm_ds_db_insert_block_with_id)(
+        void* db, const uint8_t* id, const size_t id_length,
+        const uint8_t* block, const size_t block_length,
+        const uint8_t* meta, const size_t meta_length,
+        const uint8_t* mac, const size_t mac_length);
+typedef uint32_t(*hm_ds_db_get_block)(
+        void* db, const uint8_t* id, const size_t id_length,
+        uint8_t** block, size_t*  block_length,
+        uint8_t** meta, size_t*  meta_length);
+typedef uint32_t(*hm_ds_db_update_block)(
+        void* db, const uint8_t* id, const size_t id_length,
+        const uint8_t* block, const size_t block_length,
+        const uint8_t* meta, const size_t meta_length,
+        const uint8_t* mac, const size_t mac_length,
+        const uint8_t* old_mac, const size_t old_mac_length);
+typedef uint32_t(*hm_ds_db_rem_block)(
+        void* db, const uint8_t* id, const size_t id_length,
+        const uint8_t* old_mac, const size_t old_mac_length);
 
-db_status_t docs_db_get_docs(docs_db_t* db, buffer_t* buffer);
-
-db_status_t docs_db_get(docs_db_t* db, const char* id, char** doc);
-db_status_t docs_db_get_data(docs_db_t* db, const char* id, char** doc);
-db_status_t docs_db_update(docs_db_t* db, const char* user_id, const char* new_doc_json, const uint8_t* mac, const char* doc_id, const uint8_t* old_mac);
-db_status_t docs_db_add(docs_db_t* db, const char* user_id, const char* new_doc_json, const uint8_t* mac, const uint8_t* read_token, const size_t read_token_length, const uint8_t* update_token, const size_t update_token_length, const uint8_t* public_key, const size_t public_key_length, char** new_id);
-db_status_t docs_db_add_access(docs_db_t* db, const char* user_id, const char* doc_id, const uint8_t* mac, const char* new_user_name, const uint8_t* read_token, const size_t read_token_length, const uint8_t* update_token, const size_t update_token_length, const uint8_t* public_key, const size_t public_key_length);
-db_status_t docs_db_rm_access(docs_db_t* db, const char* user_id, const char* doc_id, const uint8_t* mac, const char* new_user_name);
-db_status_t docs_db_delete(docs_db_t* db, const char* id, const uint8_t* update_token);
-
-db_status_t docs_db_add_block(docs_db_t* db, const char* doc_id, const char* name, const uint8_t* new_block, const size_t new_block_length, const uint8_t* mac, int is_private);
-db_status_t docs_db_delete_block(docs_db_t* db, const char* doc_id, const char* block_id, const uint8_t* update_token, int is_private);
-db_status_t docs_db_update_block(docs_db_t* db, const char* doc_id, const char* block_id, const uint8_t* new_block, const size_t new_block_length, const uint8_t* old_update_token, const uint8_t* new_update_token, int is_private);
-db_status_t docs_db_get_block(docs_db_t* db,  const char* block_id, const char* doc_id, uint8_t** block, size_t* block_length, int is_private);
+typedef struct hm_ds_db_type{
+    void* user_data;
+    hm_ds_db_insert_block insert_block;
+    hm_ds_db_insert_block_with_id insert_block_with_id;
+    hm_ds_db_get_block get_block;
+    hm_ds_db_update_block update_block;
+    hm_ds_db_rem_block rem_block;
+}hm_ds_db_t;
 ```
 
-**Credential store** interface is defined in <hermes/users_db_interface.h>
+**Credential store** interface is defined in <hermes/credential_store/bd.h>
 
 ```
-users_db_t* users_db_create(const char* endpoint, const char* db_name);
-db_status_t users_db_destroy(users_db_t* db);
+typedef uint32_t(*hm_cs_db_get_pub_by_id_t)(void *db, const uint8_t *id, const size_t id_length, uint8_t **key, size_t *key_length);
 
-db_status_t users_db_get_pub_key(users_db_t* db, const char* user_id, buffer_t* res);
+typedef struct hm_cs_db_type {
+    void *user_data;
+    hm_cs_db_get_pub_by_id_t get_pub;
+} hm_cs_db_t;
 ```
 
-**Keystore (Access token store)** interface is defined in <hermes/key_db_interface>
+**Keystore (Access token store)** interface is defined in <hermes/key_store/db.h>
 
 ```
-keys_db_t* keys_db_create(const char* endpoint, const char* db_name);
-db_status_t keys_db_destroy(keys_db_t* db);
+typedef uint32_t(*hm_ks_db_set_token)(
+        void* db, const uint8_t* block_id, const size_t block_id_length,
+        const uint8_t* user_id, const size_t user_id_length,
+        const uint8_t* owner_id, const size_t owner_id_length,
+        const uint8_t* read_token, const size_t read_token_length);
+typedef uint32_t(*hm_ks_db_get_token)(
+        void* db, const uint8_t* block_id, const size_t block_id_length,
+        const uint8_t* user_id, const size_t user_id_length,
+        uint8_t** write_token, size_t* write_token_id_length,
+        uint8_t** owner_id, size_t* owner_id_length);
+typedef uint32_t(*hm_ks_db_del_token)(
+        void* db, const uint8_t* block_id, const size_t block_id_length,
+        const uint8_t* user_id, const size_t user_id_length,
+        const uint8_t* owner_id, const size_t owner_id_length);
+typedef uint32_t(*hm_ks_db_get_indexed_rights)(
+        void* db, const uint8_t* block_id, const size_t block_id_length,
+        const size_t index, uint8_t** user_id,
+        size_t* user_id_length, uint32_t* rights_mask);
 
-db_status_t keys_db_get_key(keys_db_t* db, const char* doc_id, const char* user_id, uint8_t** key, size_t* key_length, uint8_t** owner_pub_key, size_t* owner_pub_key_length, int is_update);
-db_status_t keys_db_add_key(keys_db_t* db, const char* doc_id, const char* user_id, const uint8_t* key, const size_t key_length, const uint8_t* owner_pub_key, const size_t owner_pub_key_length, int is_update);
-db_status_t keys_db_del_key(keys_db_t* db, const char* doc_id, const char* user_id, int is_update);
+typedef struct hm_ks_db_type{
+    void* user_data;
+    hm_ks_db_set_token set_rtoken;
+    hm_ks_db_set_token set_wtoken;
+    hm_ks_db_get_token get_rtoken;
+    hm_ks_db_get_token get_wtoken;
+    hm_ks_db_get_indexed_rights get_indexed_rights;
+    hm_ks_db_del_token del_rtoken;
+    hm_ks_db_del_token del_wtoken;
+}hm_ks_db_t;
 ```
