@@ -18,6 +18,8 @@ The low-level interface of mid_hermes includes the following 4 classes:
 Hermes-core repository includes an usage example for low-level mid_hermes in [docs/examples/c/mid_hermes_low_level](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) directory.
 This example doesn't use any communication and assumes that all of the parts of Hermes are on a local machine.     
 
+## Building low-level example
+
 To build the low-level example, type:
 
 ```console
