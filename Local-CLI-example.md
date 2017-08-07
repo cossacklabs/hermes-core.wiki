@@ -1,8 +1,9 @@
 # Local CLI example   
 
-This is an example of using low-level functions of Hermes in order to implement all of Hermes’ server parts (Data store, Credential store, and Keystore) through a single app, which also serves as the Client entity.    
+This is an example of using low-level functions of Hermes-core in order to implement all of Hermes-core's server parts (Data store, Credential store, and Keystore) through a single app, which also serves as a Client entity.    
 
-The main Hermes client class is `mid_hermes_t` which can be found in `include/hermes/mid_hermes/mid_hermes.t` (in [mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)). We recommend using only this class for Hermes applications. However, in some cases, the use of `mid_hermes_t` is not very comfortable. In such cases, low-level [mid_hermes](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more useful.
+The main Hermes-core client class is `mid_hermes_t` which can be found in `include/hermes/mid_hermes/mid_hermes.t` (in [mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)). We recommend using only this class for Hermes-core applications. 
+However, in some cases, the use of `mid_hermes_t` is not very comfortable. In such cases, low-level [mid_hermes](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more useful.
 
 ## Low-level mid_hermes
 The low-level interface of mid_hermes includes the following 4 classes:
@@ -12,15 +13,14 @@ The low-level interface of mid_hermes includes the following 4 classes:
 3. `mid_hermes_ll_user_t` - user type
 4. `mid_hermes_ll_tocken_t` - read/update token type
 
-The use of low-level interface requires all the communication, data, keys, and tokens storage to be controlled by the user. Use it very carefully.
+> Note: The use of low-level interface requires all the communication, data, keys, and token storages to be controlled by the user. Use it very carefully.
 
-Hermes-core repository includes an example of usage for low-level mid_hermes in [docs/examples/c/mid_hermes_low_level](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) directory.
-
-The example doesn't use any communication and assumes that all of the parts of Hermes are on a local machine.     
+Hermes-core repository includes an usage example for low-level mid_hermes in [docs/examples/c/mid_hermes_low_level](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) directory.
+This example doesn't use any communication and assumes that all of the parts of Hermes are on a local machine.     
 
 To build the low-level example, type:
 
-```
+```console
 $ cd docs/examples/c/mid_hermes_low_level
 $ make
 $ docs/examples/c/mid_hermes_low_level/hermes_client_ll --help
