@@ -157,10 +157,10 @@ Use an appropriate service helper: `include/hermes/credential_store/service.h` o
 ```console
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
-`service` is a helper object which launches an infinite loop after the 'start' method has been called: receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking methodm so for a more efficient implementation, each service needs to be created in a separate thread. 
+`service` is a helper object, which launches an infinite loop after the 'start' method has been called to receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking method, so for a more efficient implementation, each service needs to be created in a separate thread. 
 
 The default Data/Credential/Keystore thread implementation may look like this:
-```
+```c
 void* data_store(void* arg){
   //create previously implemented transport instance (implement include/hermes/rpc/transport.h)
   hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
@@ -192,9 +192,9 @@ void* data_store(void* arg){
 }
 ```  
 
-### Client
-The component of Hermes that is the most important for the creation of client is `mid_hermes_t` with the following interface (`include/hermes/mid_hermes/mid_hermes.h`):
-```
+### 2. Client
+The element of Hermes-core that is the most important for the creation of Client is `mid_hermes_t` with the following interface ([`include/hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)):
+```c
 typedef struct mid_hermes_type mid_hermes_t;
 
 mid_hermes_t *mid_hermes_create(
@@ -250,10 +250,10 @@ hermes_status_t mid_hermes_deny_update_access(
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-To construct `mid_hermes_t` instance function `mid_hermes_create`, besides a user ID and a user private key (sk), three transports instances to Credential store, Data store, and Key store are needed respectively.
+To construct `mid_hermes_t` instance function `mid_hermes_create`, besides a user ID and a user private key (sk), three transports instances to Credential store, Data store, and Keystore are needed respectively.
 
 A typical process of creation of `mid_hermes_t` instance looks like this:
-```
+```c
   hm_rpc_transport_t* cs_transport=server_connect(CREDENTIAL_STORE_CONNECTION_PARAMS);
   hm_rpc_transport_t* ks_transport=server_connect(KEY_STORE_CONNECTION_PARAMS);
   hm_rpc_transport_t* ds_transport=server_connect(DATA_STORE_CONNECTION_PARAMS);
@@ -269,12 +269,12 @@ A typical process of creation of `mid_hermes_t` instance looks like this:
   }
   // mid_hermes_t created successfully
 ```
-> CREDENTIAL_STORE_CONNECTION_PARAM, KEY_STORE_CONNECTION_PARAM, DARA_STORE_CONNECTION_PARAMS - backend specific parameters necessary for such connections initialization (in TCP/IP case these are IP and PORT).
+> Note: `CREDENTIAL_STORE_CONNECTION_PARAM`, `KEY_STORE_CONNECTION_PARAM`, `DATA_STORE_CONNECTION_PARAMS` are backend-specific parameters necessary for initialising such connections (in TCP/IP these are IP and PORT).
 
-After a successful creation of `mid_hermes_t` instance, each intance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
+After a successful creation of `mid_hermes_t` instance, each instance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
 
 1. CREATE block
-```
+```c
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t block_id_length,
@@ -283,7 +283,7 @@ hermes_status_t mid_hermes_read_block(
 ```
 
 2. READ block
-```
+```c
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t block_id_length,
@@ -292,7 +292,7 @@ hermes_status_t mid_hermes_read_block(
 ```
 
 3. UPDATE block
-```
+```c
 hermes_status_t mid_hermes_update_block(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t block_id_length,
@@ -301,40 +301,40 @@ hermes_status_t mid_hermes_update_block(
 ```
 
 4. DELETE block
-```
+```c
 hermes_status_t mid_hermes_delete_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
 5. ROTATE block
-```
+```c
 hermes_status_t mid_hermes_rotate_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
 6. GRANT read access
-```
+```c
 hermes_status_t mid_hermes_grant_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
 7. GRANT update access
-```
+```c
 hermes_status_t mid_hermes_grant_update_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
 8. DENY read access
-```
+```c
 hermes_status_t mid_hermes_deny_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
 9. DENY update access
-```
+```c
 hermes_status_t mid_hermes_deny_update_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
