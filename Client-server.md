@@ -2,21 +2,23 @@
 
 ## Intro
 
-Currently, Hermes includes examples in C, Python, and Go. The Hermes application architecture requires four main system components:
+The Hermes-based application architecture requires 4 main system components:
 1. Credential Store: a trusted source of user/service public credentials.
 2. Data Store: a physical or logical unit for storing system data.
 3. Keystore: a physical or logical unit for storing data access control keys.
 4. Client: an active entity in the architecture that produces or consumes the data.
 
-Moreover, for security reasons all the system components need to be physically distributed (placed on different servers). Keystore and Data Store can theoretically be situated together.
+Moreover, all the system components need to be physically distributed to different servers (for security reasons). Keystore and Data Store can theoretically be placed together.
+
+> Note: A quick reminder that Hermes-core currently includes examples with tutorials in [C](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), and [Go](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial) - you may choose to familiarise yourself with those first before proceeding. 
+
 
 ## Architecture and design
-As an abstract framework, Hermes doesn't include any communication and storage components, only interfaces. Communication and storage (data store, credential store, key store) must be implemented before using Hermes.
+As an abstract framework, Hermes-core doesn't include any communication and storage components, only interfaces. Communication and storage entities (Data store, Credential store, Keystore) must be implemented before using Hermes-core.
 
-### Communication
-There is only one requirement towards communication between the components of Hermes - security. For this reason, Hermes has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under abstract transport that needs to be implemented by the user. Transport can be implemented using any available mechanism and it must implement next following interface (`include/hermes/rpc/transport.h`):
-```
-
+### Communication (Transport)
+There is only one requirement towards communication between the components of Hermes-core - security. For this reason, Hermes-core has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under the abstract transport that needs to be implemented by the user.  Such transport can be implemented through any available mechanism and it must be able to implement the following interface ([`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)):
+```c
 typedef uint32_t(*hm_rpc_transport_send_t)(void *transport, const uint8_t *buffer, const size_t buffer_length);
 
 typedef uint32_t(*hm_rpc_transport_recv_t)(void *transport, uint8_t *buffer, size_t buffer_length);
@@ -30,17 +32,17 @@ typedef struct hm_rpc_transport_type {
     void *user_data;
 } hm_rpc_transport_t;
 ```
-A simple TCP/IP socket transport implementation can be found in the following examples:
-`docs/examples/c/mid_hermes/common/transport.h`
-`docs/examples/c/mid_hermes/common/transport.c`
+A simple TCP/IP socket transport implementation can be found in the following examples:      
+[`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)     
+[`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)    
 
-To check transport interfaces for Python and Go, see the corresponding examples:
-- [Python example](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py),
-- [Go example](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go).
+To check out the transport interfaces for Python and Go, see the corresponding examples:
+- Python examples: [master/pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c) and [master/pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h),
+- Golang examples: [master/gohermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.c) and [master/gohermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.h).
 
 ### Data store
-Hermes doen't have specific requirements for the Data store database. Such database needs to be able to implement the following interface(`include/hermes/data_store/db.h`):
-```
+Hermes-core doesn't have special requirements for the Data store database. Such database needs to be able to implement the following interface ([`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)):
+```c
 typedef uint32_t(*hm_ds_db_insert_block)(
         void* db, const uint8_t* block, const size_t block_length,
         const uint8_t* meta, const size_t meta_length,
@@ -80,16 +82,15 @@ typedef struct hm_ds_db_type{
 }hm_ds_db_t;
 ```
 
-A simple filesystem-based data storage implementation can be found in examples [docs/examples/c/mid_hermes/data_store_service/db.h](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h) and [docs/examples/c/mid_hermes/data_store_service/db.c](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c).
+A simple filesystem-based data storage implementation can be found in [`docs/examples/c/mid_hermes/data_store_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h) and [`docs/examples/c/mid_hermes/data_store_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c).
 
-To check out the data store interfaces for Python and Go, see the appropriate examples:
+>To check out the Data store interfaces for Python and Go, see the appropriate examples:
 - [Python example](),
 - [Go example](). (`docs/examples/python/data_store.py` and `docs/examples/go/data_store.py`)
 
 ### Сredential store
-Hermes doesn't have special requirements towards Credential store database. The database needs to be able to implement the following interface - [include/hermes/credential_store/db.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h):
-```
-
+Hermes-core doesn't have special requirements towards the Credential store database. The database needs to be able to implement the following interface - [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h):
+```c
 typedef uint32_t(*hm_cs_db_get_pub_by_id_t)(void *db, const uint8_t *id, const size_t id_length, uint8_t **key, size_t *key_length);
 
 typedef struct hm_cs_db_type {
@@ -97,16 +98,15 @@ typedef struct hm_cs_db_type {
     // get public key by provided user id
     hm_cs_db_get_pub_by_id_t get_pub;
 } hm_cs_db_t;
-
 ```
 
-A simple filesystem-based Credential store realization can be found in the examples `docs/examples/c/mid_hermes/credential_storage_service/db.h` `docs/examples/c/mid_hermes/credential_storage_service/db.c`
+A simple filesystem-based Credential store implementation can be found in the following examples [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c)
 
-To check out the Credential store storage interfaces for Python and Go, see the corresponding examples: (`docs/examples/python/credential_store.py` and `docs/examples/go/credential_store.py`)
+>To check out the Credential store storage interfaces for Python and Go, see the corresponding examples: (`docs/examples/python/credential_store.py` and `docs/examples/go/credential_store.py`)
 
 ### Keystore
-Hermes doesn't have special requirements towards Keystore database. The database needs to be able to implement the following interface (`include/hermes/key_store/db.h`):
-```
+Hermes doesn't have special requirements towards Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
+```c
 typedef uint32_t(*hm_ks_db_set_token)(
         void* db, const uint8_t* block_id, const size_t block_id_length,
         const uint8_t* user_id, const size_t user_id_length,
@@ -145,16 +145,16 @@ typedef struct hm_ks_db_type{
 }hm_ks_db_t;
 ```
 
-A simple filesystem-based Keystorage realization can be found in the following examples: `docs/examples/c/mid_hermes/key_storage_service/db.h` `docs/examples/c/mid_hermes/key_storage_service/db.c`
+A simple filesystem-based Keystorage implementation can be found in the following examples: [`docs/examples/c/mid_hermes/key_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) and [`docs/examples/c/mid_hermes/key_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
 
-To check out the Keystore storage interfaces for Python and Go, see the corresponding examples:(`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
+>To check out the Keystore storage interfaces for Python and Go, see the corresponding examples:(`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
 
 ## Step by step
-After implementing all the necessary interfaces, the Hermes components can be created using the following method.
+After implementing all the necessary interfaces, the necessary Hermes-core components can be created using the following method:
 
-### Credential store, Data store, Keystore
+### 1. Credential store, Data store, Keystore
 Use an appropriate service helper: `include/hermes/credential_store/service.h` or `include/hermes/data_store/service.h` or `include/hermes/key_store/service.h`, i.e.:
-```
+```console
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
 `service` is a helper object which launches an infinite loop after the 'start' method has been called: receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking methodm so for a more efficient implementation, each service needs to be created in a separate thread. 
