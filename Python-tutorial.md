@@ -34,13 +34,13 @@ rm -rf themis
 ```
 
 And build Hermes:
-```
+```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 sudo make install
 ```
 The next step is building the keypair generator:
-```
+```console
 cd docs/examples/c/key_gen
 make
 cd -
