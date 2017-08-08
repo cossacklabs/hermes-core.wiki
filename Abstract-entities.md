@@ -2,7 +2,7 @@
 
 Hermes is split between the two core parts: 
 - Backend or Server-side (storage entity), which is outlined in this document,
-- Frontend or Client-side (Client), which is outlined in a [separate document](Hermes-client).
+- Frontend or Client-side (Client), which is outlined in a [separate document](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client).
 
 ### Storage
 
