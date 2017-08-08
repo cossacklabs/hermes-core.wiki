@@ -4,7 +4,7 @@
 
 To build Hermes-core, some dependencies need to be satisfied in the system first.         
 For Debian-like systems, install the following:
-```
+```console
 $ apt-get install build-essentials openssl-dev 
 ```
 
@@ -20,7 +20,7 @@ $ make
 ``` 
 ## Verify Hermes-core
 To verify Hermes-core, build and run the tests:
-```
+```console
 $ make test
 $ make check
 build/tests/rpc_test
