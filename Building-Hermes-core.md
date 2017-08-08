@@ -13,12 +13,12 @@ You also need to install [Themis](https://github.com/cossacklabs/themis/wiki/Bui
 ## Download and install   
 
 To build Hermes-core, open the terminal and type in the following command:
-```
+```console
 $ git clone https://github.com/cossacklabs/hermes-core
 $ cd hermes-core
 $ make
 ``` 
-## Verifying Hermes
+## Verify Hermes-core
 To verify Hermes-core, build and run the tests:
 ```
 $ make test
@@ -26,7 +26,7 @@ $ make check
 build/tests/rpc_test
 ```
 You're going to see a similar output on success:
-```
+```console
 == Entering suite #1, "rpc test" ==
 
 --> 3 check(s), 3 ok, 0 failed (0.00%)
@@ -76,3 +76,4 @@ build/tests/client_test
 
 [SUCCESS]
 ```
+Congratulations, you've successfully built Hermes-core.
