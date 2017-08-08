@@ -1,8 +1,8 @@
-# Components
+# Parts
 
-Hermes is split between two core components: 
-- Backend or server-side (storage entity), which is outlined in this document,
-- Frontend or client-side (client), which is outlined in a [separate document](Hermes-client).
+Hermes is split between the two core parts: 
+- Backend or Server-side (storage entity), which is outlined in this document,
+- Frontend or Client-side (Client), which is outlined in a [separate document](Hermes-client).
 
 ### Storage
 
