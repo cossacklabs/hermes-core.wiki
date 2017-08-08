@@ -23,11 +23,11 @@ Hermes allows using servers with limited trust level. A server is only used for 
 
 # Why Hermes does it better
 
-1. Hermes only uses well-studied, extremely secure cryptographic algorithms;
+1. Hermes only uses well-examined, extremely secure cryptographic algorithms;
 2. Hermes only uses end-to-end encryption with mutual authentication between the entities;
 3. Sensitive data is only ever processed in plain text within the client execution environment. Server-side components only operate with encrypted sensitive data;
 4. Compromisation of a single server-side component causes only limited damage.
 
 # Strong cryptographic base
 
-Hermes is built on top of [Themis](https://github.com/cossacklabs/themis), which is a high-level cryptographic services library that allows you to protect data at rest (in your database, files or wherever you store them in your application) and data in motion (e.g. travelling between client and server, server and server, application and application, etc.).
+Hermes (and correspondingly, Hermes-core) is built on top of [Themis](https://github.com/cossacklabs/themis), which is a high-level cryptographic services library that allows you to protect data at rest (in your database, files or wherever you store them in your application) and data in motion (e.g. travelling between client and server, server and server, application and application, etc.).
