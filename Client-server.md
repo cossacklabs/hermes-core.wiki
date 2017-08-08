@@ -84,7 +84,7 @@ typedef struct hm_ds_db_type{
 
 A simple filesystem-based data storage implementation can be found in [`docs/examples/c/mid_hermes/data_store_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h) and [`docs/examples/c/mid_hermes/data_store_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c).
 
->To check out the Data store interfaces for Python and Go, see the appropriate examples:
+To check out the Data store interfaces for Python and Go, see the appropriate examples:
 - [Python example](),
 - [Go example](). (`docs/examples/python/data_store.py` and `docs/examples/go/data_store.py`)
 
@@ -102,7 +102,7 @@ typedef struct hm_cs_db_type {
 
 A simple filesystem-based Credential store implementation can be found in the following examples [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c)
 
->To check out the Credential store storage interfaces for Python and Go, see the corresponding examples: (`docs/examples/python/credential_store.py` and `docs/examples/go/credential_store.py`)
+To check out the Credential store storage interfaces for Python and Go, see the corresponding examples: (`docs/examples/python/credential_store.py` and `docs/examples/go/credential_store.py`)
 
 ### Keystore
 Hermes doesn't have special requirements towards Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
@@ -147,7 +147,7 @@ typedef struct hm_ks_db_type{
 
 A simple filesystem-based Keystorage implementation can be found in the following examples: [`docs/examples/c/mid_hermes/key_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) and [`docs/examples/c/mid_hermes/key_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
 
->To check out the Keystore storage interfaces for Python and Go, see the corresponding examples:(`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
+To check out the Keystore storage interfaces for Python and Go, see the corresponding examples:(`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
 
 ## Step by step
 After implementing all the necessary interfaces, the necessary Hermes-core components can be created using the following method:
