@@ -5,7 +5,7 @@
     * [Oh, the Places You'll Go](https://github.com/cossacklabs/hermes-core/wiki/Usage-ideas)    
 - **Understanding Hermes**
     * [Understinding Hermes](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes)
-    * [Abstract entities](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities)
+    * [Abstract entities (Backend)](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities)
     * [Architecture of Hermes-core components](https://github.com/cossacklabs/hermes-core/wiki/Components)
     * [API description](https://github.com/cossacklabs/hermes-core/wiki/API)
     * [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
