@@ -21,7 +21,7 @@
 - **Customising Hermes**
   * [Build your own Hermes app (Theory)](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app)
   * [General plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan)
-  * [Hermes client](https://github.com/cossacklabs/hermes-core/wiki/building-app-client)
+  * [Hermes Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
   * [Hermes server](https://github.com/cossacklabs/hermes-core/wiki/building-app-server)
 
 - **Getting really deep**
