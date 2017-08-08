@@ -38,5 +38,5 @@
 
 ##  Getting really deep
 * 6.1. [What's where (Infrastructure)](file-map)
-* 6.2. [How to change something in Hermes](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes)
+* 6.2. [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
 * 6.3. [Industrial tests](testing-hermes)
