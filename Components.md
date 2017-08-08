@@ -29,7 +29,7 @@ typedef struct hm_rpc_transport_type {
 
 - Communication     
 Implementing this interface is enough for Hermes-core to function correctly.
-Hermes-core uses [Themis' Secure Session]() mechanism to create secure communication channels.
+Hermes-core uses [Themis' Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) mechanism to create secure communication channels.
 
 - Remote Procedure Call     
 For abstraction and simplicity, all the components of Hermes-core use internal remote procedure call protocol.
