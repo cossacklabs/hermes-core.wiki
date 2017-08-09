@@ -8,7 +8,7 @@ The Client-side component of Hermes-core is called `mid_hermes_t` and is declare
 
 `mid_hermes_t` represents all the Hermes-core's functions as a simple CRUD interface to an abstract remote storage.
 
-##### Interface
+## Interface
 
 [`include/hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h):
 ```c
@@ -90,7 +90,7 @@ A typical process of creation for `mid_hermes_t` instance looks like this:
 
 After a successful creation of `mid_hermes_t` instance, each of the interface methods can be called. Each `mid_hermes_t` interface method represents one of the operations that can be performed by Hermes-core:
 
-1. Create block
+### 1. Create block
 ```c
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -99,7 +99,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-2. Read block
+### 2. Read block
 ```c
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -108,7 +108,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-3. Update block
+### 3. Update block
 ```c
 hermes_status_t mid_hermes_update_block(
         mid_hermes_t *mid_hermes,
@@ -117,40 +117,40 @@ hermes_status_t mid_hermes_update_block(
         const uint8_t *meta, const size_t meta_length);
 ```
 
-4. Delete block
+### 4. Delete block
 ```c
 hermes_status_t mid_hermes_delete_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-5. Rotate block
+### 5. Rotate block
 ```c
 hermes_status_t mid_hermes_rotate_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-6. Grant read access
+### 6. Grant read access
 ```c
 hermes_status_t mid_hermes_grant_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-7. Grant update access
+### 7. Grant update access
 ```c
 hermes_status_t mid_hermes_grant_update_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-8. Deny read access
+### 8. Deny read access
 ```c
 hermes_status_t mid_hermes_deny_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-9. Deny update access
+### 9. Deny update access
 ```c
 hermes_status_t mid_hermes_deny_update_access(
         mid_hermes_t *mid_hermes,
