@@ -3,12 +3,12 @@
 ## Intro
 
 The Hermes-based application architecture requires 4 main system components:
-1. Credential Store: a trusted source of user/service public credentials.
-2. Data Store: a physical or logical unit for storing system data.
-3. Keystore: a physical or logical unit for storing data access control keys.
-4. Client: an active entity in the architecture that produces or consumes the data.
+1. **Credential Store**: a trusted source of user/service public credentials.
+2. **Data Store**: a physical or logical unit for storing system data.
+3. **Keystore**: a physical or logical unit for storing data access control keys.
+4. **Client**: an active entity in the architecture that produces or consumes the data.
 
-Moreover, all the system components need to be physically distributed to different servers (for security reasons). Keystore and Data Store can theoretically be placed together.
+Moreover, all the system components need to be physically distributed to different servers for security reasons (Keystore and Data Store can theoretically be placed together).
 
 > Note: A quick reminder that Hermes-core currently includes examples with tutorials in [C](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), and [Go](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial) - you may choose to familiarise yourself with those first before proceeding. 
 
@@ -84,10 +84,6 @@ typedef struct hm_ds_db_type{
 
 A simple filesystem-based data storage implementation can be found in [`docs/examples/c/mid_hermes/data_store_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h) and [`docs/examples/c/mid_hermes/data_store_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c).
 
-To check out the Data store interfaces for Python and Go, see the appropriate examples:
-- [Python example](),
-- [Go example](). (`docs/examples/python/data_store.py` and `docs/examples/go/data_store.py`)
-
 ### Сredential store
 Hermes-core doesn't have special requirements towards the Credential store database. The database needs to be able to implement the following interface - [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h):
 ```c
@@ -100,12 +96,11 @@ typedef struct hm_cs_db_type {
 } hm_cs_db_t;
 ```
 
-A simple filesystem-based Credential store implementation can be found in the following examples [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c)
+A simple filesystem-based Credential store implementation can be found in the following examples: [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c)
 
-To check out the Credential store storage interfaces for Python and Go, see the corresponding examples: (`docs/examples/python/credential_store.py` and `docs/examples/go/credential_store.py`)
 
 ### Keystore
-Hermes doesn't have special requirements towards Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
+Hermes-core doesn't have special requirements towards Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
 ```c
 typedef uint32_t(*hm_ks_db_set_token)(
         void* db, const uint8_t* block_id, const size_t block_id_length,
@@ -147,8 +142,6 @@ typedef struct hm_ks_db_type{
 
 A simple filesystem-based Keystorage implementation can be found in the following examples: [`docs/examples/c/mid_hermes/key_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) and [`docs/examples/c/mid_hermes/key_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
 
-To check out the Keystore storage interfaces for Python and Go, see the corresponding examples:(`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
-
 ## Step by step
 After implementing all the necessary interfaces, the necessary Hermes-core components can be created using the following method:
 
@@ -157,7 +150,7 @@ Use an appropriate service helper: `include/hermes/credential_store/service.h` o
 ```console
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
-`service` is a helper object, which launches an infinite loop after the 'start' method has been called to receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking method, so for a more efficient implementation, each service needs to be created in a separate thread. 
+The `service` is a helper object, which launches an infinite loop after the 'start' method has been called to receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking method, so for a more efficient implementation, each service needs to be created in a separate thread. 
 
 The default Data/Credential/Keystore thread implementation may look like this:
 ```c
@@ -273,7 +266,7 @@ A typical process of creation of `mid_hermes_t` instance looks like this:
 
 After a successful creation of `mid_hermes_t` instance, each instance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
 
-1. CREATE block
+#### 1. CREATE block
 ```c
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -282,7 +275,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-2. READ block
+#### 2. READ block
 ```c
 hermes_status_t mid_hermes_read_block(
         mid_hermes_t *mid_hermes,
@@ -291,7 +284,7 @@ hermes_status_t mid_hermes_read_block(
         uint8_t **meta, size_t *meta_length);
 ```
 
-3. UPDATE block
+#### 3. UPDATE block
 ```c
 hermes_status_t mid_hermes_update_block(
         mid_hermes_t *mid_hermes,
@@ -300,40 +293,40 @@ hermes_status_t mid_hermes_update_block(
         const uint8_t *meta, const size_t meta_length);
 ```
 
-4. DELETE block
+#### 4. DELETE block
 ```c
 hermes_status_t mid_hermes_delete_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-5. ROTATE block
+#### 5. ROTATE block
 ```c
 hermes_status_t mid_hermes_rotate_block(
         mid_hermes_t *mid_hermes, 
         const uint8_t *block_id, const size_t block_id_length);
 ```
-6. GRANT read access
+#### 6. GRANT read access
 ```c
 hermes_status_t mid_hermes_grant_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-7. GRANT update access
+#### 7. GRANT update access
 ```c
 hermes_status_t mid_hermes_grant_update_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-8. DENY read access
+#### 8. DENY read access
 ```c
 hermes_status_t mid_hermes_deny_read_access(
         mid_hermes_t *mid_hermes,
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-9. DENY update access
+#### 9. DENY update access
 ```c
 hermes_status_t mid_hermes_deny_update_access(
         mid_hermes_t *mid_hermes,
