@@ -1,10 +1,12 @@
-Hermes might be also described as a wrapper around a database where the exact database-type used does not matter. We've designed Hermes to be used in a fashion where different stores (Credential store, Data store, and Keystore) can be local, remote, unified, or have intentionally different architectures. They are passed to Hermes as parameters, and if the implementation fits the interface, anything can be used for storing Hermes' data, including with means as esoteric as possible usage of blockchain as a memory for Keystore, revocation and validation.
+Hermes-core might be also described as a wrapper around a database where the exact database-type used does not matter.
 
-Each of the storage entities for hermes has its own interface: see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h), [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h), and [`<include/hermes/key_store/db.h>`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h) respectively.
+We've designed Hermes-core to be used in a fashion where different stores (Credential store, Data store, and Keystore) can be local, remote, unified, or have intentionally different architectures. They are passed to Hermes-core as parameters, and if the implementation fits the interface, anything can be used for storing Hermes-core's data, including with something as esoteric as a possible usage of blockchain for Keystore (i.e. for revocation and validation).
+
+Each of the storage entities for Hermes-core has its own interface: see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h), [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h), and [`<include/hermes/key_store/db.h>`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h) respectively.
 
 ### Data store
-Hermes doen't have any special requirements for the Data store database. The database just needss to be able to implement the following interface([`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)):
-```
+Hermes-core doesn't have any special requirements towards the Data store database. The database just needss to be able to implement the following interface ([`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)):
+```c
 typedef uint32_t(*hm_ds_db_insert_block)(
         void* db, const uint8_t* block, const size_t block_length,
         const uint8_t* meta, const size_t meta_length,
@@ -46,12 +48,10 @@ typedef struct hm_ds_db_type{
 
 A simple filesystem-based Data storage implementation can be found in the examples: [`docs/examples/c/mid_hermes/data_store_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h) and [`docs/examples/c/mid_hermes/data_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c).
 
-To check data store storage interfaces for Python and Go see appropriate examples (`docs/examples/python/data_store.py` and `docs/examples/go/data_store.py`)
 
 ### Credential store
-Hermes doesn't have special requirements for Credential store database. Data base need to implement next interface([`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)):
-```
-
+Hermes-core doesn't have special requirements for Credential store database. Database needs to be able to implement the following interface ([`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)):
+```c
 typedef uint32_t(*hm_cs_db_get_pub_by_id_t)(void *db, const uint8_t *id, const size_t id_length, uint8_t **key, size_t *key_length);
 
 typedef struct hm_cs_db_type {
@@ -62,13 +62,12 @@ typedef struct hm_cs_db_type {
 
 ```
 
-A simple filesystem-based Credential store database implementation can be found in the following examples: [`docs/examples/c/mid_hermes/credential_storage_service/db.h`] and [`docs/examples/c/mid_hermes/credential_storage_service/db.c`]().
+A simple filesystem-based Credential store database implementation can be found in the following examples: [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) and [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c).
 
-To check the Credential store storage interfaces for Python and Go, see the appropriate examples ([`docs/examples/python/credential_store.py`]() and [`docs/examples/go/credential_store.py`]())
 
 ### Keystore
-Hermes doen't have any special requirements for the Keystore database. The database needs to be able to implement the following interface - [`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
-```
+Hermes-core doesn't have any special requirements towards the Keystore database. The database needs to be able to implement the following interface - [`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
+```c
 typedef uint32_t(*hm_ks_db_set_token)(
         void* db, const uint8_t* block_id, const size_t block_id_length,
         const uint8_t* user_id, const size_t user_id_length,
@@ -107,19 +106,18 @@ typedef struct hm_ks_db_type{
 }hm_ks_db_t;
 ```
 
-A simple filesystem-based Keystore database realization can be found in examples `docs/examples/c/mid_hermes/key_storage_service/db.h` `docs/examples/c/mid_hermes/key_storage_service/db.c`
+A simple filesystem-based Keystore database realization can be found in the examples: [`docs/examples/c/mid_hermes/key_store_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) and [`docs/examples/c/mid_hermes/key_store_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
 
-To check key store storage interfaces for Python and Go see appropriate examples (`docs/examples/python/key_store.py` and `docs/examples/go/key_store.py`)
 
 ## Step by step
-After implementing all the necessary interfaces, all the Hermes components may be created by an appropriate service helper ([`include/hermes/credential_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/service.h) or [`include/hermes/data_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h), or [`include/hermes/key_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)), for example:
-```
+After implementing all the necessary interfaces, all the Hermes-core components may be created by an appropriate service helper ([`include/hermes/credential_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/service.h) or [`include/hermes/data_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/service.h), or [`include/hermes/key_store/service.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/service.h)), for example:
+```c
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
-`service` helper is implemented as an infinite loop of command execution. For a more efficient implementation, each service needs to be created in a separate thread.
+The `service` helper is implemented as an infinite loop of command execution. For a more efficient implementation, each service needs to be created in a separate thread.
  
-The default data/credential/keystore thread implementation may look like this:
-```
+The default Data/Credential/Keystore thread implementation may look like this:
+```c
 void* data_store(void* arg){
   //create previously implemented transport instance (implement include/hermes/rpc/transport.h)
   hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
