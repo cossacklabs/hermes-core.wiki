@@ -1,6 +1,6 @@
-> Note: The Client for Hermes-core needs to have access to all the 3 Stores (Data store, Credential store, Keystore). The key (token) used by the Client must be present in the Credential store on the Server-side to allow for further operations on documents.
+The Client for Hermes-core needs to have access to all the 3 Stores (Data store, Credential store, Keystore). The key (token) used by the Client must be present in the Credential store on the Server-side to allow for further operations on documents.
 
-The Tutorials section of Hermes-core documentation features clients written in [C](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), and [Go](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial). It is strongly recommended that you try at least one tutorial and read the scientific paper on Hermes before creating your own Hermes-based app.
+It's also recommended that you take a look at example Clients written in [C](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c), [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py), and [Go](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go) before proceeding with building your own.
 
 ## Hermes-core client API interface:
 
