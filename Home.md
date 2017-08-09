@@ -28,8 +28,8 @@
 ## Customising Hermes
 4. How to [build your own](building-your-own-app) Hermes-based application. 
 * 4.1. [General plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan) / How to approach building Hermes-based apps
-* 4.2. [Core components: Hermes Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
-* 4.3. [Core components: Hermes Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
+* 4.2. [Main components: Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
+* 4.3. [Main components: Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
 
 ## Tutorials
 * 5.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
