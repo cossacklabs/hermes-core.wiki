@@ -1,29 +1,28 @@
 # Usage examples
-
-Hermes-core currently includes usage examples in C, Python, and Go.  
-The examples in Hermes use the file system as a storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport.   
-     
+   
 The main Hermes application architecture requires the four main system components:
 1. **Credential Store**,
 2. **Data Store**,
 3. **Keystore**,
 4. **Client**.    
 
->Note: For security reasons, all the system components need to be physically distributed to on different computers.   
-
+Hermes-core currently includes usage examples in C, Python, and Go for Client and an example in C for Credential/Data/Keystore.
+  
+The examples in Hermes use the file system as a storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport. 
+  
 ## Build examples       
-The examples can be found in [docs/examples/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples) folder of repository, and they consist of:
-1. `credential_store_service` - Credential store
-2. `data_store_service` - Data store
-3. `key_store_service` - Keystore
-4. `client` - Hermes client.
+The examples can be found in [docs/examples/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples) folder of repository (when available), and they consist of:
+1. [`credential_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/credential_store_service) - Credential store (for C).
+2. [`data_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/data_store_service) - Data store (for C).
+3. [`key_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/key_store_service) - Keystore (for C).
+4. `client` - Hermes client (for [C](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/client), [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py), and [Go](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go)).
 
-To build the examples, type:
-```
+To build the examples (in C), type:
+```console
 make examples
 ```
-In addition to building the examples, this command creates a test database folder structure and registers four test users (user1, user2, user3, user4) with private keys in files user1.priv, user2.priv, user3.priv, user4.priv respectively:
-```
+In addition to building the examples, this command creates a test database folder structure and registers four test users (`user1`, `user2`, `user3`, `user4`) with private keys in files `user1.priv`, `user2.priv`, `user3.priv`, `user4.priv` respectively:
+```console
 $ find db/
 db/
 db/key_store
@@ -34,8 +33,8 @@ db/credential_store/dXNlcjE=
 db/credential_store/dXNlcjM=
 db/credential_store/dXNlcjQ=
 ``` 
-To generate a keypair and register another user with USER_ID in test Hermes Credential store, type:
-```
+To generate a keypair and register another user with USER_ID in test Hermes-core Credential store, type:
+```console
 ./docs/examples/c/key_gen/key_pair_gen <file for private key store> ./db/credential_store/`echo -ne USER_ID | base64`
 ```
 
