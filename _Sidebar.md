@@ -13,6 +13,7 @@
 
 - **Using Hermes-core**
     * [Using Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Using-Hermes-core)
+    * [Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core)
     * [Building Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core)
     * [Building and using example apps](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples)
     * [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example)
