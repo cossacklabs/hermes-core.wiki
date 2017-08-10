@@ -29,7 +29,7 @@ The CREATE process for a Hermes' record consists of two phases:
 1. Encrypting record data and putting it into the recordset (in an appropriate place of the Data store);
 2. Distributing access control policy for that specific record.
 
-The overall record creation and acces distribution process looks like this:       
+The overall record creation and acces distribution process looks like this:         
 **Data owner** (authorised Hermes user):
 * creates a record _R_<sub>i</sub>;
 * generates READ and UPDATE (symmetric) keys - _K_<sub>R</sub> and _K_<sub>U</sub> respectively, which allow READ and UPDATE operations (for the record);
@@ -47,26 +47,26 @@ The overall record creation and acces distribution process looks like this:
 READ access – a permission for a user to read a record, decrypting it with a READ key.
 It’s assumed that the system user/service is in the possession of the private part of its credential before performing the READ operation. To READ a record, the system user/service performs the following operations:
 
-- downloads and unwraps READ key EU(KR) from the associated Keystore;
-- downloads and decrypts the encrypted record EKR(R) from the recordset.
+- downloads and unwraps READ key _E_<sub>U</sub>(_K_<sub>R</sub>) from the associated Keystore;
+- downloads and decrypts the encrypted record E<sub>_K_<sub>R</sub></sub>(_R_<sub></sub>) from the recordset.
 
 The system user/service does not download (nor is permitted to download) the record’s UT, which is considered to be a secret information with respect to the user with READ access.
 
 ### Update
 It’s assumed that the system user/service ejected private part of its credential before performing the UPDATE. To UPDATE a record system, the user/service performs the following operations:
 
-- downloads and unwraps encrypted READ and UPDATE keys – EU(KR), EU(KU) from the associated Keystore;
-- downloads and decrypts the encrypted record EKR(R) from the recordset;
-- calculates current record update tag: UT = MACKU(R);
+- downloads and unwraps encrypted READ and UPDATE keys – _E_<sub>_U_</sub>(_K_<sub>R</sub>), _E_<sub>U</sub>(_K_<sub>U</sub>) from the associated Keystore;
+- downloads and decrypts the encrypted record E<sub>_K_<sub>R</sub></sub>(R<sub>i</sub>) from the Data store;
+- calculates current record update tag: UT<sub>old</sub> = MACKU(R);
 - processes the record;
-- calculates a new update tag for updated record: UTupd = MACKU(Rupd);
-- encrypts the updated data with READ key EKR(Rupd);
-- uploads UT, EKR(Rupd), UTupd to the recordset.
+- calculates a new update tag for updated record: UTupd = MAC<sub>_K_<sub>U</sub></sub>(_R_<sub>i_upd</sub>);
+- encrypts the updated data with READ key E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>);
+- uploads _UT_<sub>old</sub>, E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), _UT_<sub>upd</sub> to the recordset.
 
-Upon receiving the abovementioned data, a recordset will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT == UTold. If the equation holds, the data store will overwrite the record with the received EKR(Rupd), UTupd. This way the recordset never processes the records in plain text.
+Upon receiving the abovementioned data, a recordset will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT<sub>old</sub> == UT<sub>stored</sub>. If the equation holds, the data store will overwrite the record with the received  E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), UT<sub>upd</sub>. This way the recordset never processes the records in plain text.
 
 ### Delete
-Deleting records is a particular simplified case of record UPDATE, where Rupd == NULL, so there is no need for the updater to calculate and send EKR(Rupd).
+Deleting records is a particular simplified case of record UPDATE, where _R_<sub>upd</sub> == NULL, so there is no need for the updater to calculate and send _E_<sub>_K_<sub>_R_</sub></sub>(_R_<sub>i_upd</sub>).
 
 ### Revoke access
 Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the record Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
