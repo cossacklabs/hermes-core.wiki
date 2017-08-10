@@ -13,22 +13,35 @@ Such representation of documents allows implementing infinitely complex hierarch
 
 Operations on documents in Hermes come down to 4 classic data manipulation algorithms (CRUD) and their rights management:
 
-- Document creation - CREATE block with special content,
-- Reading document structure - READ block,
-- Adding a block to a document - UPDATE block,
-- Deleting block from a document - UPDATE block,
-- Updating the document structure - UPDATE block,
-- Deleting a block - UPDATE block.
+- Document creation - CREATE block with special content;
+- Reading document structure - READ block;
+- Adding a block to a document - UPDATE block;
+- Deleting block from a document - UPDATE block;
+- Updating the document structure - UPDATE block;
+- Deleting a block - DELETE block.
 
 The distribution of CRUD permissions to data blocks in Hermes is carried out cryptographically and described in details below. All this works similarly in Hermes-core, with the only exception that documents do not subdivide further into blocks.
 
 ## Processes
 
-### Create (and grant access)
-Creating a record consists of two phases:
-- encrypting record data and putting it into the recordset (in an appropriate place of the Data store);
-- distributing access control policy for that specific record.
+### CREATE (and grant access)
+The CREATE process for a Hermes' record consists of two phases:
+1. Encrypting record data and putting it into the recordset (in an appropriate place of the Data store);
+2. Distributing access control policy for that specific record.
 
+The overall record creation and acces distribution process looks like this:       
+**Data owner** (authorised Hermes user):
+* creates a record _R_<sub>i</sub>;
+* generates READ and UPDATE (symmetric) keys - _K_<sub>R</sub> and _K_<sub>U</sub> respectively, which allow READ and UPDATE operations (for the record);
+* encrypts _R_<sub>i</sub> with _K_<sub>R</sub> and produces E<sub>_K_<sub>R</sub></sub>(R<sub>i</sub>);
+* calculates MAC (cryptographically secure message authentication code) with _K_<sub>U</sub>: MAC<sub>K<sub>U</sub></sub>(_R_<sub>i</sub>);
+* sends E<sub>_K_<sub>R</sub></sub>(R<sub>i</sub>) and MAC<sub>K<sub>U</sub></sub>(_R_<sub>i</sub>)(Update tag) to Data store;
+* requests user’s/service’s public credential U (public key U) from Credential store;
+* receives the requested public key U from Credential store;
+* for READ access, wraps _K_<sub>R</sub> for user with public key U: _E_<sub>U</sub>(_K_<sub>R</sub>);
+* for READ access, publishes wrapped ACKs _E_<sub>U</sub>(_K_<sub>R</sub>) to Keystore;
+* for UPDATE access (UPDATE and DELETE), wraps _K_<sub>U</sub> for user with public key U: _E_<sub>U</sub>(_K_<sub>U</sub>);
+* for UPDATE access, publishes _E_<sub>U</sub>(_K_<sub>U</sub>) to the Keystore.
 
 ### Read
 READ access – a permission for a user to read a record, decrypting it with a READ key.
