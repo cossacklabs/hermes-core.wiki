@@ -330,10 +330,13 @@ panic: MidHermes read block error
 So the data is gone, deleted by user2 who gained all the permissions.
 
 ### Summary
-Summary about the tutorial. (in the process of discussion). 
+
+As you can see, launching the storage entities for data, public and encryption keys for Hermes-core is easy, and the process of granting/revoking permissions (access) to the data between authorised users in Hermes-core is very straightforward and convenient. 
+
+We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes core - and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan).
 
 
-The similar tutorial is also available for the C language [here](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/) and Python.
+The similar tutorial is also available for the C language [here](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/) and [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial).
 
 
 
