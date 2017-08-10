@@ -46,4 +46,5 @@ It’s assumed that sensitive data should be processed in plain text only within
 
 4) **Credential store**: a trusted source of user/service public credentials (and possible Keystore / Data store public credentials). Users use Credential store to wrap ACKs for specific users while distributing access control policy for their data. It’s expected that other entities communicate with the Credential store via authenticated channels.
 
+You can read about Data store, Keystore, and credential store in more details in [Abstract entities](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities).
 
