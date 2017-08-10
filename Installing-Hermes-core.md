@@ -8,6 +8,8 @@ Hermes-core is available for installation from Cossack Labs' own repository for 
 `*.rpm:`
 - CentOS: 7.
 
+If you would like to _build_ Hermes-core, see the [Building Hermes-core article in the documentation](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core).
+
 ## Installing for Debian
 
 **1. Add CossackLabs’ official GPG key:**
