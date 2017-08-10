@@ -1,46 +1,35 @@
-# Testing Hermes performance
+# Testing the performance of Hermes-core
 
-In .. .. .. is performance / stability testing suite we've used with Hermes-core to ensure it's resilience to bugs etc. Here's what we did and here's how it worked: 
+We thoroughly tested Hermes-core to ensure it is bug-free.  
+The testing process was subdivided into the following stages:
+- Module testing,
+- Static code analysis,
+- Dynamic code analysis.
 
-## Testing A
+Here's what we did and here's how it worked:
 
-## Testing B 
-
-## Testing C
-
-
-# Testing Hermes-core
-
-The testing process for Hermes-core can be subdivided into the following blocks:    
-
-## Module testing (1-1)
+## Module testing
 
 Unit testing involves writing several test procedure calls and verifying the correctness of the returned values.    
-The main part of the interface functions of Hermes-core demand that backends (for Data/Credential/Keystore) and transport are implemented beforehand.
-To simlify the testing and eliminate the influence of additional factors, simplified in-memory backends have been implemented for Stores
-(Data store, Credential store, Keystore) and Transport using pipes. 
-The implementation and tests of backend and Transport can be found in the corresponding folder of the [`tests` folder in Hermes-core repository](https://github.com/cossacklabs/hermes-core/tree/master/tests).
-The [`tests/rpc`](https://github.com/cossacklabs/hermes-core/tree/master/tests/rpc) folder contains unit-tests of the RPC implemented with the help of the Transport mentioned above. 
+The majority of the interface functions of Hermes-core demands backends (for Data/Credential/Keystore) and transport to be implemented beforehand.   
+To simplify the testing and eliminate the influence of additional factors, simplified in-memory backends have been implemented for Stores (Data store, Credential store, Keystore) and transport using _pipes_. 
 
-A standard target test was added to the main Makefile for building tests. This means that you need to type the following command into the command line to build the tests:
+The implementation and tests of backend and transport can be found in the corresponding folder of the [`tests` folder in Hermes-core repository](https://github.com/cossacklabs/hermes-core/tree/master/tests). The [`tests/rpc`](https://github.com/cossacklabs/hermes-core/tree/master/tests/rpc) folder contains unit tests of the RPC implemented with the help of the transport mentioned above. 
+
+A standard target test was also added to the main Makefile for building tests. This means that you need to type the following command into the command line to build the tests:
 ```console
 make test
 ```
-
-To generate debug information, all the make targets support the DEBUG=yes flag.
+To generate DEBUG information, all the `make` targets support the `DEBUG=yes` flag.   
 To launch all the unit tests, a standard target check was added to Makefile. To launch all the tests, type the following into the terminal:
-
-
-```
+```console
 make check
 ```
+It's worth mentioning that the check target does not build the project.
 
-It's worth mentioning that the check tagrget does not assemble the project.
-Besides Unit testint, Hermes-core was also tested using static and dynamic code analysers. 
+In addition to unit testing, Hermes-core was also tested using static and dynamic code analysers. 
 
-
-
-## Static code analysis< (1-2)
+## Static code analysis
 
 For static code analysis we used cppcheck and clang static analysis tools.
 
@@ -167,7 +156,7 @@ Checking tests/rpc/server<sub>test</sub>.c …
 59/59 files checked 100% done
 ```
 
-## Dynamic code analysis (1-3)
+## Dynamic code analysis
 While the static code analysis is performed without executing the code (i.e. on the compilation stage), the dynamic analysis is performed during the code execution. 
 When analyzing the compiled code from a security perspective, dynamic analysis often means "fuzzing".
 The advantage of fuzzing is that it is almost fully devoid of false positives (which quite often takes place then static analisers are used). 
@@ -199,6 +188,7 @@ After compiling the test, let's launch:
 $ ./a.out
 ```
 
+If you've read this far into the documentation, congratulations! Contact us via info@cossacklabs.com - we have a nice surprise for you :)
 For all the testem Hermes-core functions, the result is the same - error-free:
 
 ```console
