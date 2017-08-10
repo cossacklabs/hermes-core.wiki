@@ -1,19 +1,28 @@
-To see Hermes working, you need to perform the following actions.
+To see Hermes-core working, you need to perform the following actions.
 
 > Note: Depending on your permissions, adding sudo might be necessary! 
 
 # **Install or build Hermes-core**
 
+Hermes-core is available for the following versions of operating systems:       
+`*.deb:`
+- Debian: Wheezy, Jessie, Stretch;
+- Ubuntu: Precise Pangolin, Trusty Tahr, Xenial Xerus, Yakkety Yak, Zesty Zapus.
+
+`*.rpm:`
+- CentOS: 7.
+
+
 ## Installing for Debian
 
-1. Add CossackLabs’ official GPG key:
-```     
+**1. Add CossackLabs’ official GPG key:**
+```console     
 curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```
-2. Verify fingerprint:    
+**2. Verify fingerprint:**    
                    
 Make sure that the key ID is `29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
-```
+```console
 $ sudo apt-key fingerprint | grep -A3 C8FFFACB`
 
 pub   4096R/C8FFFACB 2017-07-14`
@@ -21,10 +30,10 @@ pub   4096R/C8FFFACB 2017-07-14`
 uid                  Cossack Labs Limited <dev@cossacklabs.com>`
 ```
 
-3. Add repository     
+**3. Add repository**     
 
 _Variant 1_    
-```
+```console
 sudo add-apt-repository \
   "deb https://pkgs.cossacklabs.com/stable/debian \
   $(lsb_release -cs) \
@@ -32,26 +41,28 @@ sudo add-apt-repository \
 ```
 
 _Variant 2_    
-```
+```console
 echo "deb https://pkgs.cossacklabs.com/stable/debian \
   $(lsb_release -cs) \
   main" | \
   sudo tee /etc/apt/sources.list.d/cossacklabs.list
 ```
 
-4. Update the apt package index.     
-```
+**4. Update the apt package index:**     
+```console
 $ sudo apt-get update
 ```
 
-5. Install <package_name>
-```$ sudo apt-get install hermes-core```
+**5. Install Hermes-core**
+```console
+$ sudo apt-get install hermes-core
+```
 
 ## Installing for CentOS
  
-1. Add repository
+**1. Add repository**
 _Variant 1_
-```
+```console
 yum install -y yum-utils
 sudo yum-config-manager \
     --add-repo \
@@ -59,24 +70,23 @@ sudo yum-config-manager \
 ```
 
 _Variant 2_
-```
+```console
 curl -fsSL https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
   sudo tee /etc/yum.repos.d/cossacklabs.repo
 ```
 
-2. Update the yum package index
-```
+**2. Update the yum package index**
+```console
 sudo yum makecache fast
 ```
 
-3. Install packages
-```
+**3. Install packages**
+```console
 sudo yum install <hermes-core>
 ```
 
-
 ## Building Hermes-core 
-```
+```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 make 
@@ -84,14 +94,15 @@ make install
 ```
 
 # Running examples
+> Note: The examples are currently available for C. For Python and Go there are only examples of Client
 
 Download the repository with Hermes-core source (you can try to build it as well!) and examples: 
-```
+```console
 git clone https://github.com/cossacklabs/hermes-core
 ```
 
 Make examples: 
-```
+```console
 make examples
 ```
 
@@ -101,17 +112,18 @@ The local example can be found in `docs/examples/c/mid_hermes_low_level` folder 
 Before using this local example you need to register some "users" in Hermes.   
 
 To register a user with ID "USER", type this into the command line:
-```
+```console
 cd docs/examples/c/mid_hermes_low_level
 mkdir -p ./db/credential_store
 ../key_pair_gen USER.priv ./db/credential_store/`echo USER | base64`
 ```  
-Now add the block `file1.block` with meta "first block in HERMES" to Hermes as a USER, using the following command:
+
+Now add the block `file1.block` with meta "first block in HERMES" to Hermes-core as a USER, using the following command:
 ```
 ./hermes_client_ll add_block USER `cat USER.priv | base64` file1.block "first block in Hermes"
 ```
-Now you can see some new files in the Hermes storages:
-```
+Now you can see some new files in the Hermes-core storages:
+```console
 ./db/data_store/ZmlsZTEuYmxvY2sK/data                - encrypted block
 ./db/data_store/ZmlsZTEuYmxvY2sK/mac                 - Update TAG
 ./db/data_store/ZmlsZTEuYmxvY2sK/meta                - block meta
@@ -124,10 +136,10 @@ Now you can see some new files in the Hermes storages:
 
 > VVNFUgo=         - base64 encoded string "USER"
 
-> Note: Hermes doesn't have any requirements for the format of user and block identifiers. For Hermes, they are nothing more than an array of bytes (which are not necessarily printable). Because of this, we use base4 encoding for identifiers to use them in filenames (making those printable). 
+> Note: Hermes-core doesn't have any requirements for the format of user and block identifiers. For Hermes, they are nothing more than an array of bytes (which are not necessarily printable). Because of this, we use `base64` encoding for identifiers to use them in filenames (making those printable). 
 
 You can find the list of all the other commands supported by the example using the following command:
-```
+```console
 docs/examples/c/hermes_client_low_level --help
 usage: client <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
            <command>                         - executes the command to be performed by the client, see below;
@@ -150,7 +162,8 @@ commands:
 ```
 
 Congratulations!   
-Now that you see that Hermes-core is working, you can:
+Now that you see that Hermes-core is working, you can:    
+
 - study the [source code](https://github.com/cossacklabs/hermes-core) and the [architectural overview](https://github.com/cossacklabs/hermes-core/wiki/Components),
 - understand [how things work](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes),
 - read a more in-depth overview of the [examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples),
