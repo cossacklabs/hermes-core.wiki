@@ -1,16 +1,37 @@
 # API and processes
-Hermes API is a convenient library, which exposes the high-level functions of Hermes to consumer applications. Internally, it is a small wrapper around the Hermes-core remote APIs: it serialises requests from the consumer applications and forwards them to Hermes-core via communication channels. Since the requests may contain sensitive data, the communication channel between Hermes API and Hermes-core is encrypted and mutually authenticated through Secure Session from our [Themis cryptographic library](https://github.com/cossacklabs/themis). Since Secure Session is a stream-oriented protocol, the channel is also protected from replay attacks and request reordering.
 
-Hermes mostly operates on data blocks/records (combined into documents/recordsets) bound to each other by semantic and context relationships. Access control can be assigned on per-record (per-block) basis, in other words – with record granularity. However, there are no restrictions on how to divide a recordset into records. Using the cryptographic operations outlined below, we can define all the 4 classic data manipulation algorithms (CRUD) and their rights management:
+Hermes-core API is a convenient library, which exposes the high-level functions of Hermes-core to consumer applications.     
+Internally, it is a small wrapper around the Hermes-core remote APIs: it serialises requests from the consumer applications and forwards them to Hermes-core via communication channels. Since the requests may contain sensitive data, the communication channel between Hermes API and Hermes-core is encrypted and mutually authenticated through Secure Session from our [Themis cryptographic library](https://github.com/cossacklabs/themis). Since Secure Session is a stream-oriented protocol, the channel is also protected from replay attacks and request reordering.
 
-## Create (and grant access)
+## Records and blocks
+
+Hermes operates on documents (recordsets) bound to each other by semantic and context relationships. Documents and blocks that are stored in the Data store. Each of the documents is an infinite tree of blocks, and a block - the smallest data entity in Hermes’ terminology - is an indivisible data blob, recognized and processed by Hermes.
+  
+An analogy with a filesystem can be drawn - a document is a certain catalogue which can contain other catalogues (documents) and flies (blocks). A document in Hermes is not a physical, but a logical structure. A document is still a block, which contains not just a binary blob of data, but has some “content”. In the most basic case, such document-that-is-a-block would contain a list of block identifiers for the next-level (if we move from the “root” to the “leaves” of an abstract filesystem “tree”) of the corresponding subtree. Access control can be assigned on a per-document/per-block basis, in other words – with record granularity. 
+
+Such representation of documents allows implementing infinitely complex hierarchical structures while using (and building on) the basic unified tool which is Hermes-core. In Hermes-core the smallest indivisible entity is a document (recordset). Documents are stored in the Data store.
+
+Operations on documents in Hermes come down to 4 classic data manipulation algorithms (CRUD) and their rights management:
+
+- Document creation - CREATE block with special content,
+- Reading document structure - READ block,
+- Adding a block to a document - UPDATE block,
+- Deleting block from a document - UPDATE block,
+- Updating the document structure - UPDATE block,
+- Deleting a block - UPDATE block.
+
+The distribution of CRUD permissions to data blocks in Hermes is carried out cryptographically and described in details below.
+
+## Processes
+
+### Create (and grant access)
 Creating a record consists of two phases:
 - encrypting record data and putting it into the recordset (in an appropriate place of the Data store);
 - distributing access control policy for that specific record.
 
 > The process of granting access [...].
 
-## Read
+### Read
 READ access – a permission for a user to read a record, decrypting it with a READ key.
 It’s assumed that the system user/service is in the possession of the private part of its credential before performing the READ operation. To READ a record, the system user/service performs the following operations:
 
@@ -19,7 +40,7 @@ It’s assumed that the system user/service is in the possession of the private 
 
 The system user/service does not download (nor is permitted to download) the record’s UT, which is considered to be a secret information with respect to the user with READ access.
 
-## Update
+### Update
 It’s assumed that the system user/service ejected private part of its credential before performing the UPDATE. To UPDATE a record system, the user/service performs the following operations:
 
 - downloads and unwraps encrypted READ and UPDATE keys – EU(KR), EU(KU) from the associated Keystore;
@@ -32,13 +53,10 @@ It’s assumed that the system user/service ejected private part of its credenti
 
 Upon receiving the abovementioned data, a recordset will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT == UTold. If the equation holds, the data store will overwrite the record with the received EKR(Rupd), UTupd. This way the recordset never processes the records in plain text.
 
-
-## Delete
+### Delete
 Deleting records is a particular simplified case of record UPDATE, where Rupd == NULL, so there is no need for the updater to calculate and send EKR(Rupd).
 
-
-
-## Revoke access
+### Revoke access
 Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the record Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
 
 
