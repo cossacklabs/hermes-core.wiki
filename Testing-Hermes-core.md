@@ -2,9 +2,9 @@
 
 We thoroughly tested Hermes-core to ensure it is bug-free.  
 The testing process was subdivided into the following stages:
-- Module testing,
-- Static code analysis,
-- Dynamic code analysis.
+- [Module testing](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core#module-testing),
+- [Static code analysis](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core#static-code-analysis),
+- [Dynamic code analysis](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core#dynamic-code-analysis).
 
 Here's what we did and here's how it worked:
 
