@@ -60,7 +60,7 @@ $ sudo apt-get install hermes-core
 
 ## Installing for CentOS
  
-**1. Add repository**
+**1. Add repository**        
 _Variant 1_
 ```console
 yum install -y yum-utils
