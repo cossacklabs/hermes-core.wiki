@@ -1,4 +1,4 @@
-# API and processes
+## API and processes
 
 Hermes-core API is a convenient library, which exposes the high-level functions of Hermes-core to consumer applications.     
 Internally, it is a small wrapper around the Hermes-core remote APIs: it serialises requests from the consumer applications and forwards them to Hermes-core via communication channels. Since the requests may contain sensitive data, the communication channel between Hermes API and Hermes-core is encrypted and mutually authenticated through Secure Session from our [Themis cryptographic library](https://github.com/cossacklabs/themis). Since Secure Session is a stream-oriented protocol, the channel is also protected from replay attacks and request reordering.
@@ -20,7 +20,7 @@ Operations on documents in Hermes come down to 4 classic data manipulation algor
 - Updating the document structure - UPDATE block,
 - Deleting a block - UPDATE block.
 
-The distribution of CRUD permissions to data blocks in Hermes is carried out cryptographically and described in details below.
+The distribution of CRUD permissions to data blocks in Hermes is carried out cryptographically and described in details below. All this works similarly in Hermes-core, with the only exception that documents do not subdivide further into blocks.
 
 ## Processes
 
@@ -29,7 +29,6 @@ Creating a record consists of two phases:
 - encrypting record data and putting it into the recordset (in an appropriate place of the Data store);
 - distributing access control policy for that specific record.
 
-> The process of granting access [...].
 
 ### Read
 READ access – a permission for a user to read a record, decrypting it with a READ key.
@@ -59,4 +58,4 @@ Deleting records is a particular simplified case of record UPDATE, where Rupd ==
 ### Revoke access
 Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the record Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
 
-
+Please see the Hermes scientific paper for more details and illustrations for the processes described above.
