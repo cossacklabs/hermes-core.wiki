@@ -119,7 +119,7 @@ mkdir -p ./db/credential_store
 ```  
 
 Now add the block `file1.block` with meta "first block in HERMES" to Hermes-core as a USER, using the following command:
-```
+```console
 ./hermes_client_ll add_block USER `cat USER.priv | base64` file1.block "first block in Hermes"
 ```
 Now you can see some new files in the Hermes-core storages:
