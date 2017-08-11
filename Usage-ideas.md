@@ -15,10 +15,10 @@ When at least some of the aforementioned requirements are fulfilled, it signific
 
 A typical use-case for Hermes: an online medical service where the patients securely interact with the staff of multiple medical institutions. For example, a patient’s records contain a number of medical examination results, and the patient’s personal physician needs to be able to access all of them, while the employees of the medical institutions need to be able to access only the latest results to adjust their activities towards the patient. Leaving access control management to a medical service opens up a risk of an accidental privilege misplacement or an intentional data leak. Being able to manage the access permissions only from trusted endpoints enables provable security for collaboration of such datasets.
 
-**Enforcing access control cryptographically**
+**Enforcing access control cryptographically**      
 The access control distribution in Hermes is based on possession of cryptographic key and is much stronger than traditional operation guidelines and algorithmic mechanisms.
 
-**Provision of controlled secure data sharing in an environment with limited trust to server**
+**Provision of controlled secure data sharing in an environment with limited trust to server**      
 Hermes allows using servers with limited trust level. A server is only used for storage of *encrypted* sensitive data.
 
 # Why Hermes does it better
