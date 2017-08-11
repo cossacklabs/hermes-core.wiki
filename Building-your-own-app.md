@@ -1,15 +1,17 @@
-# How to build Hermes-based app
+# How to build a Hermes-based app
 
+1. Building Hermes-based app starts with understanding the architecture of target solution: do the clients and data stores reside on different servers? Should the app perform remote or local operations? What can be trusted and what cannot? Depending on these factors, different layouts should be chosen:
 
-Building Hermes-based app starts with understanding the architecture of target solution: do the clients and data stores reside on different servers? Should the app perform remote or local operations? What's trusted and what's not? Depending on these factors, different layouts should be chosen:
+- **Distributed**, client-server;
+- **Integrated**, client-server, pieces aligned in a custom way;
+- **Compact**, single-node.
 
-> Expand with different architecture descriptions from the eyes of application, not Hermes itself. Might want to use unbiased minds (Mike, Anastasia). 
+For example, let's take one typical use-case for Hermes - [an online medical service where the patients securely interact with the staff of multiple medical institutions](https://github.com/cossacklabs/hermes-core/wiki/Usage-ideas). Let's say, we have user's (patient's) records that contain a number of medical examination results, and the patient’s personal physician needs to be able to access all of them, while the employees of the medical institutions need to be able to access only the latest results to adjust their activities towards the patient.
 
-- **Distributed**, client-server
-- **Integrated**, client-server, pieces aligned in a custom 
-- **Compact**, single-node
+Our goal would be to implement such an encryption scheme, where the user (patient) is the only one who can read his/her every medical record, and is the one who can further distribute the rights to some pieces of data (i.e. the MD gets access to most of the medical data, while a nurse can only see a limited number of records necessary for the exact procedures).
+We must also decide where we are going to store the records, tokens, users credentials, etc. 
 
-02. Go through the plan - link to the general integration plan. 
+02. Having decided upon the general outline of the Hermes-based app we want to build, we can proceed to the [App building plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan).
 
-03. Understand core components: read the paper to better understand which entities to what. 
+03. It is highly advisable to familiarise yourself with the scientific Hermes paper to deeply understand the core components - which entities do what. 
 
