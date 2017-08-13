@@ -235,7 +235,7 @@ And let's make sure that `user2` has no access to the data:
 error: block getting error
 ```
 
-As we can see - `user2` indeed has no access to the data. But let's now grant READ permissions to `user2`:
+As we can see - `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
 ```console
 ./docs/examples/c/mid_hermes/client/client grant_read user1 `cat  user1.priv|base64` "somefile" "user2"
 ```
