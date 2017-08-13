@@ -10,6 +10,7 @@ The infrastructure of Hermes-core is divided into 3 parts (you can read more abo
 - Credential store (storage entity for the users' public keys with the help of which the authentification and authorization take place).
 
 ## Installing the necessary libraries
+
 Let's install the libraries and utilities that we're going to need.
 For Debian 9 "Stretch" the command will be:
 ```console
@@ -103,8 +104,7 @@ Let's create another user, this time with `user2` identifier:
 
 ## Launching services     
 
-Now we need to launch all the necessary services that we have built. They can all be launched in separate console tabs:
-
+Now we need to launch all the necessary services that we have built. This can be done in separate console tabs:    
 _Credential store_     
 ```console
 ./docs/examples/c/mid_hermes/credential_store_service/cs
@@ -134,7 +134,7 @@ cd pyhermes
 python setup.py install
 cd -
 ```
-Our Client app is ready to be used. Now this is where the fun begins.
+Our Client app is ready to be used. Now, this is where the fun begins.
 
 ## Adding data
  
@@ -167,7 +167,7 @@ done
 The command remains the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commands, the changes will most often be about changing the command type and the `--meta` parameter will be added/deleted.
 
 So now the content and the meta data we transferred before is displayed for us.
-All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in base64 format - `c29tZWZpbGU=`.
+All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `c29tZWZpbGU=`.
 This `ls ../db/data_store/c29tZWZpbGU=` folder will contain 3 files:
 
 ```
@@ -255,15 +255,14 @@ Ok, we got an error so everything is functioning as intended.
 
 ## Granting UPDATE permissions 
 
-Now let's grant the permission to UPDATE to `user2`:
+Now, let's grant the permission to UPDATE to `user2`:
 ```console
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --grant_update --for_user=user2
-
 granted update access <somefile> for user <user2>
 done
 ```
 
-Let's now update and read the file:
+Let's update the file and read it:
 ```console
 echo "user 2 data" > somefile
 ```
@@ -282,7 +281,7 @@ done
 
 ## Adding one more user and distributing permissions further     
 
-Let's now add `user3` just as we did before with `user2` to be able to grant permissions from `user2` to `user3`:
+Let's now add `user3` just as we did before with `user2`, to be able to grant permissions from `user2` to `user3`(using the credentials of `user2`):
 
 ```console
 cd ..
@@ -290,10 +289,9 @@ cd ..
 cd -
 ```
 
-Granting access/permissions now from `user2` to `user3`:
+Granting access/permissions from `user2` to `user3`:
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --grant_read --for_user=user3
-
 granted read access <somefile> for user <user3>
 done
 ```
@@ -306,7 +304,7 @@ python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc
 done
 ```
 
-Making sure that `user3` has no permission to perform UPDATE on the data just yet:
+Making sure that `user3` has no permission to perform UPDATE on the data:
 ```console
 python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --update --meta first-file
 Traceback (most recent call last):
@@ -317,7 +315,7 @@ hermes.error: MidHermes.delBlock error
 
 ## Revoking READ access
 
-To revoke the read access from `user3`, do the following:
+To revoke the read access from `user3`(as `user2`), do the following:
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
 revoked read access <somefile> for user <user3>
@@ -356,17 +354,16 @@ python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc
 done
 ```
 
-## Deleting the file
+## Deleting the record
 
-Let's elegantly finish this transfer of rights to the data by deleting the record altogether:
+Let's elegantly finish this transfer of rights to the data by deleting the record altogether(acting as `user2`):
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --delete
-
 deleted <somefile>
 done
 ```
 
-And now let's make sure that the data now is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter):    
+And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter):    
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
 Traceback (most recent call last):
@@ -374,7 +371,7 @@ Traceback (most recent call last):
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
 hermes.error: MidHermes.getBlock error    
 ```
-
+The `MidHermes.getBlock error` confirms that it's now impossible to get the block as it had been deleted.
 So the data is gone, deleted by `user2` who gained all the permissions.
 
 ### Summary
