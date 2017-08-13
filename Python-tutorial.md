@@ -4,28 +4,28 @@ In this tutorial, we are going to launch storage entities for data, public and e
 
 ## Launching the storage entities
 
-The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity here and in the paper):
+The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity here and in the [scientific paper on Hermes]):
 - Data store (data storage entity),
 - Keystore (storage entity for keys with the help of which the data is encrypted),
-- Credential store (storage entity for the users' public keys with the help of which the authentification and authorisation take place).
+- Credential store (storage entity for the users' public keys with the help of which the authentification and authorization take place).
 
 ## Installing the necessary libraries
 Let's install the libraries and utilities that we're going to need.
-For Debian "stretch" the command will be:
-```
+For Debian 9 "Stretch" the command will be:
+```console
 sudo apt update && sudo apt install build-essential libssl1.0-dev git clang python3-dev
 ```
 
 For all other Debian versions, use:
-```
+```console
 sudo apt update && sudo apt install build-essential libssl-dev git clang python3-dev   
 ```
 
-We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](), `clang` as a compiler, and `python-dev` for our client written in Python.
+We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), [`clang`](https://clang.llvm.org/) as a compiler, and [`python-dev`](https://pypi.python.org/pypi/dev) for our client written in Python.
 
-Now let's install Themis:
+Let's install Themis:
 
-```
+```console
 git clone https://github.com/cossacklabs/themis
 cd themis
 sudo make install
@@ -33,24 +33,24 @@ cd ..
 rm -rf themis
 ```
 
-And build Hermes:
+And build Hermes-core:
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 sudo make install
 ```
-The next step is building the keypair generator:
+The next step is to build the keypair generator:
 ```console
 cd docs/examples/c/key_gen
 make
 cd -
 ```
 
-## Building all the services necessary for the Hermes infrastructure
+## Building all the services necessary for the Hermes-core infrastructure
 
 ### Credential store
 
-```
+```console
 cd docs/examples/c/mid_hermes/credential_store_service
 make
 cd -
@@ -58,7 +58,7 @@ cd -
 
 ### Data store
 
-```
+```console
 cd docs/examples/c/mid_hermes/data_store_service
 make
 cd -
@@ -66,7 +66,7 @@ cd -
 
 ### Keystore
 
-```
+```console
 # build key store service
 cd docs/examples/c/mid_hermes/key_store_service
 make
@@ -77,51 +77,56 @@ cd -
 
 With the following command, we are creating a folder structure in which the services we are creating will store the data:
 
-```
+```console
 # create folder structure
 mkdir -p db/credential_store
 mkdir -p db/key_store
 mkdir -p db/data_store
 ```
 
-## Generating keys for users
+## Generating user keys
 
-User 1
+`User 1`
 
-```
+```console
 ./docs/examples/c/key_gen/key_pair_gen  user1.priv db/credential_store/`echo -ne user1 | base64`
 ```
-Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in base64. In our case, it is going to be `user1`.
+Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
 
-> Note: It is important that the filename is in the correct base64 format as consequently it will be used as user identifier.    
+> Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.    
 
-Now let's create another user with `user2` identifier:
+Let's create another user, this time with `user2` identifier:
 
-```
+```console
 ./docs/examples/c/key_gen/key_pair_gen  user2.priv db/credential_store/`echo -ne user2 | base64`
 ```
 
+## Launching services     
+
 Now we need to launch all the necessary services that we have built. They can all be launched in separate console tabs:
 
-Credential store
-```
+_Credential store_     
+```console
 ./docs/examples/c/mid_hermes/credential_store_service/cs
 ```
 
-Keystore 
-```
+_Keystore_     
+```console
 ./docs/examples/c/mid_hermes/key_store_service/ks
 ```
 
-Data store
-```
+_Data store_     
+```console
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
 Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
 
-So now let's install the Python client for Hermes:
-```
+## Installing Client
+
+To install the Python client for Hermes-core, do the following:    
+
+```console
 sudo apt install python3 virtualenv
 virtualenv --python=python3 hermes_env
 source hermes_env/bin/activate
@@ -129,36 +134,37 @@ cd pyhermes
 python setup.py install
 cd -
 ```
-Our client app is ready to be used. Now, this is where the fun begins.
+Our Client app is ready to be used. Now this is where the fun begins.
 
+## Adding data
  
 Let's add some data - for example, let's create a file with simple content:    
 
-```
+```console
 echo "some content" > testfile
 ```
 
-```
+```console
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc testfile --add --meta first-file
-
 added <.testfile> with meta <first-file>
 done
 ```
 
-* `--id user1` - specifying the identifier of the user from which we are executing an operation. This ID will tell Hermes which public key to use in its operations. 
-* `--sk ../user1.priv ` - here we're specifying our private key - the user1.priv key, convert it to base64 format and pass as an argument for `sk`.
-* `--doc testfile` - indicating where to read our file from.
-* `--add` - indicating that it is a command for adding data.
+* `--id user1` - specifies the identifier of the user from which we are executing an operation. This ID will tell Hermes-core which public key to use in its operations. 
+* `--sk ../user1.priv ` - here we're specifying our private key - the `user1.priv key`, convert it to `base64` format and pass as an argument for `sk`.
+* `--doc testfile` - indicates where to read our file from.
+* `--add` - indicates that it is a command for adding data.
 * `--meta first-file` - additional metadata that might be used by the current implementation of the Data store.
 
-Now let's try to read this data:
-```
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
+## Reading data    
 
+Let's try to read this data by typing the following:
+```console
+python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
 ('some content\n', 'first-file')
 done
 ```
-The command remains the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commandsб the changes will most often touch the change of command type and the `--meta` parameter will be added/deleted.
+The command remains the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commands, the changes will most often be about changing the command type and the `--meta` parameter will be added/deleted.
 
 So now the content and the meta data we transferred before is displayed for us.
 All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in base64 format - `c29tZWZpbGU=`.
@@ -171,25 +177,26 @@ meta
 ```
 
 To make sure that your data is truly encrypted, you can display it using:
-```
+```console
 cat ../db/data_store/c29tZWZpbGU=/data
 ```
 The output will be unprintable because the encrypted data is in binary state and you will not find the traces of the initial data in it. 
-Currently, only the person who had added the data can make can make changes to it. 
+Currently, only the person (`user`) who had added the data can make can make changes to it. 
 But let's change the initial file and update it in Hermes-core:
-```
+```console
 echo "some new content" > somefile
 ```
 
-Let's take another look at what is stored in Hermes-core:
-```
+And let's take another look at what is stored in Hermes-core now:
+```console
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
-
 ('some content\n', 'first-file')
 ```
 
-Let's now try updating the data while using the identifier (ID) and the key that belong to a different user:
-```
+## Updating the data    
+
+Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
 
 Traceback (most recent call last):
@@ -199,7 +206,7 @@ hermes.error: MidHermes.delBlock error
 ```
 As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
 
-```
+```console
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --update --meta first-file
 
 updated <somefile> with meta <first-file>
@@ -207,7 +214,7 @@ done
 ```
 
 Let's now output (display) the data to make sure it was indeed updated:
-```
+```console
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
 
 ('some new content\n', 'first-file')
@@ -229,8 +236,8 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 granted read access <somefile> for user <user2>
 done
 ```
-
-Here we added a new argument `--for_user=user` to indicate to which user we are granting the access (READ permission in this case). 
+Here we added a new argument `--for_user=user` to indicate, which user we are granting the access to (READ permission in this case).
+ 
 So let's try and read the file using the key belonging to `user2`:
 ```
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
@@ -247,41 +254,47 @@ Traceback (most recent call last):
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
 hermes.error: MidHermes.delBlock error
 ```
-Ok, we got an error so everything is functioning as intended. Now let's grant the permission to UPDATE to `user2`:
-```
+Ok, we got an error so everything is functioning as intended. 
+
+## Granting UPDATE permissions 
+
+Now let's grant the permission to UPDATE to `user2`:
+```console
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --grant_update --for_user=user2
 
 granted update access <somefile> for user <user2>
 done
 ```
+
 Let's now update and read the file:
-```
+```console
 echo "user 2 data" > somefile
 ```
-
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
 
 updated <somefile> with meta <first-file>
 done
 ```
 
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
 ('user 2 data\n', 'first-file')
 done
 ```
 
+## Adding one more user and distributing permissions further     
+
 Let's now add `user3` just as we did before with `user2` to be able to grant permissions from `user2` to `user3`:
 
-```
+```console
 cd ..
 ../docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/`echo -ne user3 | base64`
 cd -
 ```
 
 Granting access/permissions now from `user2` to `user3`:
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --grant_read --for_user=user3
 
 granted read access <somefile> for user <user3>
@@ -289,7 +302,7 @@ done
 ```
 
 Let's try to read the data now as the `user3`:
-```
+```console
 python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --read
 
 ('user 2 data\n', 'first-file')
@@ -297,7 +310,7 @@ done
 ```
 
 Making sure that `user3` has no permission to perform UPDATE on the data just yet:
-```
+```console
 python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --update --meta first-file
 
 Traceback (most recent call last):
@@ -306,8 +319,10 @@ Traceback (most recent call last):
 hermes.error: MidHermes.delBlock error
 ```
 
-Let's also revoke the read access from `user3`:
-```
+## Revoking READ access
+
+To revoke the read access from `user3`, do the following:
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
 revoked read access <somefile> for user <user3>
 done
@@ -315,7 +330,6 @@ done
 Attempting to read the data now as `user3` will predictably lead to an error:
 ```
 python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --read
-
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
@@ -325,17 +339,15 @@ hermes.error: MidHermes.getBlock error
 Let's now have some fun and revoke access to the data from both `user3` *and* `user1`:
 *revoking access from `user3`*     
 
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
-
 revoked read access <somefile> for user <user3>
 done
 ```
 
 *revoking access from `user1`, the initial data owner*
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user1
-
 revoked read access <somefile> for user <user1>
 done
 ```
@@ -348,16 +360,18 @@ python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc
 done
 ```
 
+## Deleting the file
+
 Let's elegantly finish this transfer of rights to the data by deleting the record altogether:
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --delete
 
 deleted <somefile>
 done
 ```
 
-And now let's make sure that the data now is indeed gone - if it is, we'll see an errorwhile trying to read it as `user2` (or any other user from this tutorial, for that matter):    
-```
+And now let's make sure that the data now is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter):    
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
 
 Traceback (most recent call last):
@@ -366,13 +380,12 @@ Traceback (most recent call last):
 hermes.error: MidHermes.getBlock error    
 ```
 
-
 So the data is gone, deleted by `user2` who gained all the permissions.
 
 ### Summary
 As you can see, launching the storage entities for data, public and encryption keys for Hermes-core is easy, and the process of granting/revoking permissions (access) to the data between authorised users in Hermes-core is very straightforward and convenient. 
 
-We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes core - and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan).
+We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core - and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
 
 Similar tutorials are also available for the [C language](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/) and [Golang](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial).
 
