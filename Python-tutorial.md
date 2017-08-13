@@ -198,7 +198,6 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
-
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
@@ -220,9 +219,8 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 ('some new content\n', 'first-file')
 ```
 And let's make sure that `user2` has no access to the data:
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
-
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
@@ -230,16 +228,15 @@ hermes.error: MidHermes.getBlock error
 ```
 
 As we can see - `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
-```
+```console
 python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --grant_read --for_user=user2
-
 granted read access <somefile> for user <user2>
 done
 ```
 Here we added a new argument `--for_user=user` to indicate, which user we are granting the access to (READ permission in this case).
  
 So let's try and read the file using the key belonging to `user2`:
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
 
 ('some new content\n', 'first-file')
@@ -312,7 +309,6 @@ done
 Making sure that `user3` has no permission to perform UPDATE on the data just yet:
 ```console
 python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --update --meta first-file
-
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
@@ -328,7 +324,7 @@ revoked read access <somefile> for user <user3>
 done
 ```
 Attempting to read the data now as `user3` will predictably lead to an error:
-```
+```console
 python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --read
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
@@ -353,7 +349,7 @@ done
 ```
 
 Now only the `user2` has the right to READ/UPDATE/etc. the data:
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
 
 ('user 2 data\n', 'first-file')
@@ -373,7 +369,6 @@ done
 And now let's make sure that the data now is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter):    
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
-
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
