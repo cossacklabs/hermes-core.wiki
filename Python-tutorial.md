@@ -243,7 +243,7 @@ python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc
 ```
 
 Making sure that `user2` didn't also receive the UPDATE permissions alongside with READ permissions:
-```
+```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
 
 Traceback (most recent call last):
