@@ -40,6 +40,7 @@ git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 sudo make install
 ```
+
 The next step is to build the keypair generator:
 ```console
 cd docs/examples/c/key_gen
@@ -104,7 +105,8 @@ Let's create another user, this time with `user2` identifier:
 
 ## Launching services     
 
-Now we need to launch all the necessary services that we have built. This can be done in separate console tabs:    
+Now we need to launch all the necessary services that we have built. This can be done in separate console tabs:
+    
 _Credential store_     
 ```console
 ./docs/examples/c/mid_hermes/credential_store_service/cs
@@ -218,6 +220,7 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 
 ('some new content\n', 'first-file')
 ```
+
 And let's make sure that `user2` has no access to the data:
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
@@ -268,7 +271,6 @@ echo "user 2 data" > somefile
 ```
 ```console
 python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
-
 updated <somefile> with meta <first-file>
 done
 ```
@@ -313,7 +315,7 @@ Traceback (most recent call last):
 hermes.error: MidHermes.delBlock error
 ```
 
-## Revoking READ access
+## Revoking permissions/access
 
 To revoke the read access from `user3`(as `user2`), do the following:
 ```console
