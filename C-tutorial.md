@@ -306,7 +306,7 @@ Making sure that `user3` has no permission to perform UPDATE on the data:
 error: block adding error
 ```
 
-## Revoking READ access
+## Revoking permissions/access
 
 To revoke the read access from `user3` (as `user2`), do the following:
 ```console
@@ -320,7 +320,7 @@ Attempting to read the data now as `user3` will predictably lead to an error:
 error: block getting error
 ```
 
-Let's now also revoke the permissions from the initial data owner - `user1`:
+Let's now also revoke the UPDATE permissions from the initial data owner - `user1`(acting as `user2`):
 
 ```console
 ./docs/examples/c/mid_hermes/client/client revoke_update user2 `cat  user2.priv|base64` "somefile" "user1"
