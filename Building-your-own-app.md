@@ -10,7 +10,7 @@ For example, let's take one typical use-case for Hermes - [an online medical ser
 
 ![](https://github.com/karenswry/tests_0/blob/master/image_uploaded_from_ios_1024.jpg?raw=true)
 
-Our goal would be to implement such an encryption scheme, where the patient (_"USER"_) is the only one who can read his/her every medical record, and is the one who can further distribute the rights to some pieces of data. The User's MD (_MD1_) gets access to all of the medical data, a surgeon (_MD3_) gets access to most of the User's data, while a nurse (MD2) can only see a limited number of records necessary for the upcoming procedures.
+Our goal would be to implement such an encryption scheme, where the patient (_"USER"_) is the only one who can read his/her every medical record, and is the one who can further distribute the rights to some pieces of data. The User's MD (_MD1_) gets access to all of the medical data, a surgeon (_MD3_) gets access to most of the User's data, while a nurse (_MD2_) can only see a limited number of records necessary for the upcoming procedures.
 We must also decide where we are going to store the records, tokens, users credentials, etc. 
 
 02. Having decided upon the general outline of the Hermes-based app we want to build, we can proceed to the [App building plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan).
