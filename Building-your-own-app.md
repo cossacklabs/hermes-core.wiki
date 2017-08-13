@@ -8,6 +8,8 @@
 
 For example, let's take one typical use-case for Hermes - [an online medical service where the patients securely interact with the staff of multiple medical institutions](https://github.com/cossacklabs/hermes-core/wiki/Usage-ideas). Let's say, we have user's (patient's) records that contain a number of medical examination results, and the patient’s personal physician needs to be able to access all of them, while the employees of the medical institutions need to be able to access only the latest results to adjust their activities towards the patient.
 
+![](https://github.com/karenswry/tests_0/blob/master/image_uploaded_from_ios_1024.jpg?raw=true)
+
 Our goal would be to implement such an encryption scheme, where the user (patient) is the only one who can read his/her every medical record, and is the one who can further distribute the rights to some pieces of data (i.e. the MD gets access to most of the medical data, while a nurse can only see a limited number of records necessary for the exact procedures).
 We must also decide where we are going to store the records, tokens, users credentials, etc. 
 
