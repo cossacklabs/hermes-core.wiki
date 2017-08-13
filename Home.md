@@ -21,14 +21,14 @@
 ## Using Hermes-core
 3. [Using Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Using-Hermes-core)
 * 3.1.[Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core)
-* 3.2. [Building Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core) - building and verifying dependencies.
+* 3.2. [Building Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core): Building and verifying dependencies.
 * 3.3. Building and using [usage example apps](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples): 
   * 3.3.1. [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example): Low-level all-in-one approach.
   * 3.3.2. [Client-server](https://github.com/cossacklabs/hermes-core/wiki/Client-server)
 
 ## Customising Hermes-core
 4. How to [build your own](building-your-own-app) Hermes-based application (Theory). 
-* 4.1. [General plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan) - how to approach building Hermes-based apps (Getting to practice).
+* 4.1. [General plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan): How to approach building Hermes-based apps (Getting to practice).
 * 4.2. [Building main components: Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
 * 4.3. [Building main components: Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
 
