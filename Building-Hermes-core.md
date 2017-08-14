@@ -16,7 +16,7 @@ To build Hermes-core, open the terminal and type in the following command:
 ```console
 $ git clone https://github.com/cossacklabs/hermes-core
 $ cd hermes-core
-$ make
+$ make install
 ``` 
 ## Verify Hermes-core
 To verify Hermes-core, build and run the tests:
