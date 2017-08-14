@@ -89,9 +89,9 @@ This table should help you navigate through the Hermes-core sources.
 |[src/mid_hermes_ll/mid_hermes_ll_block.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/mid_hermes_ll_block.c)| mid_hermes_ll_block_t implenetation |-|
 |[src/mid_hermes_ll/mid_hermes_ll_user.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/mid_hermes_ll_user.c)| mid_hermes_ll_user_t implenetation |-|
 |[src/mid_hermes_ll/utils.c](https://github.com/cossacklabs/hermes-core/blob/master/src/mid_hermes_ll/utils.c)| Hermes-core main cryptography functions implenetation | -|
-|[docs/examples/c/mid_hermes/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes) | Mid Hermes example on C |-|
+|[docs/examples/c/mid_hermes/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes) | Mid Hermes example in C |-|
 |[docs/examples/c/utils/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/utils) | Some common examples for utils function |-|
-|[docs/examples/c/mid_hermes_low_level/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) | Mid Hermes low-level example on C |-|
+|[docs/examples/c/mid_hermes_low_level/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) | Mid Hermes low-level example in C |-|
 |[docs/examples/c/key_gen/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/key_gen)| Key pair generator |-|
 |[docs/examples/python/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/python)| pyHermes example |-|
 |[docs/examples/go/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/go)| Golang example| -|
