@@ -55,7 +55,7 @@ $ sudo apt-get update
 
 **5. Install Hermes-core**
 ```console
-$ sudo apt-get install hermes-core
+$ sudo apt-get install libhermes-core
 ```
 
 ## Installing for CentOS
@@ -82,7 +82,7 @@ sudo yum makecache fast
 
 **3. Install packages**
 ```console
-sudo yum install <hermes-core>
+sudo yum install <libhermes-core>
 ```
 
 ## Building Hermes-core 
