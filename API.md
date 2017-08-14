@@ -5,7 +5,7 @@ Internally, it is a small wrapper around the Hermes-core remote APIs: it seriali
 
 ## Records and blocks
 
-Hermes operates on documents (recordsets) bound to each other by semantic and context relationships. Documents and blocks that are stored in the Data store. Each of the documents is an infinite tree of blocks, and a block - the smallest data entity in Hermes’ terminology - is an indivisible data blob, recognized and processed by Hermes.
+Hermes operates on documents (recordsets) bound to each other by semantic and context relationships. Documents and blocks that are stored in the Data store's database. Each of the documents is an infinite tree of blocks, and a block - the smallest data entity in Hermes’ terminology - is an indivisible data blob, recognized and processed by Hermes.
   
 An analogy with a filesystem can be drawn - a document is a certain catalogue which can contain other catalogues (documents) and flies (blocks). A document in Hermes is not a physical, but a logical structure. A document is still a block, which contains not just a binary blob of data, but has some “content”. In the most basic case, such document-that-is-a-block would contain a list of block identifiers for the next-level (if we move from the “root” to the “leaves” of an abstract filesystem “tree”) of the corresponding subtree. Access control can be assigned on a per-document/per-block basis, in other words – with record granularity. 
 
