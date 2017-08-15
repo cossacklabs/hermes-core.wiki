@@ -31,11 +31,11 @@
 * 3.6. [Implementing main components: Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
 
 ## Tutorials
-* 5.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
-* 5.2  [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
-* 5.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
+* 4.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
+* 4.2  [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
+* 4.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
 
 ##  Getting really deep
-* 6.1. [What's where (Infrastructure/File-map)](file-map)
-* 6.2. [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
-* 6.3. [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
+* 5.1. [What's where (Infrastructure/File-map)](file-map)
+* 5.2. [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
+* 5.3. [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
