@@ -11,19 +11,17 @@
     * [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
     * [Security model](https://github.com/cossacklabs/hermes-core/wiki/Security-model)
 
-- **Using Hermes-core**
+- **Using and customising Hermes-core**
     * [Using Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Using-Hermes-core)
     * [Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core)
     * [Building Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core)
     * [Building and using example apps](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples)
     * [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example)
     * [Client-server](https://github.com/cossacklabs/hermes-core/wiki/Client-server)
-
-- **Customising Hermes-core**
-  * [Build your own Hermes app (Theory)](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app)
-  * [General plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan)
-  * [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
-  * [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
+    * [Build your own Hermes app](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app)
+    * [General plan](https://github.com/cossacklabs/hermes-core/wiki/App-building-plan)
+    * [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
+    * [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
 
 - **Getting really deep**
   * [What's where - navigating files](https://github.com/cossacklabs/hermes-core/wiki/file-map)
