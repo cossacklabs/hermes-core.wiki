@@ -160,7 +160,7 @@ Checking tests/rpc/server_test.c ...
 
 While the static code analysis is performed without executing the code (i.e. on the compilation stage), dynamic analysis is performed during the code execution. 
 When analysing the compiled code from a security standpoint, dynamic analysis often means ["fuzzing"](https://en.wikipedia.org/wiki/Fuzzing).
-The advantage of fuzzing is that it is almost fully devoid of false positives (which quite often takes place when static analyzers are used).    
+The advantage of fuzzing is that it is almost fully devoid of false positives (which quite often take place when static analyzers are used).    
  
 Usually, a fuzzer feeds the test data into the STDIN of the app through using a temporary file. If the process crashes - the fuzzer will notice it and write the data into the `crashes` directory.
 An important moment for a successful fuzzing is that Address Sanitizer is added - this way the app is guaranteed to crash when even one byte of the dynamic memory is overwritten.
