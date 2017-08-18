@@ -24,7 +24,7 @@ The 4th entity of Hermes is **Client**:
 - **Client** (or clients) is the active entity in the Hermes architecture, the one that actually produces or consumes the data. The Client only possesses the keypair that allows decrypting the asymmetrically encrypted data from the Server. The READ permissions are always checked on Client. The absence of the key for performing READ operations will not allow the Client to decrypt the downloaded piece of data.
 The WRITE permissions are checked both on Client and Server so they cannot “fool” each other.
 
-Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a recordset equals a record in Hermes and is not subdivided further. 
+Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a recordset equals a record in Hermes and is not divided further. 
 
 
 
