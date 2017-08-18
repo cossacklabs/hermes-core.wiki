@@ -3,7 +3,7 @@
 ## Hermes in a nutshell
 
 Hermes is an end-to-end encryption methodology for manipulating structured records with crypto-controlled CRUD rights.
-Hermes-core is a proof-of-concept implementation of a standalone library, which can be easily embedded into a networked or local application.
+Hermes-core is a proof-of-concept implementation of Hermes as a standalone library, which can be easily embedded into a networked or local application.
 
 Hermes maps privileges — read, write, update, delete — to cryptographic keys, in arbitrary granularity towards protected object’s structure. Hermes does that via cryptographic process, so no attack on Hermes’s execution flow can affect the protected data - in the worst case, it will lead to nothing worse than a denial of service.
 
@@ -14,17 +14,17 @@ Access is regulated via private keys, sharing, and permission set assignments. T
 Hermes-core is a proof of concept for Hermes – a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
 
 ## How Hermes works
-Hermes operates with data that is subdivided into blocks, which represent the hierarchy of recordsets and groups of recordsets (documents and collections). Each blob of data is encrypted using a symmetric key, from which a set of hashes is generated. Possession of a symmetric key by a user allows reading and carrying out other processes on hashes (including with writing data).
+Hermes operates with data that is subdivided into records (sometimes called "blocks" in Hermes-core), which represent the hierarchy of recordsets and groups of recordsets (documents and collections). Each blob of data (record) is encrypted using a symmetric key, from which a set of hashes is generated. Possession of a symmetric key by a user allows reading and carrying out other processes on hashes (including with writing data).
 
 There are 3 storage entities in Hermes that constitute the **Server** side: 
 - **Data store** contains the hierarchy of encrypted objects.
-- **Credential store** stores keys and hashes, asymmetrically encrypted in such a way that can only be decrypted by authorised user’s private key. Those can contain access control key which grants READ access and Update Tag which allows performing WRITE operations.
-- **Keystore** contains the symmetric keys (for READ and UPDATE), with as many copies of these keys as there are users authorised to access to the record, where every copy is wrapped (asymmetrically encrypted) with a public credential of the respective authorised user. If the permissions to READ and to WRITE extend to not just blocks, but to the list of blocks, they turn into permissions to DELETE/ADD elements. 
+- **Credential store** stores keys and hashes, asymmetrically encrypted in such a way that can only be decrypted by authorised user’s private key. Those can contain access control key which grants READ permission and Update Tag which allows performing WRITE operations.
+- **Keystore** contains the symmetric keys (for READ and UPDATE), with as many copies of these keys as there are users authorised to access to the record, where every copy is wrapped (asymmetrically encrypted) with a public credential of the respective authorised user. If the permissions to READ and to WRITE extend to not just records, but to the list of records, they turn into permissions to DELETE/ADD elements. 
 The 4th entity of Hermes is **Client**:
 - **Client** (or clients) is the active entity in the Hermes architecture, the one that actually produces or consumes the data. The Client only possesses the keypair that allows decrypting the asymmetrically encrypted data from the Server. The READ permissions are always checked on Client. The absence of the key for performing READ operations will not allow the Client to decrypt the downloaded piece of data.
 The WRITE permissions are checked both on Client and Server so they cannot “fool” each other.
 
-Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a document equals a block and is not subdivided further. 
+Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a recordset equals a record in Hermes and is not subdivided further. 
 
 
 
