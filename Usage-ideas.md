@@ -1,6 +1,7 @@
-The protection provided by Hermes enables developers to implement control mechanisms that limit the classic CRUD set of permissions on any arbitrary chunk of protected data, including implementing arbitrary status flags (i.e. execution). It is done cryptographically, so no tampering with protected records changes their access rights. 
+The protection provided by Hermes enables developers to implement control mechanisms that limit the classic CRUD set of permissions on any arbitrary chunk of protected data, including with implementing arbitrary status flags (i.e. execution). It is done cryptographically, so no tampering with protected records changes their access rights. 
 
 When used correctly, Hermes allows slicing a single data structure and allowing different parties to access various parts of that data structure with different permissions. This significantly limits the attack surface and threat model on the data. What’s more important, no significant alteration of the infrastructure is necessary. The range of tools used by Hermes was built for complementing the existing relationship models, not for coming up with new ones. Built by expert cryptographers and software engineers, it combines strong security guarantees with an API that is easy to use.
+
 
 # What's so unique about Hermes? 
 
@@ -9,13 +10,13 @@ When used correctly, Hermes allows slicing a single data structure and allowing 
 - Hermes works with any network/server/client layout (to Hermes it all is just data).
 
 Hermes represents a practical scheme that takes into account a number of important requirements: 
-- only strong end-to-end encryption between the entities;
-- provision of enforced security simultaneously with access policy distribution to data, compared to algorithmic ways and operational guidelines;
-- processing of sensitive data in plain text only in user’s context and storage of sensitive data on server-side entities in encrypted form only. 
+- Presence of only strong end-to-end encryption between the entities;
+- Provision of enforced security simultaneously with access policy distribution to data, compared to algorithmic ways and operational guidelines;
+- Processing of sensitive data in plain text only in user’s context and storage of sensitive data on Server-side entities in encrypted form only. 
 
 When at least some of the aforementioned requirements are fulfilled, it significantly increases the security level of the system. 
 
-# Some scenarios where you can use Hermes
+# Some scenarios for using Hermes
 
 A typical use-case for Hermes: an online medical service where the patients securely interact with the staff of multiple medical institutions. For example, a patient’s records contain a number of medical examination results, and the patient’s personal physician needs to be able to access all of them, while the employees of the medical institutions need to be able to access only the latest results to adjust their activities towards the patient. Leaving access control management to a medical service opens up a risk of an accidental privilege misplacement or an intentional data leak. Being able to manage the access permissions only from trusted endpoints enables provable security for collaboration of such datasets.
 
