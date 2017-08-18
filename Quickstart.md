@@ -1,6 +1,6 @@
 To see Hermes-core working, you need to perform the following actions.
 
-> Note: Depending on your permissions, adding sudo might be necessary! 
+> Note: Depending on your permissions, adding `sudo` might be necessary! 
 
 # **Install or build Hermes-core**
 
@@ -94,7 +94,7 @@ make install
 ```
 
 # Running examples
-> Note: The examples are currently available for C. For Python and Go there are only examples of Client
+> Note: The examples are currently available for C. For Python and Go there are only examples of Client.
 
 Download the repository with Hermes-core source (you can try to build it as well!) and examples: 
 ```console
@@ -109,9 +109,9 @@ make examples
 ## Running a local example
 
 The local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
-Before using this local example you need to register some "users" in Hermes.   
+Before using this local example you need to register some "users" in Hermes-core.   
 
-To register a user with ID "USER", type this into the command line:
+To register a user with ID "USER", type the following into the command line:
 ```console
 cd docs/examples/c/mid_hermes_low_level
 mkdir -p ./db/credential_store
@@ -161,10 +161,10 @@ commands:
            revoke_update - deny update access for <for user> to <name of file to be processed> block in Hermes system
 ```
 
-Congratulations!   
-Now that you see that Hermes-core is working, you can:    
+Congratulations! Hermes-core is working.  
+As your next steps to exploring Hermes-core, you can:    
 
 - study the [source code](https://github.com/cossacklabs/hermes-core) and the [architectural overview](https://github.com/cossacklabs/hermes-core/wiki/Components),
-- understand [how things work](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes),
+- find out [how things work](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes),
 - read a more in-depth overview of the [examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples),
 - simply [read all the docs](https://github.com/cossacklabs/hermes-core/wiki).
