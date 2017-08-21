@@ -3,7 +3,7 @@ The current Hermes implementation (Hermes-core) uses typical client-server inter
 
 ## Client
 
-The Client-side is represented by the users. The main client-side components are implemented by `mid_hermes_t` class (can be found in [`mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/a1abea3bd18e4c211c161c25291e3b05028667c3/include/hermes/mid_hermes/mid_hermes.h#L31) and [`mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c#L81)) and carry out all the operations necessary for the functioning of Hermes-core. Moreover, the [`hermes-core` repository](https://github.com/cossacklabs/hermes-core) includes wrappers for implementing Hermes-based applications with [Python](https://github.com/cossacklabs/hermes-core/tree/master/pyhermes) and [Go](https://github.com/cossacklabs/hermes-core/tree/master/gohermes).
+The Client-side is represented by the users. The main Client-side components are implemented by `mid_hermes_t` class (can be found in [`mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/a1abea3bd18e4c211c161c25291e3b05028667c3/include/hermes/mid_hermes/mid_hermes.h#L31) and [`mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c#L81)) and carry out all the operations necessary for the functioning of Hermes-core. Moreover, the [`hermes-core` repository](https://github.com/cossacklabs/hermes-core) includes wrappers for implementing Hermes-based applications with [Python](https://github.com/cossacklabs/hermes-core/tree/master/pyhermes) and [Go](https://github.com/cossacklabs/hermes-core/tree/master/gohermes).
 
 ## Server
 
@@ -28,7 +28,7 @@ typedef struct hm_rpc_transport_type {
 ```
 
 - Communication     
-Implementing this interface is enough for Hermes-core to function correctly.
+Implementation of this interface is enough for Hermes-core to function correctly.
 Hermes-core uses [Themis' Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) mechanism to create secure communication channels.
 
 - Remote Procedure Call     
