@@ -27,20 +27,24 @@ By using these processes through high-level API and implementing certain wrapper
 
 Typical implementations of Hermes include the following entities:
 
-0) **Your application** that provides means to generate and display the data.
+0) **Your application** that provides means for generating and displaying the data.
 
-1) **Clients** (system user(s)/service(s)): these are active entities in the architecture – the only ones that produce or consume the data. They may be represented by real people interfacing with the system through UI or by automated external services. Clients can be divided into “owners” and “users”:
+1) **Clients** (system user(s)/service(s)): these are active entities in the architecture – the only ones that produce or consume the data. Clients can be represented by real people interfacing with the system via UI or by automated external services.
 
-- “owner” can grant access rights to “user(s)”,
-- “user” receives the granted access rights (and turns into an “owner” - see below).
+Clients are divided into these groups: 
 
-The role of an "owner" is a conditional and transient one. As long as a user possesses the access rights to some data, he/she is considered to be the "owner" of that data and has the right to re-define any rights to that data he/she previously granted to other users. Once this "owner" grants somebody else the UPDATE rights to the data, such "owner" turns into a regular "user" because the new "owner" of the data can revoke the rights from him/her.
-It’s assumed that sensitive data should be processed in plain text only within the execution environments of the system users/services. This leads to a need to introduce another nominal client type - the “outsider”. “Outsider” is an entity that has no rights to the data within the Hermes-powered infrastructure.
+“owner” – initial data provider. Has all the ACKs to provided data by default;
+“user” – data consumer who possess at least one ACK;
+“outsider” – nominal (initially registered in the system) user who possess no ACKs to the data within the Hermes-powered infrastructure.
 
+> Security note: The role of an "owner" is a conditional and transient one. As long as a user possesses the access rights to some data, he/she is considered to be the owner of that data and has the right to re-define any rights to that data he/she previously granted to other users. When the data is created, the owner is the only user with READ and UPDATE access rights to it. Once he/she grants somebody else the UPDATE (and READ) right to the data, the owner turns into a regular user because now there are two users with UPDATE rights (which include revoking access).
+In other words, for Hermes a user is an owner at the moment of adding a record (block) to Hermes. Once the record is added, and the rights to it are set (initially – READ and UPDATE rights for the user who added the record) owner becomes simple user with READ and UPDATE rights.
 
-2) **Data store**: a physical or logical unit for storage of system data (for example, a relational database, a collection of documents, a dictionary, etc.). It is assumed that all data can be divided into pieces (or records). There are no restrictions imposed by Hermes on how to divide the data into records, it is up to the system user/service that creates the data to decide this policy. Hermes provides the ability to set individual access policy on a per-record basis: each record has two corresponding keys in the Keystore (defined below) – the READ key and the UPDATE key. Data store only manipulates the encrypted data and does not have credentials for decrypting it. However, the Data store execution environment is responsible for authorising record updates. This is done through storing and verifying an UT for each record.
+2) **Data store**: Data store: a physical or logical unit for storage and distribution of secure data – for example, a relational database, a collection of documents, a filesystem. It is assumed that all protected data can be divided into pieces (or records). There are no restrictions imposed by Hermes on how to divide the data into records, it is up to the system user/service that creates the data to define and express this policy. 
 
-> Note: In Hermes-core the data (recordsets in the Data store) can only be divided into documents, a document being the smallest data entity Hermes-core recognises. In Hermes, the documents can be further divided into blocks of various hierarchical level.
+Hermes provides the ability to set individual access policy on a per-record basis. Data store only manipulates the encrypted data and does not have keys to decrypt it. However, the Data store execution environment is responsible for authorising record updates. This is done through storage and verification of a special Update Tag (UT) for each record (described below).    
+
+> Note: The smallest data entity recognised by Hermes-core is a recordset (sometimes called "block" or "document" in Hermes-core terminology) that is not further divided into records. In Hermes, recordsets can be further divided into records of various hierarchical levels.
 
 3) **Keystore**: a physical or logical unit for storing data access control keys. It implements per-record data access control policy by storing and providing record READ/UPDATE keys. Keys are never processed in plain text and the Keystore itself doesn’t have any credentials to obtain the keys’ values. Instead, for each record, the Keystore has one or more copies of READ and UPDATE keys, where each copy is wrapped (asymmetrically encrypted) with a public credential of the respective authorised user. It is assumed that UPDATE access implies READ access. The Keystore never denies key delivery to a respective user and always fetches the user’s key if it’s available. It’s expected that the user will unwrap the key using their private credentials before processing the actual data. The Keystore is populated by users upon distributing access control policy for the data they produce.
 
