@@ -17,7 +17,7 @@ Hermes-core is a proof of concept for Hermes – a practical data security schem
 
 Hermes operates with data that is subdivided into records (sometimes called "blocks" in Hermes-core), which represent the hierarchy of recordsets and groups of recordsets (documents and collections). Each blob of data (record) is encrypted using a symmetric key, from which a set of hashes is generated. Possession of a symmetric key by a user allows reading and carrying out other processes on hashes (including with writing data).    
 
-![](https://github.com/karenswry/tests_0/blob/master/hhcorerecs.png)
+![](https://github.com/karenswry/tests_0/blob/master/HHcoredigsnew.png)
 
 There are 3 storage entities in Hermes that constitute the **Server** side: 
 - **Data store** contains the hierarchy of encrypted objects.
