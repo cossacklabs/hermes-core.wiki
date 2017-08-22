@@ -95,10 +95,11 @@ make
 make install 
 ```
 
-# Running examples
-> Note: The examples are currently available for C. For Python and Go there are only examples of Client.
+# Running examples    
 
-Download the repository with Hermes-core source (you can try to build it as well!) and examples: 
+> Note: A full set of Hermes-core examples is currently only available for [C](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c). For [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py) and [Go](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/go) there are examples of Client.
+
+Download the repository with Hermes-core source (you can try to build it, too) and examples: 
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 ```
@@ -110,8 +111,10 @@ make examples
 
 ## Running a local example
 
-The local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
-Before using this local example you need to register some "users" in Hermes-core.   
+The local example can be found in [`docs/examples/c/mid_hermes_low_level`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) folder of the repository.
+Before using this local example you need to register some "users" in Hermes-core.
+
+> In Hermes-core examples records are referred to as "blocks".       
 
 To register a user with ID "USER", type the following into the command line:
 ```console
@@ -120,7 +123,7 @@ mkdir -p ./db/credential_store
 ../key_pair_gen USER.priv ./db/credential_store/`echo USER | base64`
 ```  
 
-Now add the block `file1.block` with meta "first block in HERMES" to Hermes-core as a USER, using the following command:
+Now add a block (record) `file1.block` with meta "first block in HERMES" to Hermes-core as a USER, using the following command:
 ```console
 ./hermes_client_ll add_block USER `cat USER.priv | base64` file1.block "first block in Hermes"
 ```
@@ -138,7 +141,7 @@ Now you can see some new files in the Hermes-core storages:
 
 > VVNFUgo=         - base64 encoded string "USER"
 
-> Note: Hermes-core doesn't have any requirements for the format of user and block identifiers. For Hermes, they are nothing more than an array of bytes (which are not necessarily printable). Because of this, we use `base64` encoding for identifiers to use them in filenames (making those printable). 
+> Note: Hermes-core doesn't have special requirements for the format of user and block identifiers. For Hermes-core, they are nothing more than an array of bytes (which are not necessarily printable). Because of this, we prefer and advise sticking to `base64` encoding for identifiers to use them in filenames (making those printable). 
 
 You can find the list of all the other commands supported by the example using the following command:
 ```console
@@ -164,7 +167,7 @@ commands:
 ```
 
 Congratulations! Hermes-core is working.  
-As your next steps to exploring Hermes-core, you can:    
+As your next steps towards exploring Hermes-core, you can:    
 
 - study the [source code](https://github.com/cossacklabs/hermes-core) and the [architectural overview](https://github.com/cossacklabs/hermes-core/wiki/Components),
 - find out [how things work](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes),
