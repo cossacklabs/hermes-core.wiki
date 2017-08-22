@@ -15,7 +15,9 @@ Hermes-core is a proof of concept for Hermes – a practical data security schem
 
 ## How Hermes works
 
-Hermes operates with data that is subdivided into records (sometimes called "blocks" in Hermes-core), which represent the hierarchy of recordsets and groups of recordsets (documents and collections). Each blob of data (record) is encrypted using a symmetric key, from which a set of hashes is generated. Possession of a symmetric key by a user allows reading and carrying out other processes on hashes (including with writing data).    
+Hermes operates with data that is subdivided into records (sometimes called "blocks" in Hermes-core), which represent the hierarchy of recordsets and groups of recordsets (collections) all contained in the Data store (see illustration and explanation below). Each blob of data (record) is encrypted using a symmetric key, from which a set of hashes is generated. Possession of a symmetric key by a user allows reading and carrying out other processes on hashes (including with writing data).    
+
+Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a record (block) is the smallest indivisible data entity that is not combined into higher level hierarchical data structures. 
 
 ![](https://github.com/karenswry/tests_0/blob/master/HHcoredigsnew.png)
 
@@ -27,9 +29,3 @@ The 4th entity of Hermes is **Client**:
 
 **Client** (or clients) is the active entity in the Hermes architecture, the one that actually produces or consumes the data. The Client only possesses the keypair that allows decrypting the asymmetrically encrypted data from the Server. The READ permissions are always checked on Client. The absence of the key for performing READ operations will not allow the Client to decrypt the downloaded piece of data.
 The WRITE permissions are checked both on Client and Server so they cannot “fool” each other.
-
-Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a record (block) is the smallest indivisible data entity. 
-
-
-
-
