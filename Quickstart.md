@@ -16,9 +16,11 @@ Hermes-core is available for the following versions of operating systems:
 ## Installing for Debian
 
 **1. Add CossackLabs’ official GPG key:**
+
 ```console     
 curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```
+
 **2. Verify fingerprint:**    
                    
 Make sure that the key ID is `29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB`
