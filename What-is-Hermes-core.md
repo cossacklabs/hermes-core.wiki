@@ -2,6 +2,8 @@
 
 ## Hermes in a nutshell
 
+Hermes-core is a proof of concept for Hermes – a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
+
 Hermes is an end-to-end encryption methodology for manipulating structured records with crypto-controlled CRUD rights.
 Hermes-core is a proof-of-concept implementation of Hermes as a standalone library, which can be easily embedded into a networked or local application.
 
@@ -9,13 +11,11 @@ Hermes maps privileges — read, write, update, delete — to cryptographic keys
 
 Hermes relies on stacking several cryptographic processes (symmetric and asymmetric encryption without interactive key exchange, MACs) and managing keys/data structures/encryption scopes. It uses battle-proven cryptographic algorithms and their implementations and is built using special encryption abstraction [library Themis](https://github.com/cossacklabs/themis/wiki), which allows swapping problematic crypto-primitives or even whole algorithm families without changing a line of high-level code. 
 
-Access is managed via private keys, sharing, and permission set assignments. These procedures rely on the use of Public Key Infrastructure. A bare-bones version of such infrastructure can be implemented using a simple flat file storage because Hermes is aimed at integration with any data and trust sources.
-
-Hermes-core is a proof of concept for Hermes – a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
+Access is managed via private keys, sharing, and permission set assignments. These procedures rely on the use of Public Key Infrastructure. A bare-bones version of such infrastructure is aimed at [easy integration](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server#credential-store) using a simple flat file storage because Hermes is aimed at integration with any data and trust sources.
 
 ## How Hermes works
 
-Hermes operates with data that is subdivided into records (sometimes called "blocks" in Hermes-core), which represent the hierarchy of recordsets and groups of recordsets (collections) all contained in the Data store (see illustration and explanation below). Each blob of data (record) is encrypted using a symmetric key, from which a set of hashes is generated. Possession of a symmetric key by a user allows reading and carrying out other processes on hashes (including with writing data).    
+Hermes operates with data that is subdivided into records (also named "blocks" in the Hermes-core implementation), which represent the hierarchy of recordsets and groups of recordsets (collections) all contained in the Data store (see illustration and explanation below). Each blob of data (record) is encrypted using a symmetric key, from which a set of hashes is generated. Possession of a symmetric key by a user allows reading and carrying out other processes on hashes (including with writing data).    
 
 Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a record (block) is the smallest indivisible data entity that is not combined into higher level hierarchical data structures. 
 
