@@ -8,7 +8,6 @@
     * [Abstract entities (Backend)](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities)
     * [Architecture of Hermes-core components](https://github.com/cossacklabs/hermes-core/wiki/Components)
     * [API description](https://github.com/cossacklabs/hermes-core/wiki/API)
-    * [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
     * [Security model](https://github.com/cossacklabs/hermes-core/wiki/Security-model)
 
 - **Using Hermes-core**
@@ -22,12 +21,15 @@
     * [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
     * [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
 
-- **Getting really deep**
-  * [What's where - navigating files](https://github.com/cossacklabs/hermes-core/wiki/file-map)
-  * [Changing Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
-  * [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
-
 - **Tutorials**
   * [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
   * [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
   * [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
+
+- **Getting really deep**
+  * [What's where - navigating files](https://github.com/cossacklabs/hermes-core/wiki/file-map)
+  * [Changing Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
+  * [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
+  * [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
+
+
