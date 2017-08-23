@@ -15,8 +15,7 @@
 * 2.1. [Abstract entities](Abstract-entities): Roles, records, backends, etc.
 * 2.2. [Architecture of Hermes-core components](Components): What serves which purpose.
 * 2.3. [API](API): Hermes processes and API description.
-* 2.4. [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
-* 2.5. [Hermes security model](Security-model)
+* 2.4. [Hermes security model](Security-model)
 
 ## Using Hermes-core
 3. [Using Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Using-Hermes-core)
@@ -27,15 +26,18 @@
   * 3.3.2. [Client-server](https://github.com/cossacklabs/hermes-core/wiki/Client-server)
 * 3.4. How to [create your own](https://github.com/cossacklabs/hermes-core/wiki/Creating-your-own-app) Hermes-based application. 
 * 3.5. Implementing main components: [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
-* 3.6. Implementing main components: [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
-
-##  Getting really deep
-* 4.1. [What's where (Infrastructure/File-map)](file-map)
-* 4.2. [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
-* 4.3. [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
+* 3.6. Implementing main components: [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)   
 
 ## Tutorials
-* 5.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
-* 5.2  [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
-* 5.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
+* 4.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
+* 4.2  [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial)
+* 4.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
+
+##  Getting really deep
+* 5.1. [What's where (Infrastructure/File-map)](file-map)
+* 5.2. [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
+* 5.4. [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
+* 5.3. [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
+
+
 
