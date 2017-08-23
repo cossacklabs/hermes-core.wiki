@@ -18,7 +18,7 @@
 * 2.4. [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
 * 2.5. [Hermes security model](Security-model)
 
-## Using and customising Hermes-core
+## Using Hermes-core
 3. [Using Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Using-Hermes-core)
 * 3.1.[Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core)
 * 3.2. [Building Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core): Building and verifying dependencies.
