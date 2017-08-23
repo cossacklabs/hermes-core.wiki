@@ -28,10 +28,10 @@ Hermes allows using servers with limited trust level. A server is only used for 
 
 # Why Hermes does it better
 
-1. Hermes only uses well-examined, extremely secure cryptographic algorithms;
-2. Hermes only uses end-to-end encryption with mutual authentication between the entities;
-3. Sensitive data is only ever processed in plain text within the client execution environment. Server-side components only operate with encrypted sensitive data;
-4. Compromisation of a single server-side component causes only limited damage.
+1. Sensitive data is only ever processed in plain text within the client execution environment. Server-side components only operate with encrypted sensitive data;    
+2. Compromisation of a single server-side component causes only limited damage;    
+3. Hermes only uses end-to-end encryption with mutual authentication between the entities;    
+4. Hermes only uses well-examined, extremely secure cryptographic algorithms.
 
 # Strong cryptographic base
 
