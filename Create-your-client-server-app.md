@@ -2,7 +2,8 @@
 
 ## Intro
 
-The Hermes-based application architecture requires 4 main system components:
+Hermes-based application architecture requires 4 main system components:    
+
 1. **Credential Store**: a trusted source of user/service public credentials.
 2. **Data Store**: a physical or logical unit for storing system data.
 3. **Keystore**: a physical or logical unit for storing data access control keys.
@@ -12,12 +13,11 @@ Moreover, all the system components need to be physically distributed to differe
 
 > Note: A quick reminder that Hermes-core currently includes examples with tutorials in [C](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), and [Go](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial) - you may choose to familiarise yourself with those first before proceeding. 
 
-
 ## Architecture and design
 As an abstract framework, Hermes-core doesn't include any communication and storage components, only interfaces. Communication and storage entities (Data store, Credential store, Keystore) must be implemented before using Hermes-core.
 
 ### Communication (Transport)
-There is only one requirement towards communication between the components of Hermes-core - security. For this reason, Hermes-core has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under the abstract transport that needs to be implemented by the user.  Such transport can be implemented through any available mechanism and it must be able to implement the following interface ([`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)):
+There is only one requirement towards communication between the components of Hermes-core - security. For this reason, Hermes-core has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under the abstract transport that needs to be implemented by the user. Such transport can be implemented through any available mechanism and it must be able to implement the following interface ([`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)):
 ```c
 typedef uint32_t(*hm_rpc_transport_send_t)(void *transport, const uint8_t *buffer, const size_t buffer_length);
 
