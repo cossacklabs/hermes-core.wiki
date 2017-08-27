@@ -37,7 +37,7 @@ Keystore is used for storing access control keys/tokens (per user and block):
 4. key/token type (read or update) - type of the permissions granted with the token,
 5. key/token - the actual key/token.
 
-Each access control key(token) is stored as a combination of separate tokens: block ID + user ID + token + owner ID. To be able to use the token, a user with the user ID needs his/her private key and a public user key with the owner ID.
+Each access control key ("token") is stored as a combination of separate tokens: block ID + user ID + token + owner ID. To be able to use the token, a user with the user ID needs his/her private key and a public user key with the owner ID.
 
 ### Storage interfaces
 The storage interfaces for Hermes-core are described in detail in the [Hermes-core Server (Building app - Server)](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server) article in the documentation.
