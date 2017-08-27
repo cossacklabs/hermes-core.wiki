@@ -1,6 +1,6 @@
 # Security model
 
-> Note: This security model describes the security model of Hermes. Hermes-core is a proof-of-concept implementation of Hermes, and everything described below holds similarly true for Hermes-core.
+> Note: This security model describes the security model of Hermes. As Hermes-core is a proof-of-concept implementation of Hermes, everything described below holds similarly true for Hermes-core.
 
 Hermes cryptographically enforces the data access control policy and minimises compromisation risks of a single component. Such enforcements are achieved by:
 
@@ -25,8 +25,7 @@ Some possible risks are out of the scope of Hermes, i.e. if authorised users del
 - Users are also trusted to further distribute the access rights to the data (the rights that they’ve received from other authorised users) to other users (that don't yet hold the permissions/rights to the data in question). This means that if the user has level-A access rights, he/she may transfer these access rights of level-A (or lower, but never higher than the level they possess themselves) to another user.    
 Hermes is able to enforce the existing access control policy, but neither Hermes nor the user granting rights can generate or provide a new access policy or grant more permissions than initially requested. A policy of traitor tracing has to be assigned on a higher-level system.
 - It’s assumed that the execution environment of the components of Hermes operates properly: only the Hermes' software is running within the address space of each components’ process, and each instruction is handled according to the appropriate CPU manual. 
-- It’s also assumed that the operating system for Hermes is properly managed from the perspective of security - that it has proper access control mechanisms and policies, that it is regularly patched for security vulnerabilities, and that it provides proper compartmentalisation and separation of processes.
-
+- It’s also assumed that the operating system for Hermes is properly managed from the perspective of security - that it has proper access control mechanisms and policies, that it is regularly patched for security vulnerabilities, and that it provides proper compartmentalization and separation of processes.
 
 ## Security guarantees
 
