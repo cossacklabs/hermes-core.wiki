@@ -1,6 +1,6 @@
 # Usage examples
    
-The main Hermes application architecture requires the four main system components:
+The main Hermes-core application architecture requires the four main system components:
 1. **Credential Store**,
 2. **Data Store**,
 3. **Keystore**,
@@ -8,9 +8,10 @@ The main Hermes application architecture requires the four main system component
 
 Hermes-core currently includes usage examples in C, Python, and Go for Client and an example in C for Credential/Data/Keystore.
   
-The examples in Hermes use the file system as a storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport. 
+The examples in Hermes-core use the file system as a storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport. 
   
-## Build examples       
+## Build examples    
+       
 The examples can be found in [docs/examples/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples) folder of repository (when available), and they consist of:
 1. [`credential_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/credential_store_service) - Credential store (for C).
 2. [`data_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/data_store_service) - Data store (for C).
