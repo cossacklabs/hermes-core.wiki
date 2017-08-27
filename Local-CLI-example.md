@@ -13,7 +13,9 @@ The low-level interface of [`mid_hermes`](https://github.com/cossacklabs/hermes-
 3. `mid_hermes_ll_user_t` - user type
 4. `mid_hermes_ll_tocken_t` - read/update token type
 
+
 > Note: The use of low-level interface requires all the communication, data, keys, and token storages to be controlled by the user. Use it very carefully.
+
 
 Hermes-core repository includes an usage example for low-level mid_hermes in [docs/examples/c/mid_hermes_low_level](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) directory.
 This example doesn't use any communication and assumes that all of the parts of Hermes are on a local machine.     
