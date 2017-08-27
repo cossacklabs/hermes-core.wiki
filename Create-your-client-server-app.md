@@ -1,4 +1,4 @@
-# How to build Hermes-based client-server app
+# How to create a Hermes-based client-server app
 
 ## Intro
 
