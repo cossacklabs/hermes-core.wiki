@@ -166,10 +166,17 @@ commands:
            revoke_update - deny update access for <for user> to <name of file to be processed> block in Hermes system
 ```
 
-Congratulations! Hermes-core is working.  
+Congratulations! Hermes-core is working.
+
+### Next steps 
+  
 As your next steps towards exploring Hermes-core, you can:    
 
 - study the [source code](https://github.com/cossacklabs/hermes-core) and the [architectural overview](https://github.com/cossacklabs/hermes-core/wiki/Components),
 - find out [how things work](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes),
 - read a more in-depth overview of the [examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples),
 - simply [read all the docs](https://github.com/cossacklabs/hermes-core/wiki).
+
+* If you need help, read documentation once again and use [email](mailto:info@cossacklabs.com).
+* If you find a bug, and can provide steps to reliably reproduce it, open an issue on [GitHub issues](https://github.com/cossacklabs/hermes-core/issues).
+* If you want to talk to the business wing of the company, drop us an [email](mailto:sales@cossacklabs.com).
