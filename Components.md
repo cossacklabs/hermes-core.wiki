@@ -1,5 +1,5 @@
 # Architecture of Hermes-core components
-The current Hermes implementation (Hermes-core) uses typical client-server interaction.
+Hermes-core uses a typical Client-Server interaction.
 
 ## Client
 
