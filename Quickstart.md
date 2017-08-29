@@ -15,7 +15,7 @@ Hermes-core is available for the following versions of operating systems:
 
 ## Installing for Debian
 
-**1. Add CossackLabs’ official GPG key:**
+**1. Add the official GPG key for Cossack Labs:**
 
 ```console     
 curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
