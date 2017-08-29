@@ -12,7 +12,7 @@ If you would like to _build_ Hermes-core, see the [Building Hermes-core article 
 
 ## Installing for Debian
 
-**1. Add CossackLabs’ official GPG key:**
+**1. Add the official GPG key for Cossack Labs:**
 ```console     
 curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```
