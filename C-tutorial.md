@@ -1,10 +1,10 @@
 # C tutorial for Hermes-core
 
-In this tutorial, we are going to launch storage entities for data, public and encryption keys, and will save\delete\edit the data with the help of a Hermes-core console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
+In this tutorial, we are going to launch storage entities for data, public and encryption keys, and will save/delete/edit the data with the help of a Hermes-core console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
 
 ## Launching the storage entities
 
-The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity here and in the [scientific paper on Hermes]):
+The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity here and in the **[scientific paper on Hermes]**):
 - Data store (data storage entity),
 - Keystore (storage entity for keys with the help of which the data is encrypted),
 - Credential store (storage entity for the users' public keys with the help of which the authentification and authorization take place).
@@ -99,6 +99,9 @@ Here we are using our key generator and command it to save a private key in a fo
 
 > Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.  
 
+
+`User 2`
+
 Let's create another user, this time with `user2` identifier:
 
 ```console
@@ -107,7 +110,9 @@ Let's create another user, this time with `user2` identifier:
 
 
 ## Launching services 
-Now we need to launch all the necessary services that we have built. This can be done in separate console tabs:    
+Now we need to launch all the necessary services that we have built. 
+
+This can be done in separate console tabs:    
 
 _Credential store_
 ```console
@@ -359,7 +364,7 @@ error: block getting error
 The `block getting error` confirms that it's now impossible to get the block as it had been deleted.
 So the data is gone, deleted by `user2` who gained all the permissions.
 
-## Summary
+# Summary
 As you can see, launching the storage entities for data, public and encryption keys for Hermes-core is easy, and the process of granting/revoking permissions (access) to the data between authorised users in Hermes-core is very straightforward and convenient. 
 
 We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core - and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
