@@ -12,21 +12,21 @@
 
 ## Understanding Hermes-core
 2. [Understanding Hermes](Understanding-Hermes)
-* 2.1. [Abstract entities](Abstract-entities): Roles, records, backends, etc.
-* 2.2. [Architecture of Hermes-core components](Components): What serves which purpose.
-* 2.3. [API](API): Hermes processes and API description.
-* 2.4. [Hermes security model](Security-model)
+* 2.1 [Abstract entities](Abstract-entities): Roles, records, backends, etc.
+* 2.2 [Architecture of Hermes-core components](Components): What serves which purpose.
+* 2.3 [API](API): Hermes processes and API description.
+* 2.4 [Hermes security model](Security-model)
 
 ## Using Hermes-core
 3. [Using Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Using-Hermes-core)
-* 3.1.[Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core)
-* 3.2. [Building Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core): Building and verifying dependencies.
-* 3.3. Building and using [usage example apps](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples): 
-  * 3.3.1. [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example): Low-level all-in-one approach.
-  * 3.3.2. [Client-server](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app)
-* 3.4. How to [create your own](https://github.com/cossacklabs/hermes-core/wiki/Creating-your-own-app) Hermes-based application. 
-* 3.5. Implementing main components: [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
-* 3.6. Implementing main components: [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)   
+* 3.1 [Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core)
+* 3.2 [Building Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core): Building and verifying dependencies.
+* 3.3 Building and using [usage example apps](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples): 
+  * 3.3.1 [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example): Low-level all-in-one approach.
+  * 3.3.2 [Client-server](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app)
+* 3.4 How to [create your own](https://github.com/cossacklabs/hermes-core/wiki/Creating-your-own-app) Hermes-based application. 
+* 3.5 Implementing main components: [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
+* 3.6 Implementing main components: [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)   
 
 ## Tutorials
 * 4.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
@@ -34,10 +34,10 @@
 * 4.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
 
 ##  Getting really deep
-* 5.1. [What's where (Infrastructure/File-map)](file-map)
-* 5.2. [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
-* 5.4. [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
-* 5.3. [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
+* 5.1 [What's where (Infrastructure/File-map)](file-map)
+* 5.2 [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
+* 5.3 [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
+* 5.4 [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
 
 
 
