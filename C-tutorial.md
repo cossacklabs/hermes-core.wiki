@@ -216,7 +216,7 @@ first-file
 Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:
 
 ```console
-./docs/examples/c/mid_hermes/client/client update user2 `cat  user2.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client update_block user2 `cat  user2.priv|base64` "somefile" "first-file"
 error: block adding error
 ```
 
