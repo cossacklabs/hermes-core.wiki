@@ -148,7 +148,7 @@ Our Client app is ready to be used. Now, this is where the fun begins.
 Let's add some data - for example, let's create a file with simple content:
 
 ```console
-echo "some content" > testfile
+echo "some content" > somefile
 ```
 
 ```console
