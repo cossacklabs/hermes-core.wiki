@@ -151,13 +151,15 @@ echo "some content" > testfile
 ```
 
 ```console
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc testfile --add --meta first-file
+python docs/examples/python/hermes_client.py --id user1 --private_key ../user1.priv --doc testfile --add --meta first-file
+
+# output:
 added <.testfile> with meta <first-file>
 done
 ```
 
 * `--id user1` - specifies the identifier of the user from which we are executing an operation. This ID will tell Hermes-core which public key to use in its operations. 
-* `--sk ../user1.priv ` - here we're specifying our private key - the `user1.priv key`, convert it to `base64` format and pass as an argument for `sk`.
+* `--private_key ../user1.priv ` - here we're specifying our private key - the `user1.priv key`, convert it to `base64` format and pass as an argument for `--private_key`.
 * `--doc testfile` - indicates where to read our file from.
 * `--add` - indicates that it is a command for adding data.
 * `--meta first-file` - additional metadata that might be used by the current implementation of the Data store.
@@ -166,7 +168,9 @@ done
 
 Let's try to read this data by typing the following:
 ```console
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user1 --private_key ../user1.priv --doc somefile --read
+
+# output:
 ('some content\n', 'first-file')
 done
 ```
@@ -195,7 +199,9 @@ echo "some new content" > somefile
 
 And let's take another look at what is stored in Hermes-core now:
 ```console
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user1 --private_key ../user1.priv --doc somefile --read
+
+# output:
 ('some content\n', 'first-file')
 ```
 
@@ -203,7 +209,9 @@ python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc
 
 Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --update --meta first-file
+
+# output:
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
@@ -212,22 +220,26 @@ hermes.error: MidHermes.delBlock error
 As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
 
 ```console
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --update --meta first-file
+python docs/examples/python/hermes_client.py --id user1 --private_key ../user1.priv --doc somefile --update --meta first-file
 
+# output:
 updated <somefile> with meta <first-file>
 done
 ```
 
 Let's now output (display) the data to make sure it was indeed updated:
 ```console
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user1 --private_key ../user1.priv --doc somefile --read
 
+# output:
 ('some new content\n', 'first-file')
 ```
 
 And let's make sure that `user2` has no access to the data:
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --read
+
+# output:
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
@@ -236,7 +248,9 @@ hermes.error: MidHermes.getBlock error
 
 As we can see - `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
 ```console
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --grant_read --for_user=user2
+python docs/examples/python/hermes_client.py --id user1 --private_key ../user1.priv --doc somefile --grant_read --for_user=user2
+
+# output:
 granted read access <somefile> for user <user2>
 done
 ```
@@ -244,15 +258,17 @@ Here we added a new argument `--for_user=user` to indicate, which user we are gr
  
 So let's try and read the file using the key belonging to `user2`:
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --read
 
+# output:
 ('some new content\n', 'first-file')
 ```
 
 Making sure that `user2` didn't also receive the UPDATE permissions alongside with READ permissions:
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --update --meta first-file
 
+# output:
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
@@ -264,7 +280,9 @@ Ok, we got an error so everything is functioning as intended.
 
 Now, let's grant the permission to UPDATE to `user2`:
 ```console
-python docs/examples/python/hermes_client.py --id user1 --sk ../user1.priv --doc somefile --grant_update --for_user=user2
+python docs/examples/python/hermes_client.py --id user1 --private_key ../user1.priv --doc somefile --grant_update --for_user=user2
+
+# output:
 granted update access <somefile> for user <user2>
 done
 ```
@@ -274,13 +292,17 @@ Let's update the file and read it:
 echo "user 2 data" > somefile
 ```
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --update --meta first-file
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --update --meta first-file
+
+# output:
 updated <somefile> with meta <first-file>
 done
 ```
 
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --read
+
+# output:
 ('user 2 data\n', 'first-file')
 done
 ```
@@ -297,22 +319,27 @@ cd -
 
 Granting access/permissions from `user2` to `user3`:
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --grant_read --for_user=user3
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --grant_read --for_user=user3
+
+# output:
 granted read access <somefile> for user <user3>
 done
 ```
 
 Let's try to read the data now as the `user3`:
 ```console
-python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user3 --private_key ../user3.priv --doc somefile --read
 
+# output:
 ('user 2 data\n', 'first-file')
 done
 ```
 
 Making sure that `user3` has no permission to perform UPDATE on the data:
 ```console
-python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --update --meta first-file
+python docs/examples/python/hermes_client.py --id user3 --private_key ../user3.priv --doc somefile --update --meta first-file
+
+# output:
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
@@ -323,13 +350,17 @@ hermes.error: MidHermes.delBlock error
 
 To revoke the read access from `user3`(as `user2`), do the following:
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --revoke_read --for_user=user3
+
+# output:
 revoked read access <somefile> for user <user3>
 done
 ```
 Attempting to read the data now as `user3` will predictably lead to an error:
 ```console
-python docs/examples/python/hermes_client.py --id user3 --sk ../user3.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user3 --private_key ../user3.priv --doc somefile --read
+
+# output:
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
@@ -340,22 +371,27 @@ Let's now have some fun and revoke access to the data from both `user3` *and* `u
 *revoking access from `user3`*     
 
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user3
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --revoke_read --for_user=user3
+
+# output:
 revoked read access <somefile> for user <user3>
 done
 ```
 
 *revoking access from `user1`, the initial data owner*
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --revoke_read --for_user=user1
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --revoke_read --for_user=user1
+
+# output:
 revoked read access <somefile> for user <user1>
 done
 ```
 
 Now only the `user2` has the right to READ/UPDATE/etc. the data:
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --read
 
+# output:
 ('user 2 data\n', 'first-file')
 done
 ```
@@ -364,14 +400,18 @@ done
 
 Let's elegantly finish this transfer of rights to the data by deleting the record altogether(acting as `user2`):
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --delete
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --delete
+
+# output:
 deleted <somefile>
 done
 ```
 
 And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter):    
 ```console
-python docs/examples/python/hermes_client.py --id user2 --sk ../user2.priv --doc somefile --read
+python docs/examples/python/hermes_client.py --id user2 --private_key ../user2.priv --doc somefile --read
+
+# output:
 Traceback (most recent call last):
   File "hermes_client.py", line 110, in <module>
     print(mid_hermes.getBlock(args.doc_file_name.encode()))
