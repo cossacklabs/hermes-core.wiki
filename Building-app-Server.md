@@ -119,12 +119,35 @@ The `service` helper is implemented as an infinite loop of command execution. Fo
 The default Data/Credential/Keystore thread implementation may look like this:
 ```c
 void* data_store(void* arg){
-  //create previously implemented transport instance (implement include/hermes/rpc/transport.h)
+  // create transport with credential store to use him as secure session callback for retrieving public keys
+  hm_rpc_transport_t* raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT);
+  if (!raw_credential_store_transport){
+      perror("can't connect to credential store\n");
+      return (void*)FAIL;
+  }
+  // wrap with secure session
+  hm_rpc_transport_t* credential_store_transport = create_secure_transport(
+          data_store_id, strlen(data_store_id), data_store_private_key, sizeof(data_store_private_key),
+          credential_store_pk, sizeof(credential_store_pk),
+          credential_store_id, strlen(credential_store_id), raw_credential_store_transport, false);
+  if(!credential_store_transport){
+      perror("can't initialize secure transport to credential store\n");
+      transport_destroy(&raw_credential_store_transport);
+      perror("can't create connection to credential store\n");
+      return (void*)FAIL;
+  }
+
+  // create transport with new client
   hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
   if(!client_transport){
-    //transport creation error
-    return NULL;
+      perror("client transport creation error ...\n");
+      return (void*)FAIL;
   }
+  // wrap with secure session
+  secure_session_user_callbacks_t* session_callback = get_session_callback_with_credential_store(credential_store_transport);
+  hm_rpc_transport_t* secure_client_transport = create_secure_transport_with_callback(
+          data_store_id, strlen(data_store_id),data_store_private_key, sizeof(data_store_private_key),
+          session_callback, client_transport, true);
   //create previously implemented store instance (implement include/hermes/data_store/db.h)
   hm_ds_db_t* db=db_create();
   if(!db){

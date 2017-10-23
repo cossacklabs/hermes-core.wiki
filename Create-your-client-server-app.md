@@ -17,7 +17,12 @@ Moreover, all the system components need to be physically distributed to differe
 As an abstract framework, Hermes-core doesn't include any communication and storage components, only interfaces. Communication and storage entities (Data store, Credential store, Keystore) must be implemented before using Hermes-core.
 
 ### Communication (Transport)
-There is only one requirement towards communication between the components of Hermes-core - security. For this reason, Hermes-core has a built-in wrapper that creates Themis' [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication channel under the abstract transport that needs to be implemented by the user. Such transport can be implemented through any available mechanism and it must be able to implement the following interface ([`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)):
+There is only one requirement towards communication between the components of Hermes-core - security.
+For this reason, Hermes-core has a built-in wrapper that creates Themis'
+[Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication
+channel under the abstract transport that needs to be implemented by the user. Such transport can be
+implemented through any available mechanism and it must be able to implement the following interface
+([`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h)):
 ```c
 typedef uint32_t(*hm_rpc_transport_send_t)(void *transport, const uint8_t *buffer, const size_t buffer_length);
 
@@ -34,7 +39,13 @@ typedef struct hm_rpc_transport_type {
 ```
 A simple TCP/IP socket transport implementation can be found in the following examples:      
 [`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)     
-[`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)    
+[`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
+
+And examples of how to wrap simple transport into secure session:
+[`docs/examples/c/mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c) *check link after merge
+[`docs/examples/c/mid_hermes/credential_store_service/main.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/main.c) *check link after merge
+[`docs/examples/c/mid_hermes/key_store_service/main.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/main.c) *check link after merge
+[`docs/examples/c/mid_hermes/data_store_service/main.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/main.c) *check link after merge
 
 To check out the transport interfaces for Python and Go, see the corresponding examples:
 - Python examples: [master/pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c) and [master/pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h),
@@ -155,12 +166,34 @@ The `service` is a helper object, which launches an infinite loop after the 'sta
 The default Data/Credential/Keystore thread implementation may look like this:
 ```c
 void* data_store(void* arg){
-  //create previously implemented transport instance (implement include/hermes/rpc/transport.h)
+  // create transport with credential store to use him as secure session callback for retrieving public keys
+  hm_rpc_transport_t* raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT);
+  if (!raw_credential_store_transport){
+      fprintf(stderr, "can't connect to credential store\n");
+      return FAIL;
+  }
+  // wrap transport to credential store with secure session
+  hm_rpc_transport_t* credential_store_transport = create_secure_transport(
+          data_store_id, strlen(data_store_id), data_store_private_key, sizeof(data_store_private_key),
+          credential_store_pk, sizeof(credential_store_pk),
+          credential_store_id, strlen(credential_store_id), raw_credential_store_transport, false);
+  if(!credential_store_transport){
+      fprintf(stderr, "can't initialize secure transport to credential store\n");
+      transport_destroy(&raw_credential_store_transport);
+      return FAIL;
+  }
+
+  // create raw transport with new client
   hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
   if(!client_transport){
-    //transport creation error
-    return NULL;
+      perror("client transport creation error ...");
+      return NULL;
   }
+  // create secure transport with new client
+  secure_session_user_callbacks_t* session_callback = get_session_callback_with_credential_store(credential_store_transport);
+  hm_rpc_transport_t* secure_client_transport = create_secure_transport_with_callback(
+          data_store_id, strlen(data_store_id),data_store_private_key, sizeof(data_store_private_key),
+          session_callback, client_transport, true);
   //create previously implemented store instance (implement include/hermes/data_store/db.h)
   hm_ds_db_t* db=db_create();
   if(!db){
@@ -262,7 +295,7 @@ A typical process of creation of `mid_hermes_t` instance looks like this:
   }
   // mid_hermes_t created successfully
 ```
-> Note: `CREDENTIAL_STORE_CONNECTION_PARAM`, `KEY_STORE_CONNECTION_PARAM`, `DATA_STORE_CONNECTION_PARAMS` are backend-specific parameters necessary for initialising such connections (in TCP/IP these are IP and PORT).
+> Note: `CREDENTIAL_STORE_CONNECTION_PARAM`, `KEY_STORE_CONNECTION_PARAM`, `DATA_STORE_CONNECTION_PARAMS` are backend-specific parameters necessary for initialising such connections (in TCP/IP these are IP and PORT plus if you use secure transport with secure session you need to pass client's private key, public key to service, etc).
 
 After a successful creation of `mid_hermes_t` instance, each instance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
 

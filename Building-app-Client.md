@@ -86,7 +86,7 @@ A typical process of creation for `mid_hermes_t` instance looks like this:
   }
   // mid_hermes_t created successfully
 ```
-> Note: CREDENTIAL_STORE_CONNECTION_PARAM, KEY_STORE_CONNECTION_PARAM, DARA_STORE_CONNECTION_PARAMS are backend specific parameters necessary for such connections initialisation (in TCP/IP case these are IP and PORT).
+> Note: `CREDENTIAL_STORE_CONNECTION_PARAM`, `KEY_STORE_CONNECTION_PARAM`, `DATA_STORE_CONNECTION_PARAMS` are backend-specific parameters necessary for initialising such connections (in TCP/IP these are IP and PORT plus if you use secure transport with secure session you need to pass client's private key, public key to service, etc).
 
 After a successful creation of `mid_hermes_t` instance, each of the interface methods can be called. Each `mid_hermes_t` interface method represents one of the operations that can be performed by Hermes-core:
 
