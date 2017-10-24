@@ -2,9 +2,9 @@
 
 Hermes-core is a complex project. Changing something in Hermes-core is not easy, but quite possible. The following instructions will guide you through the steps necessary to do that. 
 
-## Read the paper
+## Read the papers
 
-Initially, you might want to (re-)read the scientific paper accompanying Hermes to understand that all its functions and models are interconnected.
+Initially, you might want to (re-)read the [scientific paper accompanying Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) to understand that all its functions and models are interconnected. There is also a document addressing the implementation issues specifically - [Implementing Hermes-based Security Systems](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#implementing-hermes-based-security-systems), please read it, too. This will help you a lot.
 
 ## When changing data structures, change them everywhere 
 
