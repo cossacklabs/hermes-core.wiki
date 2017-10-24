@@ -19,8 +19,9 @@ deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
 ```
 Where:
 * `$OS` should specify if it is `debian` or `ubuntu`.
-* `$RELEASE` should be one of Debian or Ubuntu release names (i.e. 'xenial' for Xenial Xerus). You can determine this by running `lsb_release -cs` (if you have `lsb_release` installed).
-* We currently build packages for the following OS and RELEASE combinations:
+* `$RELEASE` should be one of Debian or Ubuntu release names (i.e. 'xenial' for Xenial Xerus). You can determine this by running `lsb_release -cs` (if you have `lsb_release` installed).    
+
+We currently build packages for the following OS and RELEASE combinations:
 *Debian "Wheezy" (Debian 7)*
 *Debian "Jessie" (Debian 8)*
 *Debian "Stretch" (Debian 9)*
@@ -30,7 +31,7 @@ Where:
 *Ubuntu Yakkety Yak (Ubuntu 16.10)*
 *Ubuntu Zesty Zapus (Ubuntu 17.04)*
 
-* For example, if you are running *Debian 9 "Stretch"*, run:
+For example, if you are running *Debian 9 "Stretch"*, run:
 ```console
 echo "deb https://pkgs.cossacklabs.com/stable/debian stretch main" | \
   sudo tee /etc/apt/sources.list.d/cossacklabs.list
