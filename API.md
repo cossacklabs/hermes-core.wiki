@@ -3,10 +3,9 @@
 Hermes-core API is a convenient library, which exposes the high-level functions of Hermes-core to consumer applications.    
      
 Internally, it is a small wrapper around the Hermes-core remote APIs: it serialises requests from the consumer applications
-and forwards them to Hermes-core via communication channels. Since the requests may contain sensitive data, the communication
-channel between Hermes API and Hermes-core should be encrypted and mutually authenticated through Secure Session from
-our [Themis cryptographic library](https://github.com/cossacklabs/themis) with our [wrapper](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) over raw transport. Since Secure Session is a stream-oriented protocol, the channel
-will be also protected from replay attacks and request reordering.
+and forwards them to Hermes-core via communication channels. Since the requests may contain sensitive data, the communication channel between Hermes API and Hermes-core should be encrypted and mutually authenticated. This can be done using the [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) from
+our [Themis cryptographic library](https://github.com/cossacklabs/themis) with our [wrapper](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) over raw transport. Since Secure Session is a stream-oriented protocol, the channel will be also protected from replay attacks and request reordering. 
+Alternatively, you may choose to leave the communication channel unencrypted (which is not recommended for the reasons outlined above) or use a secure transport method of your choice (i.e. TLS, etc.).
 
 Hermes-core operates on records (blocks) that are stored in the Data store's database.
 Operations on records in Hermes-core come down to 4 classic data manipulation algorithms (CRUD) and their rights management:
