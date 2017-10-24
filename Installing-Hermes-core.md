@@ -15,7 +15,8 @@ sudo apt-get install apt-transport-https
 **3. Add Cossack Labs repository to your `sources.list`.**
 You should add a line that specifies your OS name and the release name:
 ```console
-deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
+echo "deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main" | \
+  sudo tee /etc/apt/sources.list.d/cossacklabs.list
 ```
 Where:
 * `$OS` should specify if it is `debian` or `ubuntu`.
