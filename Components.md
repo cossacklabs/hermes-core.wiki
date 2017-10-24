@@ -27,8 +27,8 @@ typedef struct hm_rpc_transport_type {
 } hm_rpc_transport_t;
 ```
 and wrapper for transport implementations that uses [Themis' Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (see [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h)). For the reasons to leave a way to use own secure transport (e.g. using SSL/TLS).
-- Communication     
+- **Communication**     
 Implementation of this interface is enough for Hermes-core to function correctly.
 
-- Remote Procedure Call     
+- **Remote Procedure Call**     
 For abstraction and simplicity, all the components of Hermes-core use internal remote procedure call protocol.
