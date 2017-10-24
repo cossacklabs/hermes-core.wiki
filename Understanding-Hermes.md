@@ -53,3 +53,4 @@ Hermes provides the ability to set individual access policy on a per-record basi
 
 You can read about Data store, Keystore, and credential store in more details in [Abstract entities](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities).
 
+For a deeper understanding of the concepts behind Hermes, please read the [scientific document on Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper).
