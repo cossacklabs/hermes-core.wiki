@@ -17,8 +17,9 @@ You should add a line that specifies your OS name and the release name:
 ```console
 deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
 ```
-* `$OS` should be `debian` or `ubuntu`.
-* `$RELEASE` should be one of Debian or Ubuntu release names. You can determine this by running `lsb_release -cs`, if you have `lsb_release` installed.
+Where:
+* `$OS` should specify if it is `debian` or `ubuntu`.
+* `$RELEASE` should be one of Debian or Ubuntu release names (i.e. 'xenial' for Xenial Xerus). You can determine this by running `lsb_release -cs` (if you have `lsb_release` installed).
 * We currently build packages for the following OS and RELEASE combinations:
 *Debian "Wheezy" (Debian 7)*
 *Debian "Jessie" (Debian 8)*
@@ -34,6 +35,13 @@ deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
 echo "deb https://pkgs.cossacklabs.com/stable/debian stretch main" | \
   sudo tee /etc/apt/sources.list.d/cossacklabs.list
 ```
+
+If you are running *Ubuntu Xenial Xerus*, run:
+```console
+echo "deb https://pkgs.cossacklabs.com/stable/ubuntu xenial main" | \
+  sudo tee /etc/apt/sources.list.d/cossacklabs.list
+```
+
 **4. Reload local package database:**
 ```console
 sudo apt-get update
