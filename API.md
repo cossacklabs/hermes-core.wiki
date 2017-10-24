@@ -138,4 +138,4 @@ hermes_status_t mid_hermes_deny_update_access(
         const uint8_t *user_id, const size_t user_id_length);
 ```
 
-Please see the Hermes scientific paper for more details and illustrations for the processes described above.
+Please see the [Hermes scientific paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) for more details and illustrations for the processes described above.
