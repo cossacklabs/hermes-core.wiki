@@ -150,6 +150,12 @@ make
 cd -
 ```
 
+On MacOS you might want to install `argp`:
+
+```console
+brew install argp-standalone
+```
+
 Our Client app is ready to be used. Now, this is where the fun begins.
 
 ## Adding data
@@ -157,7 +163,7 @@ Our Client app is ready to be used. Now, this is where the fun begins.
 Let's add some data - for example, let's create a file with simple content:
 
 ```console
-echo "some content" > somefile
+echo "new content" > somefile
 ```
 
 ```console
@@ -167,7 +173,7 @@ echo "some content" > somefile
 The first 4 parameters for this console client always follow this order:
 
 1. The command `add_block|update_block|delete_block|read_block|grant_read|grant_update|revoke_read|revoke_update|rotate (block add, block update, block_delete, grant read, grant update, deny read,
-deny update, rotate) (`add_block` is used in the example above).
+deny update, rotate)` (`add_block` is used in the example above).
 
 2. User's identifier (`user1` in the example above).
 
@@ -184,16 +190,18 @@ Let's try to read this data by typing the following:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user1 `cat  user1.priv|base64` "somefile"
+
+# output
 new content
 first-file
 ```
 The command looks the same, it's only that `add_block` was switched for `read_block` and we don't have to set the 5th metadata parameter. In all the following commands we'll most often see the change in the command type and addition/deletion of the 5-th parameter that contains metadata.
 
-So now we're seeing the content and metadata that we'd previously passed. All this data is stored in the folder that was created earlier - `ls ../db/data_store` which will contain a folder 
+So now we're seeing the content and metadata that we'd previously passed. All this data is stored in the folder that was created earlier - `ls db/data_store` which will contain a folder 
 
 So now the content and the meta data we transferred before is displayed for us.
-All this data is stored as files in the previously created folder `ls ../db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `c29tZWZpbGU=`.
-This `ls ../db/data_store/c29tZWZpbGU=` folder will contain 3 files:
+All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `c29tZWZpbGU=`.
+This `ls db/data_store/c29tZWZpbGU=` folder will contain 3 files:
 
 ```
 data
@@ -203,7 +211,7 @@ meta
 
 To make sure that your data is truly encrypted, you can display it using:
 ```console
-cat ../db/data_store/c29tZWZpbGU=/data
+cat db/data_store/c29tZWZpbGU=/data
 ```
 The output will be unprintable because the encrypted data is in binary state and you will not find the traces of the initial data in it. 
 Currently, only the person (`user`) who had added the data can make can make changes to it. 
@@ -213,9 +221,12 @@ But let's change the initial file and update it in Hermes-core:
 echo "some new content" > somefile
 ```
 
-And let's take another look at what is stored in Hermes-core now:  
+And let's take another look at what is stored in Hermes-core now. The content is not changed, because we haven't pushed new `somefile` to data store.  
+
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user1 `cat  user1.priv|base64` "somefile"
+
+# output
 new content
 first-file
 ```
@@ -226,6 +237,8 @@ Let's now try updating the data while using the identifier (ID) and the key that
 
 ```console
 ./docs/examples/c/mid_hermes/client/client update_block user2 `cat  user2.priv|base64` "somefile" "first-file"
+
+# output
 error: block adding error
 ```
 
@@ -238,6 +251,8 @@ As a result, we get an error. But now let's perform the update on behalf of the 
 Let's now output (display) the data to make sure it was indeed updated:
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user1 `cat  user1.priv|base64` "somefile"
+
+# output
 some new content
 first-file
 ```
@@ -246,10 +261,16 @@ And let's make sure that `user2` has no access to the data:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+
+# output
 error: block getting error
 ```
 
-As we can see - `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
+As we can see - `user2` indeed has no access to the data. 
+
+## Granting READ permissions
+
+But let's now grant READ permission to `user2`:
 ```console
 ./docs/examples/c/mid_hermes/client/client grant_read user1 `cat  user1.priv|base64` "somefile" "user2"
 ```
@@ -259,6 +280,8 @@ Here the identifier of `user2` was set as the 5th argument.
 So let's try and read the file using the key belonging to `user2`:
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+
+# output
 some new content
 first-file
 ```
@@ -266,6 +289,8 @@ first-file
 Making sure that `user2` didn't also receive the UPDATE permissions alongside with READ permissions:
 ```console
 ./docs/examples/c/mid_hermes/client/client update_block user2 `cat  user2.priv|base64` "somefile" "first-file"
+
+# output
 error: block adding error
 ```
 Ok, we got an error so everything is functioning as intended.
@@ -288,13 +313,15 @@ echo "user 2 data" > somefile
 
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+
+# output
 user 2 data
 first-file
 ```
 
 ## Adding one more user and distributing permissions further  
 
-Let's now add `user3` just as we did before with `user2`, to be able to grant permissions from `user2` to `user3`(using the credentials of `user2`):
+Let's now add `user3` just as we did before with `user2`, to be able to grant permissions from `user2` to `user3` (using the credentials of `user2`):
 
 ```console
 ./docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/`echo -ne user3 | base64`
@@ -309,6 +336,8 @@ Let's try to read the data now as the `user3`:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user3 `cat  user3.priv|base64` "somefile"
+
+# output
 user 2 data
 first-file
 ```
@@ -317,6 +346,8 @@ Making sure that `user3` has no permission to perform UPDATE on the data:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client update_block user3 `cat  user3.priv|base64` "somefile" "first-file"
+
+# output
 error: block adding error
 ```
 
@@ -331,10 +362,12 @@ Attempting to read the data now as `user3` will predictably lead to an error:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user3 `cat  user3.priv|base64` "somefile"
+
+# output
 error: block getting error
 ```
 
-Let's now also revoke the UPDATE permissions from the initial data owner - `user1`(acting as `user2`):
+Let's now also revoke the UPDATE permissions from the initial data owner - `user1` (acting as `user2`):
 
 ```console
 ./docs/examples/c/mid_hermes/client/client revoke_update user2 `cat  user2.priv|base64` "somefile" "user1"
@@ -343,6 +376,8 @@ Let's now also revoke the UPDATE permissions from the initial data owner - `user
 Checking if the revocation of rights was successful:
 ```console
 ./docs/examples/c/mid_hermes/client/client update_block user1 `cat  user1.priv|base64` "somefile" "first-file"
+
+# output
 error: block adding error
 ```
 The attempt to edit (update) the data by `user1` ended with an error, which means that the revocation of rights was successful.
@@ -355,12 +390,14 @@ Let's now revoke all rights to the data from `user1`:
 Now it is only the `user2` who has any rights to the data:
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+
+# output
 user 2 data
 first-file
 ```
 
 ## Deleting the record
-Let's elegantly finish this transfer of rights to the data by deleting the record altogether(acting as `user2`):
+Let's elegantly finish this transfer of rights to the data by deleting the record altogether (acting as `user2`):
 ```console
 ./docs/examples/c/mid_hermes/client/client delete_block user2 `cat  user2.priv|base64` "somefile"
 ```
@@ -368,6 +405,8 @@ Let's elegantly finish this transfer of rights to the data by deleting the recor
 And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+
+# output
 error: block getting error
 ```
 The `block getting error` confirms that it's now impossible to get the block as it had been deleted.
