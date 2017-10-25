@@ -218,6 +218,49 @@ void* data_store(void* arg){
 }
 ```  
 
+Data store and Keystore use Credential store to receive the public keys of clients that connect to them. So for processing the clients' requests, they use Credential store as a callback in Secure Session to receive the public key(s).
+This means that we need to create a connection to Credential Store:
+
+```console
+hm_rpc_transport_t* raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT);
+  if (!raw_credential_store_transport){
+      fprintf(stderr, "can't connect to credential store\n");
+      return FAIL;
+  }
+```
+
+We wrap the connection in Secure Session and indicate that it is the client's connection through the last 'false' parameter:
+
+```console
+hm_rpc_transport_t* credential_store_transport = create_secure_transport(
+            data_store_id, strlen(data_store_id), data_store_private_key, sizeof(data_store_private_key),
+            credential_store_pk, sizeof(credential_store_pk),
+            credential_store_id, strlen(credential_store_id), raw_credential_store_transport, false);
+```
+
+Then we create a callback for Secure Session, which will use Credential store for receiving the public keys:
+
+```console
+secure_session_user_callbacks_t* session_callback = get_session_callback_with_credential_store(credential_store_transport);
+```
+
+We wrap the client connection into the corresponding transport interface (see an example here - [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c):
+
+```console
+// create secure transport with new client
+hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
+```
+
+Wrapping the connection into Secure Session:
+
+```console
+hm_rpc_transport_t* secure_client_transport = create_secure_transport_with_callback(
+            data_store_id, strlen(data_store_id),data_store_private_key, sizeof(data_store_private_key),
+            session_callback, client_transport, true);
+``` 
+
+
+
 ### 2. Client
 The element of Hermes-core that is the most important for the creation of Client is `mid_hermes_t` with the following interface ([`include/hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)):
 ```c
