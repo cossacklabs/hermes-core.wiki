@@ -119,13 +119,13 @@ The `service` helper is implemented as an infinite loop of command execution. Fo
 The default Data/Credential/Keystore thread implementation may look like this:
 ```c
 void* data_store(void* arg){
-  // create transport with credential store to use him as secure session callback for retrieving public keys
+  // create transport with Credential Store to use it as a Secure Session callback for retrieving public keys
   hm_rpc_transport_t* raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT);
   if (!raw_credential_store_transport){
       perror("can't connect to credential store\n");
       return (void*)FAIL;
   }
-  // wrap with secure session
+  // wrap with Secure Session
   hm_rpc_transport_t* credential_store_transport = create_secure_transport(
           data_store_id, strlen(data_store_id), data_store_private_key, sizeof(data_store_private_key),
           credential_store_pk, sizeof(credential_store_pk),
@@ -137,13 +137,13 @@ void* data_store(void* arg){
       return (void*)FAIL;
   }
 
-  // create transport with new client
+  // create transport with new Client
   hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
   if(!client_transport){
       perror("client transport creation error ...\n");
       return (void*)FAIL;
   }
-  // wrap with secure session
+  // wrap with Secure Session
   secure_session_user_callbacks_t* session_callback = get_session_callback_with_credential_store(credential_store_transport);
   hm_rpc_transport_t* secure_client_transport = create_secure_transport_with_callback(
           data_store_id, strlen(data_store_id),data_store_private_key, sizeof(data_store_private_key),
