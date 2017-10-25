@@ -163,7 +163,7 @@ Use an appropriate service helper: `include/hermes/credential_store/service.h` o
 ```console
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
-The `service` is a helper object, which launches an infinite loop after the 'start' method has been called to receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking method, so for a more efficient implementation, each service needs to be created in a separate thread. 
+The 'service' is a helper object, which launches an infinite loop after the 'start' method has been called to receive a command, execute, send the result, repeat, etc. However, 'start' is a blocking method, so for a more efficient implementation, each service needs to be created in a separate thread. 
 
 The default Data/Credential/Keystore thread implementation may look like this:
 ```c
@@ -221,7 +221,7 @@ void* data_store(void* arg){
 ```  
 
 Data store and Keystore use Credential store to receive the public keys of clients that connect to them. So for processing the clients' requests, they use Credential store as a callback in Secure Session to receive the public key(s).
-This means that we need to create a connection to Credential Store:
+This means that a connection to Credential Store must be created:
 
 ```console
 hm_rpc_transport_t* raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT);
@@ -231,7 +231,7 @@ hm_rpc_transport_t* raw_credential_store_transport = server_connect(CREDENTIAL_S
   }
 ```
 
-We wrap the connection in Secure Session and indicate that it is the client's connection through the last 'false' parameter:
+Wrap the connection in Secure Session and indicate that it is the client's connection through the last 'false' parameter:
 
 ```console
 hm_rpc_transport_t* credential_store_transport = create_secure_transport(
@@ -240,20 +240,20 @@ hm_rpc_transport_t* credential_store_transport = create_secure_transport(
             credential_store_id, strlen(credential_store_id), raw_credential_store_transport, false);
 ```
 
-Then we create a callback for Secure Session, which will use Credential store for receiving the public keys:
+Then create a callback for Secure Session, which will use Credential store for receiving the public keys:
 
 ```console
 secure_session_user_callbacks_t* session_callback = get_session_callback_with_credential_store(credential_store_transport);
 ```
 
-We wrap the client connection into the corresponding transport interface (see an example here - [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c):
+Wrap the client connection into the corresponding transport interface (see an example here - [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c):
 
 ```console
 // create secure transport with new client
 hm_rpc_transport_t* client_transport=transport_create((int64_t)arg);
 ```
 
-Wrapping the connection into Secure Session:
+Wrap the connection into Secure Session:
 
 ```console
 hm_rpc_transport_t* secure_client_transport = create_secure_transport_with_callback(
@@ -261,7 +261,7 @@ hm_rpc_transport_t* secure_client_transport = create_secure_transport_with_callb
             session_callback, client_transport, true);
 ``` 
 
-What comes next is the initialisation of the service with the transport being passed to it.
+What comes next is the initialization of the service with the transport being passed to it.
 
 This procedure is also applicable for Keystore and Data store that use Credential Store in Secure Session. However, this process will be slightly different for Credential Store because it will have to use itself for the authentication of users:
 
@@ -276,7 +276,7 @@ hm_rpc_transport_t* secure_transport = create_secure_transport_with_callback(
       session_callback, client_transport, true);
 ```
 
-Here we've explicitly created a callback with a function for receiving the public key, which will use the Credential store's own mechanics (the 'db' object). You can find the implementation of the functions for receiving the public key here - [`docs/examples/c/mid_hermes/common/session_callback.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/session_callback.c). The rest of the process for initialising the service is similar to that described for Data store and Credential store.
+Here a callback is explicitly created with a function for receiving the public key, which will use the Credential store's own mechanics (the 'db' object). The implementation of the functions for receiving the public key can be found here - [`docs/examples/c/mid_hermes/common/session_callback.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/session_callback.c). The rest of the process for initializing the service is similar to that described for Data store and Credential store.
 
 
 ### 2. Client
