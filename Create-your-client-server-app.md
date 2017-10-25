@@ -17,7 +17,7 @@ Moreover, all the system components need to be physically distributed to differe
 As an abstract framework, Hermes-core doesn't include any communication and storage components, only interfaces. Communication and storage entities (Data store, Credential store, Keystore) must be implemented before using Hermes-core.
 
 ### Communication (Transport)
-There is only one requirement towards communication between the components of Hermes-core - security.
+There is only one requirement towards the communication between the components of Hermes-core - security.
 For this reason, Hermes-core has a built-in wrapper that creates Themis'
 [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication
 channel under the abstract transport that needs to be implemented by the user. Such transport can be
@@ -295,7 +295,7 @@ A typical process of creation of `mid_hermes_t` instance looks like this:
   }
   // mid_hermes_t created successfully
 ```
-> Note: `CREDENTIAL_STORE_CONNECTION_PARAM`, `KEY_STORE_CONNECTION_PARAM`, `DATA_STORE_CONNECTION_PARAMS` are backend-specific parameters necessary for initialising such connections (in TCP/IP these are IP and PORT plus if you use secure transport with secure session you need to pass client's private key, public key to service, etc).
+> Note: `CREDENTIAL_STORE_CONNECTION_PARAM`, `KEY_STORE_CONNECTION_PARAM`, `DATA_STORE_CONNECTION_PARAMS` are backend-specific parameters necessary for initialising such connections (in TCP/IP these are IP and PORT plus if you use secure transport with Secure Session, you need to transfer the Client's private key, public key to service, etc.).
 
 After a successful creation of `mid_hermes_t` instance, each instance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
 
