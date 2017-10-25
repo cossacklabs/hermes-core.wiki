@@ -26,7 +26,8 @@ typedef struct hm_rpc_transport_type {
     void *user_data;
 } hm_rpc_transport_t;
 ```
-and wrapper for transport implementations that uses [Themis' Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (see [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h)). For the reasons to leave a way to use own secure transport (e.g. using SSL/TLS).
+It also includes a wrapper for transport implementations that uses [Themis' Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (see [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h)). This is done to provide a way to use another (non-Secure Sesion) means of secure transport (i.e. SSL/TLS).    
+
 - **Communication**     
 Implementation of this interface is enough for Hermes-core to function correctly.
 
