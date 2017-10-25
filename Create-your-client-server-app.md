@@ -111,7 +111,7 @@ A simple filesystem-based Credential store implementation can be found in the fo
 
 
 ### Keystore
-Hermes-core doesn't have special requirements towards Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
+Hermes-core doesn't have special requirements towards the Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
 ```c
 typedef uint32_t(*hm_ks_db_set_token)(
         void* db, const uint8_t* block_id, const size_t block_id_length,
@@ -151,13 +151,15 @@ typedef struct hm_ks_db_type{
 }hm_ks_db_t;
 ```
 
-A simple filesystem-based Keystorage implementation can be found in the following examples: [`docs/examples/c/mid_hermes/key_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) and [`docs/examples/c/mid_hermes/key_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
+A simple filesystem-based Keystorage implementation can be found in the following examples:     [`docs/examples/c/mid_hermes/key_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) and [`docs/examples/c/mid_hermes/key_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
 
 ## Step by step
 After implementing all the necessary interfaces, the necessary Hermes-core components can be created using the following method:
 
-### 1. Credential store, Data store, Keystore
+### 1. Credential store, Data store, Keystore    
+
 Use an appropriate service helper: `include/hermes/credential_store/service.h` or `include/hermes/data_store/service.h` or `include/hermes/key_store/service.h`, i.e.:
+
 ```console
 hm_credential_store_service_t* service = hm_credential_store_service_create(transport, db);
 ```
@@ -274,7 +276,7 @@ hm_rpc_transport_t* secure_transport = create_secure_transport_with_callback(
       session_callback, client_transport, true);
 ```
 
-Here we've explicitly created a callback with an indicated function for receiving the public key, which will use the Credential store's own mechanics (the 'db' object). You can find the implementation of the functions for receiving the key here - [`docs/examples/c/mid_hermes/common/session_callback.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/session_callback.c). The rest of the process for initialising the service is similar to that for Data store and Credential store.
+Here we've explicitly created a callback with a function for receiving the public key, which will use the Credential store's own mechanics (the 'db' object). You can find the implementation of the functions for receiving the public key here - [`docs/examples/c/mid_hermes/common/session_callback.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/session_callback.c). The rest of the process for initialising the service is similar to that described for Data store and Credential store.
 
 
 ### 2. Client
