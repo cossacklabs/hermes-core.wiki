@@ -4,7 +4,7 @@ It's also recommended that you take a look at example Clients written in [C](htt
 
 ## Hermes-core client API interface:
 
-The Client-side component of Hermes-core is called `mid_hermes_t` and is declared in [`<hermes/mid_hermes/mid_hermes.h>`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h).
+The Client-side component of Hermes-core is called `mid_hermes_t` and is declared in [`hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h).
 
 `mid_hermes_t` represents all the Hermes-core's functions as a simple CRUD interface to an abstract remote storage.
 
