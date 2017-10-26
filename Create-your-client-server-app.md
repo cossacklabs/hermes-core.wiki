@@ -6,10 +6,11 @@ Hermes-based application architecture requires 4 main system components:
 
 1. **Credential Store**: a trusted source of user/service public credentials.
 2. **Data Store**: a physical or logical unit for storing system data.
-3. **Keystore**: a physical or logical unit for storing data access control keys.
+3. **Keystore**: a physical or logical unit for storing data access control keys. (These three components are considered to be Server side)
 4. **Client**: an active entity in the architecture that produces or consumes the data.
 
-Moreover, all the system components need to be physically distributed to different servers for security reasons (Keystore and Data Store can theoretically be placed together).
+All the system components need to be physically distributed to different servers for security reasons (Keystore and Data Store can theoretically be placed together).
+Client and Server (as well as the Server components) need to have some form of communication between them (transport).    
 
 > Note: A quick reminder that Hermes-core currently includes examples with tutorials in [C](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), and [Go](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial) - you may choose to familiarise yourself with those first before proceeding. 
 
@@ -17,6 +18,7 @@ Moreover, all the system components need to be physically distributed to differe
 As an abstract framework, Hermes-core doesn't include any communication and storage components, only interfaces. Communication and storage entities (Data store, Credential store, Keystore) must be implemented before using Hermes-core.
 
 ### Communication (Transport)
+Transport is a means of providing connection and communication between the Server and the Client, as well as between the separate Server components. 
 There is only one requirement towards the communication between the components of Hermes-core - security.
 For this reason, Hermes-core has a built-in wrapper that creates Themis'
 [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication
@@ -50,6 +52,8 @@ Here are the examples of the way to wrap a simple transport into Secure Session:
 To check out the transport interfaces for Python and Go, see the corresponding examples:
 - Python examples: [master/pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c) and [master/pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h),
 - Golang examples: [master/gohermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.c) and [master/gohermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.h).
+
+Alternatively, you may choose to implement transport using your own preferred means (i.e. TLS or an unencrypted connection).
 
 ### Data store
 Hermes-core doesn't have special requirements for the Data store database. Such database needs to be able to implement the following interface ([`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)):
@@ -108,7 +112,6 @@ typedef struct hm_cs_db_type {
 ```
 
 A simple filesystem-based Credential store implementation can be found in the following examples: [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c)
-
 
 ### Keystore
 Hermes-core doesn't have special requirements towards the Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
