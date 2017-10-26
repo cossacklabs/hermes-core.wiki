@@ -5,7 +5,7 @@ We've designed Hermes-core to be used in a fashion where different stores (Crede
 Each of the storage entities for Hermes-core has its own interface: see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h), [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h), and [`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h) respectively.
 
 ### Data store
-Hermes-core doesn't have any special requirements towards the Data store database. The database just needss to be able to implement the following interface ([`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)):
+Hermes-core doesn't have any special requirements towards the Data store database. The database just needs to be able to implement the following interface ([`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)):
 ```c
 typedef uint32_t(*hm_ds_db_insert_block)(
         void* db, const uint8_t* block, const size_t block_length,
