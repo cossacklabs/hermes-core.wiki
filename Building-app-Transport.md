@@ -38,4 +38,4 @@ To check out the transport interfaces for Python and Go, see the corresponding e
 - Python examples: [master/pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c) and [master/pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h),
 - Golang examples: [master/gohermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.c) and [master/gohermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.h).
 
-To see the step-by-step instruction of implementing transport between all the Hermes-core components that need to be connected using transport (with Secure Session), see [Create your client server app(Client-server app (Step by step))](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app) document.
+To see the step-by-step instruction of implementing transport between all the Hermes-core components that need to be connected using transport (with Secure Session), see [Create your client server app](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app) document.
