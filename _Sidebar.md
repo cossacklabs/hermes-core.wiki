@@ -28,7 +28,7 @@
   * [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
 
 - **Getting really deep**
-  * [What's where - navigating files](https://github.com/cossacklabs/hermes-core/wiki/file-map)
+  * [What's where - navigating files (Filemap)](https://github.com/cossacklabs/hermes-core/wiki/file-map)
   * [Changing Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
   * [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
   * [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
