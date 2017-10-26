@@ -3,11 +3,15 @@ Hermes-core uses a typical Client-Server interaction.
 
 ## Client
 
-The Client-side is represented by the users. The main Client-side components are implemented by `mid_hermes_t` class (can be found in [`mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h#L31) and [`mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c#L81)) and carry out all the operations necessary for the functioning of Hermes-core. Moreover, the [`hermes-core` repository](https://github.com/cossacklabs/hermes-core) includes wrappers for implementing Hermes-based applications with [Python](https://github.com/cossacklabs/hermes-core/tree/master/pyhermes) and [Go](https://github.com/cossacklabs/hermes-core/tree/master/gohermes).
+The Client-side is represented by the user-facing app or service. The main Client-side components are implemented by `mid_hermes_t` class (can be found in [`mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h#L31) and [`mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/4ea127fe16d1c2071308807caef2037e7aec6333/docs/examples/c/mid_hermes/client/hermes_client.c#L81)) and carry out all the operations necessary for the functioning of Hermes-core. Moreover, the [`hermes-core` repository](https://github.com/cossacklabs/hermes-core) includes wrappers for implementing Hermes-based applications with [Python](https://github.com/cossacklabs/hermes-core/tree/master/pyhermes) and [Go](https://github.com/cossacklabs/hermes-core/tree/master/gohermes).
+
+Read in more details what actions are possible for client app in [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client) section.
 
 ## Server
 
 By default, the Server-side part of Hermes-core is represented by 3 physically independent standalone servers: Data store, Keystore, and Credential store. For more abstraction, Hermes-core doesn't include thread-dependent mechanisms. This is done because we assume that Hermes-bases application may be created using any modern programming language, most of which include more comfortable and portable thread control mechanisms than plain POSIX threads.
+
+Read in more details what actions are possible for server app in [Building app Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server) section.
 
 ## Client-server communication
 
@@ -33,3 +37,5 @@ Implementation of this interface is enough for Hermes-core to function correctly
 
 - **Remote Procedure Call**     
 For abstraction and simplicity, all the components of Hermes-core use internal remote procedure call protocol.
+
+Don't want to implement your own transport layer? Check [Building app Transport](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Transport) section.
