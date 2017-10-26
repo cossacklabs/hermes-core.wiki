@@ -26,7 +26,8 @@
   * 3.3.2 [Client-server](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app)
 * 3.4 How to [create your own](https://github.com/cossacklabs/hermes-core/wiki/Creating-your-own-app) Hermes-based application. 
 * 3.5 Implementing main components: [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
-* 3.6 Implementing main components: [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)   
+* 3.6 Implementing main components: [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
+* 3.7 Implementing main components: [Hermes-core Transport](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Transport)    
 
 ## Tutorials
 * 4.1  [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial)
