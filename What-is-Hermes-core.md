@@ -19,7 +19,7 @@ Hermes operates with data that is subdivided into records (also named "blocks" i
 
 Hermes-core is a basic building block for the hierarchic infrastructure of Hermes - in Hermes-core a record (block) is the smallest indivisible data entity that is not combined into higher level hierarchical data structures. 
 
-![](https://github.com/karenswry/tests_0/blob/master/HHcoredigsnew.png)
+![](https://github.com/cossacklabs/hermes-core/wiki/images/HHcoredigsnew.png)
 
 There are 3 storage entities in Hermes that constitute the **Server** side: 
 - **Data store** contains the hierarchy of encrypted objects.
