@@ -172,7 +172,7 @@ success
 - `id=user1` - identifier of the user on behalf of which the command will be executed.
 - `-private_key=cat user1.priv | base64` - passing the private key of the user on behalf of which the command is executed. The key is in `base64` format.   
 - `-meta="some meta data"` - metadata for this block. This parameter is only used when something is added or changed in the data block.
-- `-config=docs/examples/go/config.conf` - config file with connection settings and public keys that will be used to establish secure session with credential/data/key stores with predefined values for this example
+- `-config=docs/examples/go/config.conf` - config file with connection settings and public keys that will be used to establish Secure Session with Credential/Key/Data stores with predefined values for this example.
 
 ## Reading data    
 
