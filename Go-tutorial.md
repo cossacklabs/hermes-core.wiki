@@ -159,7 +159,7 @@ echo "some content" > testfile
 ```
 
 ```console
-go run docs/examples/go/hermes_client.go -command=add_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data"
+go run docs/examples/go/hermes_client.go -command=add_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data" -config=docs/examples/go/config.conf
 
 # output
 success
@@ -172,12 +172,13 @@ success
 - `id=user1` - identifier of the user on behalf of which the command will be executed.
 - `-private_key=cat user1.priv | base64` - passing the private key of the user on behalf of which the command is executed. The key is in `base64` format.   
 - `-meta="some meta data"` - metadata for this block. This parameter is only used when something is added or changed in the data block.
+- `-config=docs/examples/go/config.conf` - config file with connection settings and public keys that will be used to establish secure session with credential/data/key stores with predefined values for this example
 
 ## Reading data    
 
 Let's try to read this data by typing the following:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data"
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data" -config=docs/examples/go/config.conf
 
 # output
 some content
@@ -211,7 +212,7 @@ echo "some new content" > testfile
 And let's take another look at what is stored in Hermes-core now. The content is not changed, because we haven't pushed new `testfile` to data store.
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data"
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data" -config=docs/examples/go/config.conf
 
 # output
 some content
@@ -223,7 +224,7 @@ success
 
 Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:   
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta"
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -231,7 +232,7 @@ panic: MidHermes update block error
 
 As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some new meta data"
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some new meta data" -config=docs/examples/go/config.conf
 
 # output
 success
@@ -240,7 +241,7 @@ success
 Let's now output (display) the data to make sure it was indeed updated:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64`  
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -config=docs/examples/go/config.conf  
 
 # output
 some new content
@@ -250,7 +251,7 @@ success
 
 And let's make sure that `user2` has no access to the data:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64`
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes read block error
@@ -260,7 +261,7 @@ panic: MidHermes read block error
 
 As we can see - `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
 ```console
-go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2
+go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -270,7 +271,7 @@ Here we added a new argument `-for_user=user` to indicate to which user we are g
 So let's try and read the file using the key belonging to `user2`:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64`
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 some new content
@@ -280,7 +281,7 @@ success
 
 Making sure that `user2` didn't also receive the UPDATE permissions alongside with READ permissions:
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta"
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -291,7 +292,7 @@ Ok, we got an error so everything is functioning as intended.
 
 Now, let's grant the permission to UPDATE to `user2`:
 ```console
-go run docs/examples/go/hermes_client.go -command=grant_update_access -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2
+go run docs/examples/go/hermes_client.go -command=grant_update_access -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -303,14 +304,14 @@ echo "user 2 data" > testfile
 ```
 
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta"
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 success
 ```
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64`
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 user 2 data
@@ -327,7 +328,7 @@ Let's now add `user3` just as we did before with `user2`, to be able to grant pe
 
 Granting access/permissions from `user2` to `user3`:
 ```console
-go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3
+go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -335,7 +336,7 @@ success
 
 Let's try to read the data now as the `user3`:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64`
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 user 2 data
@@ -345,7 +346,7 @@ success
 
 Making sure that user3 has no permission to perform UPDATE on the data just yet:
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64` -meta "some user2 meta"
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -356,14 +357,14 @@ panic: MidHermes update block error
 To revoke the read access from `user3` (as `user2`), do the following:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3
+go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3 -config=docs/examples/go/config.conf
 
 # output
 success
 ```
 Attempting to read the data now as `user3` will predictably lead to an error:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64`
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes read block error
@@ -372,7 +373,7 @@ panic: MidHermes read block error
 Let's now also revoke the UPDATE permissions from the initial data owner - `user1` (acting as `user2`):     
 
 ```console
-go run docs/examples/go/hermes_client.go -command=revoke_update_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1
+go run docs/examples/go/hermes_client.go -command=revoke_update_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -381,7 +382,7 @@ success
 Checking if the revocation of rights was successful:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta "some user2 meta"
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -391,7 +392,7 @@ The attempt to edit (update) the data by `user1` ended with an error, which mean
 Let's now revoke all rights to the data from `user1`:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1
+go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -399,7 +400,7 @@ success
 
 Now it is only the `user2` who has any rights to the data:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64`
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 user 2 data
@@ -411,7 +412,7 @@ success
 
 Let's elegantly finish this transfer of rights to the data by deleting the record altogether(acting as `user2`):
 ```console
-go run docs/examples/go/hermes_client.go -command=delete_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64`
+go run docs/examples/go/hermes_client.go -command=delete_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 success
@@ -419,7 +420,7 @@ success
 
 And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64`
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes read block error
