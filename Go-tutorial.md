@@ -145,7 +145,7 @@ Since we've installed Golang in the beginning of this tutorial (as it is one of 
 Install go-hermes as dependency.
 
 ```console
-go get github.com/cossacklabs/hermes-core/gohermes
+go get -u github.com/cossacklabs/hermes-core/gohermes
 ```
 
 Now, this is where the fun begins.
