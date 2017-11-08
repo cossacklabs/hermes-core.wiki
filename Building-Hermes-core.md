@@ -5,7 +5,7 @@
 To build Hermes-core, some dependencies need to be satisfied in the system first.         
 For Debian-like systems, install the following:
 ```console
-$ apt-get install build-essentials openssl-dev 
+$ apt-get install build-essential openssl-dev 
 ```
 
 You also need to install [Themis](https://github.com/cossacklabs/themis/wiki/Building-and-installing).
