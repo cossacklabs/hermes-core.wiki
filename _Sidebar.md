@@ -17,7 +17,7 @@
     * [Building and using example apps](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples)
     * [Local CLI example](https://github.com/cossacklabs/hermes-core/wiki/Local-CLI-example)
     * [Creating your own Hermes-based app](https://github.com/cossacklabs/hermes-core/wiki/Creating-your-own-app)
-    * [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app)
+    * [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app-(Step-by-step))
     * [Hermes-core Client](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client)
     * [Hermes-core Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server)
     * [Hermes-core Transport](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Transport) 
