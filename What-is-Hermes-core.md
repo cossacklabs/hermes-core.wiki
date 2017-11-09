@@ -30,4 +30,22 @@ The 4th entity of Hermes is **Client**:
 **Client** (or clients) is the active entity in the Hermes architecture, the one that actually produces or consumes the data. The Client only possesses the keypair that allows decrypting the asymmetrically encrypted data from the Server. The READ permissions are always checked on Client. The absence of the key for performing READ operations will not allow the Client to decrypt the downloaded piece of data.
 The WRITE permissions are checked both on Client and Server so they cannot “fool” each other.
 
+## Glossary of common Hermes' terminology
+
+This is a table of common terms used to describe the processes and notions of Hermes (and, consequently, Hermes-core).
+
+| Term                        | Definition                                                                                                                                |
+|-----------------------------|--------------------------------------------------------|
+| Record                      | Atomic (granular) data unit within the Hermes’ scheme.                                                                                     |
+| Recordset                   | A document that consists of all records with appropriate Update tags.                                                                     |
+| Update tag (UT)             | Message authentication code of a record.  A UT is used for the UPDATE authorisation process.  Belongs to the Data store.                  |
+| Access control key (ACK)    | Symmetric key that allows performing operations on data.  Belongs to the Keystore.                                                        |
+| Access control policy (ACP) | A combination of access rules set for the specified records.                                                                              |
+| READ ACK (READ token)       | ACK for performing READ function on the data.  Belongs to the Keystore.                                                                   |
+| UPDATE ACK (UPDATE token)   | Symmetric key for performing UPDATE function on the data.  Belongs to the Keystore.                                                       |
+| Key encryption key (KEK)    | Cryptographic key (symmetric or asymmetric) used for encrypting other cryptographic keys in the Hermes’ scheme.  Belongs to the Keystore. |
+
+
+## Additional information on Hermes
+
 Please see the [scientific document on Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) for a more detailed theoretical explanation of concepts behind Hermes and the [Implementing Hermes-based Security Systems](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#implementing-hermes-based-security-systems) document for more additional information on implementing and changing Hermes-core.
