@@ -35,7 +35,7 @@ The WRITE permissions are checked both on Client and Server so they cannot “fo
 This is a table of common terms used to describe the processes and notions of Hermes (and, consequently, Hermes-core).
 
 | Term                        | Definition                                                                                                                                |
-|-----------------------------|--------------------------------------------------------|
+|-----------------------------------|--------------------------------------------------------|
 | Record                      | Atomic (granular) data unit within the Hermes’ scheme.                                                                                     |
 | Recordset                   | A document that consists of all records with appropriate Update tags.                                                                     |
 | Update tag (UT)             | Message authentication code of a record.  A UT is used for the UPDATE authorisation process.  Belongs to the Data store.                  |
