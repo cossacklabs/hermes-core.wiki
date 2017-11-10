@@ -171,6 +171,7 @@ done
 * `--doc testfile` - indicates where to read our file from.
 * `--add` - indicates that it is a command for adding data.
 * `--meta first-file` - additional metadata that might be used by the current implementation of the Data store.
+* `--config=docs/examples/python/config.json` - config file with connection settings and public keys that will be used to establish Secure Session with Credential/Key/Data stores with predefined values for this example.
 
 ## Reading data    
 
