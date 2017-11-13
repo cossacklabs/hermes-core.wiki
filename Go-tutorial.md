@@ -142,10 +142,10 @@ Now all the parts of Hermes-core are working and we can start using the infrastr
 
 Since we've installed Golang in the beginning of this tutorial (as it is one of Themis' dependencies), our client app is ready to be used. 
 
-Install go-hermes as dependency.
+Install hermes_client dependencies.
 
 ```console
-go get -u github.com/cossacklabs/hermes-core/gohermes
+go get -u github.com/cossacklabs/hermes-core/docs/examples/go/...
 ```
 
 Now, this is where the fun begins.
