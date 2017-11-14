@@ -93,28 +93,30 @@ git clone https://github.com/cossacklabs/hermes-core
 
 Make examples: 
 ```console
-make examples
+make && sudo make install && make examples
 ```
 
 ## Running a local example
 
-The local example can be found in [`docs/examples/c/mid_hermes_low_level`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) folder of the repository.
-Before using this local example you need to register some "users" in Hermes-core.
-
-> In Hermes-core examples records are referred to as "blocks".       
-
-To register a user with ID "USER", type the following into the command line:
+You can try Hermes-core using a local example that contains all the storage entities Hermes-core needs for correct work.
+This local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
+* Before using this local example you need to register some "users" in Hermes.   
+To register a user with ID "USER", type this into the command line:
 ```console
 cd docs/examples/c/mid_hermes_low_level
 mkdir -p ./db/credential_store
-../key_pair_gen USER.priv ./db/credential_store/`echo USER | base64`
-```  
-
-Now add a block (record) `file1.block` with meta "first block in HERMES" to Hermes-core as a USER, using the following command:
-```console
-./hermes_client_ll add_block USER `cat USER.priv | base64` file1.block "first block in Hermes"
+../key_gen/key_pair_gen USER.priv ./db/credential_store/$(echo -n USER | base64)
 ```
-Now you can see some new files in the Hermes-core storages:
+* Create first file file.1block:
+```console
+echo "smth" > file1.block
+```
+* Add the block `file1.block` with meta "first block in HERMES" to Hermes-core as a USER, using the following command:
+
+```console
+./hermes_client_ll add_block USER $(cat USER.priv | base64) file1.block "first block in Hermes"
+```
+* Now you can see some new files in the Hermes-core storages:
 ```console
 ./db/data_store/ZmlsZTEuYmxvY2sK/data                - encrypted block
 ./db/data_store/ZmlsZTEuYmxvY2sK/mac                 - Update TAG
@@ -128,12 +130,10 @@ Now you can see some new files in the Hermes-core storages:
 
 > VVNFUgo=         - base64 encoded string "USER"
 
-> Note: Hermes-core doesn't have special requirements for the format of user and block identifiers. For Hermes-core, they are nothing more than an array of bytes (which are not necessarily printable). Because of this, we prefer and advise sticking to `base64` encoding for identifiers to use them in filenames (making those printable). 
-
-You can find the list of all the other commands supported by the example using the following command:
+* Find the list of all the other commands supported by the example using the following command:
 ```console
-docs/examples/c/hermes_client_low_level --help
-usage: client <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
+docs/examples/c/mid_hermes_low_level/hermes_client_ll --help
+usage: hermes_client_ll <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
            <command>                         - executes the command to be performed by the client, see below;
            <user id>                         - user identifier (user needs to be registered in Credential store);
            <base64 encoded user private key> - base64 encoded private key of the user;
