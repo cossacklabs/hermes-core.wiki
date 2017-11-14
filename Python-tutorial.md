@@ -346,7 +346,6 @@ Let's now add `user3` just as we did before with `user2`, to be able to grant pe
 Generating keypair for `user3`:
 ```console
 ./docs/examples/c/key_gen/key_pair_gen user3.priv db/credential_store/$(echo -ne user3 | base64)
-cd -
 ```
 
 Granting access/permissions from `user2` to `user3`:
