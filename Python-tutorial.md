@@ -170,7 +170,7 @@ hermes-core/
 Let's add first document into database:
 
 ```console
-python docs/examples/python/hermes_client.py  --id user1 --config=docs/examples/python/config.json --private_key user1.priv --doc testfile --add --meta first-file
+python docs/examples/python/hermes_client.py --id user1 --config=docs/examples/python/config.json --private_key user1.priv --doc testfile --add --meta first-file
 
 # output:
 added <testfile> with meta <first-file>
@@ -345,7 +345,7 @@ Let's now add `user3` just as we did before with `user2`, to be able to grant pe
 
 Generating keypair for `user3`:
 ```console
-./docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/$(echo -ne user3 | base64)
+./docs/examples/c/key_gen/key_pair_gen user3.priv db/credential_store/$(echo -ne user3 | base64)
 cd -
 ```
 

@@ -131,13 +131,40 @@ brew install argp-standalone
 
 Our Client app is ready to be used. Now, this is where the fun begins.
 
-## Adding data
+## Creating first document
  
-Let's add some data - for example, let's create a file with simple content:
+Let's add some data - for example, let's create a file with simple content:    
 
 ```console
-echo "new content" > somefile
+echo "some content" > testfile
 ```
+
+### Folder structure
+
+This is exemplary folder structure you probably have right now. `Docs/examples/c` contains core components of Hermes. Python client is located in `docs/examples/python` folder. Database folder `db` contains encrypted data and access keys / tokens. 
+
+```
+hermes-core/
+├── docs/examples/
+|   ├── c/
+|       ├── key_gen/
+|       └── mid_hermes/
+|           ├── client
+|           ├── credential_store_service/
+|           ├── data_store_service/
+|           └── key_store_service/
+└── db/
+|   ├── credential_store/
+|   ├── data_store/
+|   └── key_store/
+├── somefile
+├── user1.priv
+└── user2.priv
+```
+
+## Adding data
+
+Let's add first document into database:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client add_block user1 $(cat  user1.priv|base64) "somefile" "first-file"
@@ -319,7 +346,7 @@ first-file
 Let's now add `user3` just as we did before with `user2`, to be able to grant permissions from `user2` to `user3` (using the credentials of `user2`):
 
 ```console
-./docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/`echo -ne user3 | base64`
+./docs/examples/c/key_gen/key_pair_gen user3.priv db/credential_store/`echo -ne user3 | base64`
 ```
 
 Granting access/permissions from `user2` to `user3`:
