@@ -87,7 +87,7 @@ mkdir -p db/data_store
 
 ## Register service's keys in the Credential store
 
-The service examples have hardcoded private/public keys. To simplify the first run, we placed the public keys into the repository close to examples. Those files have filenames that are 'base64'-encoded names of services that are declared in `docs/examples/c/mid_hermes/common/config.h` and have binary content of public keys.
+The service examples have hardcoded private/public keys. To simplify the first run, we placed the public keys into the repository close to examples. Those files have filenames that are base64-encoded names of services that are declared in `docs/examples/c/mid_hermes/common/config.h` and have binary content of public keys.
 
 ```console
 cp docs/examples/c/service_keys/* db/credential_store/
