@@ -9,6 +9,8 @@ The infrastructure of Hermes-core is divided into 3 parts (you can read more abo
 - Keystore (storage entity for keys with the help of which the data is encrypted),
 - Credential store (storage entity for the users' public keys with the help of which the authentification and authorization take place).
 
+Besides, we provide keypair generator to generate keys for the users.
+
 ## Installing the necessary libraries
 
 Let's install the libraries and utilities that we're going to need.
@@ -24,55 +26,32 @@ sudo apt update && sudo apt install build-essential libssl-dev git clang python3
 
 We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), [`clang`](https://clang.llvm.org/) as a compiler, and [`python-dev`](https://pypi.python.org/pypi/dev) for our client written in Python.
 
-Let's install Themis:
+Let's download and install Themis into your system:
 
 ```console
 git clone https://github.com/cossacklabs/themis
 cd themis
 sudo make install
 cd ..
-rm -rf themis
 ```
 
-And build Hermes-core:
+Now you should download and install Hermes-core:
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 sudo make install
 ```
 
-The next step is to build the keypair generator:
-```console
-cd docs/examples/c/key_gen
-make
-cd -
-```
-
 ## Building all the services necessary for the Hermes-core infrastructure
 
-### Credential store
+Next step is building [keypair generator](docs/examples/c/key_gen) and stores: [keystore](docs/examples/c/mid_hermes/key_store_service), [credential store](docs/examples/c/mid_hermes/credential_store_service), [data store](docs/examples/c/mid_hermes/data_store_service).
 
-```console
-cd docs/examples/c/mid_hermes/credential_store_service
-make
-cd -
-```
+You can find each component in [docs/examples/c](docs/examples/c/) folder, and run `make` for each of them separately.
 
-### Data store
+However, we recommend building them all at once:
 
-```console
-cd docs/examples/c/mid_hermes/data_store_service
-make
-cd -
-```
-
-### Keystore
-
-```console
-# build key store service
-cd docs/examples/c/mid_hermes/key_store_service
-make
-cd -
+```consolde
+make examples
 ```
 
 ## Creating folder structure for the services
@@ -138,25 +117,57 @@ Now all the parts of Hermes-core are working and we can start using the infrastr
 
 ## Installing Client
 
-To install the Python client for Hermes-core, do the following:    
+Python client for Hermes-core supports both python2/3, we recommend using python3, but you can use any of them. 
+
+To install the Python client for Hermes-core, do the following:
 
 ```console
 sudo apt install python3 virtualenv
 virtualenv --python=python3 hermes_env
 source hermes_env/bin/activate
 cd pyhermes
-python setup.py install
+python3 setup.py install
 cd -
 ```
+
+
 Our Client app is ready to be used. Now, this is where the fun begins.
 
-## Adding data
+## Creating first document
  
 Let's add some data - for example, let's create a file with simple content:    
 
 ```console
 echo "some content" > testfile
 ```
+
+### Folder structure
+
+This is exemplary folder structure you probably have right now. `Docs/examples/c` contains core components of Hermes. Python client is located in `docs/examples/python` folder. Database folder `db` contains encrypted data and access keys / tokens. 
+
+```
+hermes-core/
+├── docs/examples/
+|   ├── c/
+|   │   ├── key_gen/
+|   │   └── mid_hermes/
+|   │       ├── credential_store_service
+|   │       ├── data_store_service
+|   │       └── key_store_service
+|   └── python/
+|       └── hermes_client.py
+└── db/
+|   ├── credential_store
+|   ├── data_store
+|   └── key_store
+├── testfile
+├── user1.priv
+└── user2.priv
+```
+
+## Adding data
+
+Let's add first document into database:
 
 ```console
 python docs/examples/python/hermes_client.py  --id user1 --config=docs/examples/python/config.json --private_key user1.priv --doc testfile --add --meta first-file
