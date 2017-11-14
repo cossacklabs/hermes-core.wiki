@@ -78,7 +78,7 @@ cp docs/examples/c/service_keys/* db/credential_store/
 `User 1`
 
 ```console
-./docs/examples/c/key_gen/key_pair_gen user1.priv db/credential_store/$(echo -ne user1 | base64)
+./docs/examples/c/key_gen/key_pair_gen user1.priv db/credential_store/$(echo -n user1 | base64)
 ```
 Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
 
@@ -89,7 +89,7 @@ Here we are using our key generator and command it to save a private key in a fo
 Let's create another user, this time with `user2` identifier:
 
 ```console
-./docs/examples/c/key_gen/key_pair_gen user2.priv db/credential_store/$(echo -ne user2 | base64)
+./docs/examples/c/key_gen/key_pair_gen user2.priv db/credential_store/$(echo -n user2 | base64)
 ```
 
 ## Launching services     
@@ -329,7 +329,7 @@ success
 
 Let's now add `user3` just as we did before with `user2`, to be able to grant permissions from `user2` to `user3`(using the credentials of `user2`):
 ```console
-./docs/examples/c/key_gen/key_pair_gen user3.priv db/credential_store/$(echo -ne user3 | base64)
+./docs/examples/c/key_gen/key_pair_gen user3.priv db/credential_store/$(echo -n user3 | base64)
 ```
 
 Granting access/permissions from `user2` to `user3`:
