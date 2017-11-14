@@ -1,13 +1,15 @@
 # Go tutorial for Hermes-core
 
-In this tutorial, we are going to launch storage entities for data, public and encryption keys, and will save/delete/edit the data with the help of a Hermes-core console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically.  
+In this tutorial, we are going to launch storage entities for data, public and encryption keys, and will save/delete/edit the data with the help of a Hermes-core console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
 
 ## Launching the storage entities
 
-The infrastructure of Hermes-core is divided into 3 parts ((you can read more about each entity [here](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities) and in the [scientific paper on Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper)):
+The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity [here](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities) and in the [scientific paper on Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper)):
 - Data store (data storage entity),
 - Keystore (storage entity for keys with the help of which the data is encrypted),
 - Credential store (storage entity for the users' public keys with the help of which the authentification and authorization take place).
+
+Besides, we provide keypair generator to generate keys for the users.
 
 ## Installing the necessary libraries
 
@@ -22,57 +24,34 @@ For all other Debian versions, use:
 sudo apt update && sudo apt install build-essential libssl-dev git clang python3-dev   
 ```
 
-We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), and [`clang`](https://clang.llvm.org/) as a compiler.
+We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), [`clang`](https://clang.llvm.org/) as a compiler, and [`python-dev`](https://pypi.python.org/pypi/dev) for our client written in Python.
 
-Let's install Themis:
+Let's download and install Themis into your system:
 
 ```console
 git clone https://github.com/cossacklabs/themis
 cd themis
-sudo make install
+make && sudo make install
 cd ..
-rm -rf themis
 ```
 
-And build Hermes-core:
+Now you should download and install Hermes-core:
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 sudo make install
 ```
 
-The next step is to build the keypair generator:
-```console
-cd docs/examples/c/key_gen
-make
-cd -
-```
-
 ## Building all the services necessary for the Hermes-core infrastructure
 
-### Credential store
+Next step is building [keypair generator](docs/examples/c/key_gen) and stores: [keystore](docs/examples/c/mid_hermes/key_store_service), [credential store](docs/examples/c/mid_hermes/credential_store_service), [data store](docs/examples/c/mid_hermes/data_store_service).
+
+You can find each component in [docs/examples/c](docs/examples/c/) folder, and run `make` for each of them separately.
+
+However, we recommend building them all at once:
 
 ```console
-cd docs/examples/c/mid_hermes/credential_store_service
-make
-cd -
-```
-
-### Data store
-
-```console
-cd docs/examples/c/mid_hermes/data_store_service
-make
-cd -
-```
-
-### Keystore
-
-```console
-# build key store service
-cd docs/examples/c/mid_hermes/key_store_service
-make
-cd -
+make examples
 ```
 
 ## Creating folder structure for the services
@@ -94,49 +73,48 @@ The service examples have hardcoded private/public keys. To simplify the first r
 cp docs/examples/c/service_keys/* db/credential_store/
 ```
 
-## Generating keys for users
+## Generating user keys
 
 `User 1`
 
 ```console
-./docs/examples/c/key_gen/key_pair_gen  user1.priv db/credential_store/`echo -ne user1 | base64`
+./docs/examples/c/key_gen/key_pair_gen user1.priv db/credential_store/$(echo -ne user1 | base64)
 ```
-
 Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
 
-> Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.   
-
+> Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.    
 
 `User 2`
 
 Let's create another user, this time with `user2` identifier:
 
 ```console
-./docs/examples/c/key_gen/key_pair_gen  user2.priv db/credential_store/`echo -ne user2 | base64`
+./docs/examples/c/key_gen/key_pair_gen user2.priv db/credential_store/$(echo -ne user2 | base64)
 ```
 
-## Launching services 
+## Launching services     
 
 Now we need to launch all the necessary services that we have built. 
 
-This can be done in separate console tabs:
-
-_Credential store_
+This should be done in separate console tabs:
+    
+_Credential store_     
 ```console
 ./docs/examples/c/mid_hermes/credential_store_service/cs
 ```
 
-_Keystore_ 
+_Keystore_     
 ```console
 ./docs/examples/c/mid_hermes/key_store_service/ks
 ```
 
-_Data store_
+_Data store_     
 ```console
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
 Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+
 
 ## Installing Client
 
@@ -150,16 +128,44 @@ go get -u github.com/cossacklabs/hermes-core/docs/examples/go/...
 
 Now, this is where the fun begins.
 
-## Adding data
-
+## Creating first document
+ 
 Let's add some data - for example, let's create a file with simple content:    
 
 ```console
 echo "some content" > testfile
 ```
 
+### Folder structure
+
+This is exemplary folder structure you probably have right now. `Docs/examples/c` contains core components of Hermes. Python client is located in `docs/examples/python` folder. Database folder `db` contains encrypted data and access keys / tokens. 
+
+```
+hermes-core/
+├── docs/examples/
+|   ├── c/
+|   │   ├── key_gen/
+|   │   └── mid_hermes/
+|   │       ├── credential_store_service/
+|   │       ├── data_store_service/
+|   │       └── key_store_service/
+|   └── go/
+|       └── hermes_client.go
+└── db/
+|   ├── credential_store/
+|   ├── data_store/
+|   └── key_store/
+├── testfile
+├── user1.priv
+└── user2.priv
+```
+
+## Adding data
+
+Let's add first document into database:
+
 ```console
-go run docs/examples/go/hermes_client.go -command=add_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=add_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -meta="some meta data" -config=docs/examples/go/config.conf
 
 # output
 success
@@ -178,7 +184,7 @@ success
 
 Let's try to read this data by typing the following:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -meta="some meta data" -config=docs/examples/go/config.conf
 
 # output
 some content
@@ -212,7 +218,7 @@ echo "some new content" > testfile
 And let's take another look at what is stored in Hermes-core now. The content is not changed, because we haven't pushed new `testfile` to data store.
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some meta data" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -meta="some meta data" -config=docs/examples/go/config.conf
 
 # output
 some content
@@ -224,7 +230,7 @@ success
 
 Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:   
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -232,7 +238,7 @@ panic: MidHermes update block error
 
 As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta="some new meta data" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -meta="some new meta data" -config=docs/examples/go/config.conf
 
 # output
 success
@@ -241,7 +247,7 @@ success
 Let's now output (display) the data to make sure it was indeed updated:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -config=docs/examples/go/config.conf  
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -config=docs/examples/go/config.conf  
 
 # output
 some new content
@@ -251,7 +257,7 @@ success
 
 And let's make sure that `user2` has no access to the data:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes read block error
@@ -261,7 +267,7 @@ panic: MidHermes read block error
 
 As we can see - `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
 ```console
-go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2 -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -for_user=user2 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -271,7 +277,7 @@ Here we added a new argument `-for_user=user` to indicate to which user we are g
 So let's try and read the file using the key belonging to `user2`:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 some new content
@@ -281,7 +287,7 @@ success
 
 Making sure that `user2` didn't also receive the UPDATE permissions alongside with READ permissions:
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -292,7 +298,7 @@ Ok, we got an error so everything is functioning as intended.
 
 Now, let's grant the permission to UPDATE to `user2`:
 ```console
-go run docs/examples/go/hermes_client.go -command=grant_update_access -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -for_user=user2 -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=grant_update_access -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -for_user=user2 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -304,14 +310,14 @@ echo "user 2 data" > testfile
 ```
 
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 success
 ```
 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 user 2 data
@@ -323,12 +329,12 @@ success
 
 Let's now add `user3` just as we did before with `user2`, to be able to grant permissions from `user2` to `user3`(using the credentials of `user2`):
 ```console
-./docs/examples/c/key_gen/key_pair_gen  user3.priv db/credential_store/`echo -ne user3 | base64`
+./docs/examples/c/key_gen/key_pair_gen user3.priv db/credential_store/$(echo -ne user3 | base64)
 ```
 
 Granting access/permissions from `user2` to `user3`:
 ```console
-go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3 -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -for_user=user3 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -336,7 +342,7 @@ success
 
 Let's try to read the data now as the `user3`:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=$(cat user3.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 user 2 data
@@ -346,7 +352,7 @@ success
 
 Making sure that user3 has no permission to perform UPDATE on the data just yet:
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user3 -private_key=$(cat user3.priv | base64) -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -357,14 +363,14 @@ panic: MidHermes update block error
 To revoke the read access from `user3` (as `user2`), do the following:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user3 -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -for_user=user3 -config=docs/examples/go/config.conf
 
 # output
 success
 ```
 Attempting to read the data now as `user3` will predictably lead to an error:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=`cat user3.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user3 -private_key=$(cat user3.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes read block error
@@ -373,7 +379,7 @@ panic: MidHermes read block error
 Let's now also revoke the UPDATE permissions from the initial data owner - `user1` (acting as `user2`):     
 
 ```console
-go run docs/examples/go/hermes_client.go -command=revoke_update_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1 -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=revoke_update_access -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -for_user=user1 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -382,7 +388,7 @@ success
 Checking if the revocation of rights was successful:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=`cat user1.priv | base64` -meta "some user2 meta" -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -meta "some user2 meta" -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes update block error
@@ -392,7 +398,7 @@ The attempt to edit (update) the data by `user1` ended with an error, which mean
 Let's now revoke all rights to the data from `user1`:
 
 ```console
-go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -for_user=user1 -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=revoke_read_access -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -for_user=user1 -config=docs/examples/go/config.conf
 
 # output
 success
@@ -400,7 +406,7 @@ success
 
 Now it is only the `user2` who has any rights to the data:
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 user 2 data
@@ -412,7 +418,7 @@ success
 
 Let's elegantly finish this transfer of rights to the data by deleting the record altogether(acting as `user2`):
 ```console
-go run docs/examples/go/hermes_client.go -command=delete_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=delete_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 success
@@ -420,7 +426,7 @@ success
 
 And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
 ```console
-go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=`cat user2.priv | base64` -config=docs/examples/go/config.conf
+go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -config=docs/examples/go/config.conf
 
 # output
 panic: MidHermes read block error
