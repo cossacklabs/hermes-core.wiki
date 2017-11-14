@@ -151,15 +151,15 @@ hermes-core/
 |   ├── c/
 |   │   ├── key_gen/
 |   │   └── mid_hermes/
-|   │       ├── credential_store_service
-|   │       ├── data_store_service
-|   │       └── key_store_service
+|   │       ├── credential_store_service/
+|   │       ├── data_store_service/
+|   │       └── key_store_service/
 |   └── python/
 |       └── hermes_client.py
 └── db/
-|   ├── credential_store
-|   ├── data_store
-|   └── key_store
+|   ├── credential_store/
+|   ├── data_store/
+|   └── key_store/
 ├── testfile
 ├── user1.priv
 └── user2.priv
