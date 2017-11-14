@@ -50,7 +50,7 @@ You can find each component in [docs/examples/c](docs/examples/c/) folder, and r
 
 However, we recommend building them all at once:
 
-```consolde
+```console
 make examples
 ```
 
