@@ -9,6 +9,8 @@ The infrastructure of Hermes-core is divided into 3 parts (you can read more abo
 - Keystore (storage entity for keys with the help of which the data is encrypted),
 - Credential store (storage entity for the users' public keys with the help of which the authentification and authorization take place).
 
+Besides, we provide keypair generator to generate keys for the users.
+
 ## Installing the necessary libraries
 
 Let's install the libraries and utilities that we're going to need.
@@ -22,61 +24,39 @@ For all other Debian versions, use:
 sudo apt update && sudo apt install build-essential libssl-dev git clang python3-dev   
 ```
 
-We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), and [`clang`](https://clang.llvm.org/) as a compiler.
- 
-Let's install Themis:
+We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), [`clang`](https://clang.llvm.org/) as a compiler, and [`python-dev`](https://pypi.python.org/pypi/dev) for our client written in Python.
+
+Let's download and install Themis into your system:
 
 ```console
 git clone https://github.com/cossacklabs/themis
 cd themis
-sudo make install
+make && sudo make install
 cd ..
-rm -rf themis
 ```
 
-And build Hermes-core:
+Now you should download and install Hermes-core:
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
 sudo make install
 ```
-The next step is to build the keypair generator:
-```console
-cd docs/examples/c/key_gen
-make
-cd -
-```
 
 ## Building all the services necessary for the Hermes-core infrastructure
 
-### Credential store
+Next step is building [keypair generator](docs/examples/c/key_gen) and stores: [keystore](docs/examples/c/mid_hermes/key_store_service), [credential store](docs/examples/c/mid_hermes/credential_store_service), [data store](docs/examples/c/mid_hermes/data_store_service).
+
+You can find each component in [docs/examples/c](docs/examples/c/) folder, and run `make` for each of them separately.
+
+However, we recommend building them all at once:
 
 ```console
-cd docs/examples/c/mid_hermes/credential_store_service
-make
-cd -
-```
-
-### Data store
-
-```console
-cd docs/examples/c/mid_hermes/data_store_service
-make
-cd -
-```
-
-### Keystore
-
-```console
-# build key store service
-cd docs/examples/c/mid_hermes/key_store_service
-make
-cd -
+make examples
 ```
 
 ## Creating folder structure for the services
 
-With the following command we are creating a folder structure in which the services we are creating will store the data:
+With the following command, we are creating a folder structure in which the services we are creating will store the data:
 
 ```console
 # create folder structure
@@ -98,58 +78,52 @@ cp docs/examples/c/service_keys/* db/credential_store/
 `User 1`
 
 ```console
-./docs/examples/c/key_gen/key_pair_gen  user1.priv db/credential_store/`echo -ne user1 | base64`
+./docs/examples/c/key_gen/key_pair_gen user1.priv db/credential_store/$(echo -ne user1 | base64)
 ```
-
-Here we are using our key generator and tell it to save the private key (to one of the folders we'd created earlier - it will be used as database).
-
 Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
 
-> Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.  
-
+> Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.    
 
 `User 2`
 
 Let's create another user, this time with `user2` identifier:
 
 ```console
-./docs/examples/c/key_gen/key_pair_gen  user2.priv db/credential_store/`echo -ne user2 | base64`
+./docs/examples/c/key_gen/key_pair_gen user2.priv db/credential_store/$(echo -ne user2 | base64)
 ```
 
+## Launching services     
 
-## Launching services 
 Now we need to launch all the necessary services that we have built. 
 
-This can be done in separate console tabs:    
-
-_Credential store_
+This should be done in separate console tabs:
+    
+_Credential store_     
 ```console
 ./docs/examples/c/mid_hermes/credential_store_service/cs
 ```
 
-_Keystore_ 
+_Keystore_     
 ```console
 ./docs/examples/c/mid_hermes/key_store_service/ks
 ```
 
-_Data store_
+_Data store_     
 ```console
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
-Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.  
+Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
 
 ## Installing Client    
 
 To install the C client for Hermes-core, do the following:
 
 ```console
-cd docs/examples/c/mid_hermes/client
-make
-cd -
+make mid_hermes_example_client
 ```
 
-On MacOS you might want to install `argp`:
+On MacOS you might need to install `argp`:
 
 ```console
 brew install argp-standalone
@@ -166,13 +140,12 @@ echo "new content" > somefile
 ```
 
 ```console
-./docs/examples/c/mid_hermes/client/client add_block user1 `cat  user1.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client add_block user1 $(cat  user1.priv|base64) "somefile" "first-file"
 ```
 
 The first 4 parameters for this console client always follow this order:
 
-1. The command `add_block|update_block|delete_block|read_block|grant_read|grant_update|revoke_read|revoke_update|rotate (block add, block update, block_delete, grant read, grant update, deny read,
-deny update, rotate)` (`add_block` is used in the example above).
+1. The command `add_block` adds <name of file to be processed> block with <meta> to Hermes system.
 
 2. User's identifier (`user1` in the example above).
 
@@ -182,13 +155,36 @@ deny update, rotate)` (`add_block` is used in the example above).
 
 Some commands also have a 5th parameter which accepts the metadata information (`first-file` in the example above).
 
+Find the list of all the other commands supported by the example using help command:
+
+```
+docs/examples/c/mid_hermes/client/client --help
+usage: client <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
+           <command>                         - executes the command to be performed by the client, see below;
+           <user id>                         - user identifier (user needs to be registered in Credential store);
+           <base64 encoded user private key> - base64 encoded private key of the user;
+           <name of file to be processed>    - filename of the file to be processed (file name is used as block ID in Hermes);
+           <meta>                            - some data associated with a file that is stored in the database in plaintext;
+           <for user>                        - identifier of the user for which permissions are provided/revoked from (this information is needed by some commands).
+
+commands:
+           add_block -  add <name of file to be processed> block with <meta> to Hermes system
+           read_block -  read <name of file to be processed> block with <meta> from Hermes system
+           update_block -  update <name of file to be processed> block with <meta> in Hermes system
+           delete_block -  delete <name of file to be processed> block from Hermes system
+           rotate -   rotate <name of file to be processed> block from Hermes system
+           grant_read - grant read access for <for user> to <name of file to be processed> block in Hermes system
+           grant_update - grant update access for <for user> to <name of file to be processed> block in Hermes system
+           revoke_read - deny read access for <for user> to <name of file to be processed> block in Hermes system
+           revoke_update - deny update access for <for user> to <name of file to be processed> block in Hermes system
+```
 
 ## Reading data
  
 Let's try to read this data by typing the following:
 
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user1 `cat  user1.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user1 $(cat  user1.priv|base64) "somefile"
 
 # output
 new content
@@ -223,7 +219,7 @@ echo "some new content" > somefile
 And let's take another look at what is stored in Hermes-core now. The content is not changed, because we haven't pushed new `somefile` to data store.  
 
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user1 `cat  user1.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user1 $(cat  user1.priv|base64) "somefile"
 
 # output
 new content
@@ -235,7 +231,7 @@ first-file
 Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:
 
 ```console
-./docs/examples/c/mid_hermes/client/client update_block user2 `cat  user2.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client update_block user2 $(cat  user2.priv|base64) "somefile" "first-file"
 
 # output
 error: block adding error
@@ -244,12 +240,12 @@ error: block adding error
 As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
 
 ```console
-./docs/examples/c/mid_hermes/client/client update_block user1 `cat  user1.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client update_block user1 $(cat  user1.priv|base64) "somefile" "first-file"
 ```
 
 Let's now output (display) the data to make sure it was indeed updated:
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user1 `cat  user1.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user1 $(cat  user1.priv|base64) "somefile"
 
 # output
 some new content
@@ -259,7 +255,7 @@ first-file
 And let's make sure that `user2` has no access to the data:
 
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user2 $(cat  user2.priv|base64) "somefile"
 
 # output
 error: block getting error
@@ -271,14 +267,14 @@ As we can see - `user2` indeed has no access to the data.
 
 But let's now grant READ permission to `user2`:
 ```console
-./docs/examples/c/mid_hermes/client/client grant_read user1 `cat  user1.priv|base64` "somefile" "user2"
+./docs/examples/c/mid_hermes/client/client grant_read user1 $(cat  user1.priv|base64) "somefile" "user2"
 ```
 
 Here the identifier of `user2` was set as the 5th argument. 
 
 So let's try and read the file using the key belonging to `user2`:
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user2 $(cat  user2.priv|base64) "somefile"
 
 # output
 some new content
@@ -287,7 +283,7 @@ first-file
 
 Making sure that `user2` didn't also receive the UPDATE permissions alongside with READ permissions:
 ```console
-./docs/examples/c/mid_hermes/client/client update_block user2 `cat  user2.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client update_block user2 $(cat  user2.priv|base64) "somefile" "first-file"
 
 # output
 error: block adding error
@@ -298,7 +294,7 @@ Ok, we got an error so everything is functioning as intended.
 
 Now, let's grant the permission to UPDATE to `user2`:
 ```console
-./docs/examples/c/mid_hermes/client/client grant_update user1 `cat  user1.priv|base64` "somefile" "user2"
+./docs/examples/c/mid_hermes/client/client grant_update user1 $(cat  user1.priv|base64) "somefile" "user2"
 ```
 
 Let's update the file and read it:
@@ -307,11 +303,11 @@ echo "user 2 data" > somefile
 ```
 
 ```console
-./docs/examples/c/mid_hermes/client/client update_block user2 `cat  user2.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client update_block user2 $(cat  user2.priv|base64) "somefile" "first-file"
 ```
 
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user2 $(cat  user2.priv|base64) "somefile"
 
 # output
 user 2 data
@@ -328,13 +324,13 @@ Let's now add `user3` just as we did before with `user2`, to be able to grant pe
 
 Granting access/permissions from `user2` to `user3`:
 ```console
-./docs/examples/c/mid_hermes/client/client grant_read user2 `cat  user2.priv|base64` "somefile" "user3"
+./docs/examples/c/mid_hermes/client/client grant_read user2 $(cat  user2.priv|base64) "somefile" "user3"
 ```
 
 Let's try to read the data now as the `user3`:
 
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user3 `cat  user3.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user3 $(cat  user3.priv|base64) "somefile"
 
 # output
 user 2 data
@@ -344,7 +340,7 @@ first-file
 Making sure that `user3` has no permission to perform UPDATE on the data:
 
 ```console
-./docs/examples/c/mid_hermes/client/client update_block user3 `cat  user3.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client update_block user3 $(cat  user3.priv|base64) "somefile" "first-file"
 
 # output
 error: block adding error
@@ -354,13 +350,13 @@ error: block adding error
 
 To revoke the read access from `user3` (as `user2`), do the following:
 ```console
-./docs/examples/c/mid_hermes/client/client revoke_read user2 `cat  user2.priv|base64` "somefile" "user3"
+./docs/examples/c/mid_hermes/client/client revoke_read user2 $(cat  user2.priv|base64) "somefile" "user3"
 ```
 
 Attempting to read the data now as `user3` will predictably lead to an error:
 
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user3 `cat  user3.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user3 $(cat  user3.priv|base64) "somefile"
 
 # output
 error: block getting error
@@ -369,12 +365,12 @@ error: block getting error
 Let's now also revoke the UPDATE permissions from the initial data owner - `user1` (acting as `user2`):
 
 ```console
-./docs/examples/c/mid_hermes/client/client revoke_update user2 `cat  user2.priv|base64` "somefile" "user1"
+./docs/examples/c/mid_hermes/client/client revoke_update user2 $(cat  user2.priv|base64) "somefile" "user1"
 ```
 
 Checking if the revocation of rights was successful:
 ```console
-./docs/examples/c/mid_hermes/client/client update_block user1 `cat  user1.priv|base64` "somefile" "first-file"
+./docs/examples/c/mid_hermes/client/client update_block user1 $(cat  user1.priv|base64) "somefile" "first-file"
 
 # output
 error: block adding error
@@ -383,12 +379,12 @@ The attempt to edit (update) the data by `user1` ended with an error, which mean
 
 Let's now revoke all rights to the data from `user1`:
 ```console
-./docs/examples/c/mid_hermes/client/client revoke_read user2 `cat  user2.priv|base64` "somefile" "user1"
+./docs/examples/c/mid_hermes/client/client revoke_read user2 $(cat  user2.priv|base64) "somefile" "user1"
 ```
 
 Now it is only the `user2` who has any rights to the data:
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user2 $(cat  user2.priv|base64) "somefile"
 
 # output
 user 2 data
@@ -398,12 +394,12 @@ first-file
 ## Deleting the record
 Let's elegantly finish this transfer of rights to the data by deleting the record altogether (acting as `user2`):
 ```console
-./docs/examples/c/mid_hermes/client/client delete_block user2 `cat  user2.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client delete_block user2 $(cat  user2.priv|base64) "somefile"
 ```
 
 And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
 ```console
-./docs/examples/c/mid_hermes/client/client read_block user2 `cat  user2.priv|base64` "somefile"
+./docs/examples/c/mid_hermes/client/client read_block user2 $(cat  user2.priv|base64) "somefile"
 
 # output
 error: block getting error
