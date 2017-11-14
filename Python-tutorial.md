@@ -39,7 +39,7 @@ Now you should download and install Hermes-core:
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
-sudo make install
+make && sudo make install
 ```
 
 ## Building all the services necessary for the Hermes-core infrastructure
