@@ -1,96 +1,90 @@
-# Usage examples
+# Building and using example apps
    
-The main Hermes-core application architecture requires the four main system components:
+The Hermes-core application architecture requires the four main system components:
 1. **Credential Store**,
 2. **Data Store**,
 3. **Keystore**,
 4. **Client**.    
 
-Hermes-core currently includes usage examples in C, Python, and Go for Client and an example in C for Credential/Data/Keystore.
+Hermes-core repository currently includes usage examples in C, Python, and Go for Client side and an example in C for Credential/Data/Keystore.
   
 The examples in Hermes-core use the file system as a storage entity (backend) for Credential store, Keystore, and Data store. The examples use simple TCP/IP socket communication as transport. 
   
-## Build examples    
+## Building examples    
        
-The examples can be found in [docs/examples/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples) folder of repository (when available), and they consist of:
-1. [`credential_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/credential_store_service) - Credential store (for C).
-2. [`data_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/data_store_service) - Data store (for C).
-3. [`key_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/key_store_service) - Keystore (for C).
-4. `client` - Hermes client (for [C](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/client), [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py), and [Go](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go)).
+The examples can be found in [docs/examples/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples) folder of repository, and they consist of:
+1. [`credential_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/credential_store_service) - Credential store (in C).
+2. [`data_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/data_store_service) - Data store (in C).
+3. [`key_store_service`](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/key_store_service) - Keystore (in C).
+4. `client` - Hermes client (in [C](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes/client), [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py), and [Go](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go)).
 
-To build the examples (in C), type:
+Running examples require you to have Hermes-core library installed on your system.
+
+You can build it manually from source, or install from available package manager.
+
+- building Hermes-core from source: [Building Hermes core
+](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core)
+- installing from package manager: [Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core).
+
+#### Download Hermes-core
+
+> Note: Hermes-core should be already installed on your system.
+
+Download Hermes-core if you haven't previously:
+```console
+git clone https://github.com/cossacklabs/hermes-core
+cd hermes-core
+make
+```
+
+#### Build examples
+
+...and build examples:
+
 ```console
 make examples
 ```
-In addition to building the examples, this command creates a test database folder structure and registers four test users (`user1`, `user2`, `user3`, `user4`) with private keys in files `user1.priv`, `user2.priv`, `user3.priv`, `user4.priv` respectively:
-```console
-$ find db/
-db/
-db/key_store
-db/data_store
-db/credential_store
-db/credential_store/dXNlcjI=
-db/credential_store/dXNlcjE=
-db/credential_store/dXNlcjM=
-db/credential_store/dXNlcjQ=
-``` 
-To generate a keypair and register another user with USER_ID in test Hermes-core Credential store, type:
-```console
-./docs/examples/c/key_gen/key_pair_gen <file for private key store> ./db/credential_store/`echo -ne USER_ID | base64`
-```
 
-## Starting the services
+That command will build C, Python and Go examples in corresponded folders.
 
-You'll need to start all the necessary services. Type the following in separate terminals:
-```console
-$ ./docs/examples/c/credential_store_service/cs
-```
-```console
-$ ./docs/examples/c/data_store_service/ds
-```
-```console
-$ ./docs/examples/c/key_store_service/ks
-```
+Your `hermes-core/docs` folder structure will look similar to this one:
 
-## Using the examples
 
-To add some `file` (document) with `meta` by user `user1` to Hermes-core system, type:
-```console
-$ ./docs/examples/c/mid_hermes/client/client user1 `cat user1.priv | base64` ba file meta
-file "file" added successfully
 ```
-To read `file` from Hermes-core system:
-```console
-$ ./docs/examples/c/mid_hermes/client/client user1 `cat user1.priv | base64` br file
-<file context>
-meta
-```
-To grant read access to `file` to `user2`:
-```console
-$ ./docs/examples/c/mid_hermes/client/client user1 `cat user1.priv | base64` rgr file user2     
-access granted successfully
-```
-To see all the commands available in client, type:
-```console
-$ docs/examples/c/mid_hermes/client/client --help
-usage: client <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
-           <command>                         - executes the command to be performed by the client, see below;
-           <user id>                         - user identifier (user needs to be registered in Credential store);
-           <base64 encoded user private key> - base64 encoded private key of the user;
-           <name of file to be processed>    - filename of the file to be processed (file name is used as block ID in Hermes);
-           <meta>                            - some data associated with a file that is stored in the database in plaintext;
-           <for user>                        - identifier of the user for which permissions are provided/revoked from (this information is needed by some commands).
-
-commands:
-           add_block -  add <name of file to be processed> block with <meta> to Hermes system
-           read_block -  read <name of file to be processed> block with <meta> from Hermes system
-           update_block -  update <name of file to be processed> block with <meta> in Hermes system
-           delete_block -  delete <name of file to be processed> block from Hermes system
-           rotate -   rotate <name of file to be processed> block from Hermes system
-           grant_read - grant read access for <for user> to <name of file to be processed> block in Hermes system
-           grant_update - grant update access for <for user> to <name of file to be processed> block in Hermes system
-           revoke_read - deny read access for <for user> to <name of file to be processed> block in Hermes system
-           revoke_update - deny update access for <for user> to <name of file to be processed> block in Hermes system
+hermes-core/
+└── docs/examples/
+    ├── c/
+    │   ├── key_gen/
+    │   └── mid_hermes/
+    │       ├── client
+    │       ├── credential_store_service/
+    │       ├── data_store_service/
+    │       └── key_store_service/
+    ├── python/
+    │   └── hermes_client.py
+    └── go/
+        └── hermes_client.go
 ```
 
 
+## What do examples do
+
+Working with examples consists from following steps:
+
+- generate keypair for several users
+- create a file
+- run services: credential_store_service, data_store_service and key_store_service
+- run client: using keys from first user encrypt and add file to the database
+- grant READ/UPDATE permissions on file
+- add new files, update file content
+- revoke permissions
+- remove files
+
+Each of these operations illustrates usage of the Hermes-core and its actions.
+
+## Checking high-level tutorials
+Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users, revoke access rights.
+
+- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both Hermes and client app are written in C. 
+- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where Hermes app is C-based, but client code runs on Python. 
+- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where Hermes app is C-based, but client code runs on Go. 
