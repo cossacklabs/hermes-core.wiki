@@ -31,14 +31,16 @@ deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
 ```
 * `$OS` should be `debian` or `ubuntu`.
 * `$RELEASE` should be one of Debian or Ubuntu release names. You can determine this by running `lsb_release -cs`, if you have `lsb_release` installed.
-* We currently build packages for the following OS and RELEASE combinations:
-*Debian "Wheezy" (Debian 7)*
-*Debian "Jessie" (Debian 8)*
-*Debian "Stretch" (Debian 9)*
-*Ubuntu Trusty Tahr (Ubuntu 14.04)*
-*Ubuntu Xenial Xerus (Ubuntu 16.04)*
-*Ubuntu Yakkety Yak (Ubuntu 16.10)*
-*Ubuntu Zesty Zapus (Ubuntu 17.04)*
+
+We currently build packages for the following OS and RELEASE combinations:
+
+- *Debian "Wheezy" (Debian 7)*
+- *Debian "Jessie" (Debian 8)*
+- *Debian "Stretch" (Debian 9)*
+- *Ubuntu Trusty Tahr (Ubuntu 14.04)*
+- *Ubuntu Xenial Xerus (Ubuntu 16.04)*
+- *Ubuntu Yakkety Yak (Ubuntu 16.10)*
+- *Ubuntu Zesty Zapus (Ubuntu 17.04)*
 
 * For example, if you are running *Debian 9 "Stretch"*, run:
 ```console
