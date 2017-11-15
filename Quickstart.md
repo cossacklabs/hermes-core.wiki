@@ -13,8 +13,6 @@ Hermes-core is available for the following versions of operating systems:
 
 ## Installing for Debian / Ubuntu
 
-> Note: Depending on your permissions, adding `sudo` might be necessary!
-
 **1. Import the public key used by Cossack Labs to sign packages:**
 ```console
 wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
@@ -60,8 +58,8 @@ sudo apt-get install libhermes-core
 > Note, we only build RPM packages for x86_64.
 
 **1. Import the public key used by Cossack Labs to sign packages:**
-```
-rpm --import https://pkgs.cossacklabs.com/gpg
+```console
+sudo rpm --import https://pkgs.cossacklabs.com/gpg
 ```
 >Note: If you wish to validate key fingerprint, it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`.
 
@@ -141,7 +139,7 @@ echo "smth" > file1.block
 * Find the list of all the other commands supported by the example using the following command:
 ```console
 docs/examples/c/mid_hermes_low_level/hermes_client_ll --help
-usage: hermes_client_ll <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
+usage: hermes_client_ll <command> <user id> <base64 encoded user private key> <name of file for proceed> <meta> <for user>.
            <command>                         - executes the command to be performed by the client, see below;
            <user id>                         - user identifier (user needs to be registered in Credential store);
            <base64 encoded user private key> - base64 encoded private key of the user;
@@ -150,11 +148,11 @@ usage: hermes_client_ll <command> <user id> <base64 encoded user private key>  <
            <for user>                        - identifier of the user for which permissions are provided/revoked from (this information is needed by some commands).
 
 commands:
-           add_block -  add <name of file to be processed> block with <meta> to Hermes system
-           read_block -  read <name of file to be processed> block with <meta> from Hermes system
-           update_block -  update <name of file to be processed> block with <meta> in Hermes system
-           delete_block -  delete <name of file to be processed> block from Hermes system
-           rotate -   rotate <name of file to be processed> block from Hermes system
+           add_block - add <name of file to be processed> block with <meta> to Hermes system
+           read_block - read <name of file to be processed> block with <meta> from Hermes system
+           update_block - update <name of file to be processed> block with <meta> in Hermes system
+           delete_block - delete <name of file to be processed> block from Hermes system
+           rotate - rotate <name of file to be processed> block from Hermes system
            grant_read - grant read access for <for user> to <name of file to be processed> block in Hermes system
            grant_update - grant update access for <for user> to <name of file to be processed> block in Hermes system
            revoke_read - deny read access for <for user> to <name of file to be processed> block in Hermes system
