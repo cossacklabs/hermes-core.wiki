@@ -6,7 +6,7 @@ You can build it manually from source, or install from available package manager
 
 - If you are running Ubuntu, Debian or CentOS, check [Installing from repository](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core) page.
 
-- If you are using other OS or want to have the latest version of Hermes-core, you can build it from sources: [Building Hermes core
+- If you want to have the latest version of Hermes-core, you can build it from sources: [Building Hermes core
 ](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core).
 
 
