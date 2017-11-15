@@ -39,7 +39,7 @@ make
 
 #### Build examples
 
-...and build examples:
+...and compile examples:
 
 ```console
 make examples
@@ -69,7 +69,7 @@ hermes-core/
 
 ## What do examples do
 
-Working with examples consists from following steps:
+Working with examples consists of following steps:
 
 - generate keypair for several users
 - create a file
