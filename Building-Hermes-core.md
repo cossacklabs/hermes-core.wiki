@@ -11,7 +11,7 @@ For all other Debian versions, use:
 sudo apt update && sudo apt install build-essential libssl-dev git 
 ```
 
-We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), [`clang`](https://clang.llvm.org/) as a compiler.
+We need `build-essential` for building binary libraries and `libssl` as backend for [Themis](https://github.com/cossacklabs/themis).
 
 Let's download and install Themis into your system:
 
