@@ -1,29 +1,38 @@
-## Requirements   
+## Installing the necessary libraries
 
-> Note: Depending on your permissions, adding `sudo` might be necessary!
-
-To build Hermes-core, some dependencies need to be satisfied in the system first.         
-For Debian-like systems, install the following:
+Let's install the libraries and utilities that we're going to need.
+For Debian 9 "Stretch" the command will be:
 ```console
-$ apt-get install build-essential openssl-dev 
+sudo apt update && sudo apt install build-essential libssl1.0-dev git clang
 ```
 
-You also need to install [Themis](https://github.com/cossacklabs/themis/wiki/Building-and-installing).
-
-## Download and install   
-
-To build Hermes-core, open the terminal and type in the following command:
+For all other Debian versions, use:
 ```console
-$ git clone https://github.com/cossacklabs/hermes-core
-$ cd hermes-core
-$ make install
-``` 
+sudo apt update && sudo apt install build-essential libssl-dev git clang 
+```
+
+We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), [`clang`](https://clang.llvm.org/) as a compiler.
+
+Let's download and install Themis into your system:
+
+```console
+git clone https://github.com/cossacklabs/themis
+cd themis
+make && sudo make install
+cd ..
+```
+
+Now you should download and install Hermes-core:
+```console
+git clone https://github.com/cossacklabs/hermes-core
+cd hermes-core
+make && sudo make install
+```
+
 ## Verify Hermes-core
 To verify Hermes-core, build and run the tests:
 ```console
-$ make test
-$ make check
-build/tests/rpc_test
+make test
 ```
 You're going to see a similar output on success:
 ```console
@@ -75,5 +84,38 @@ build/tests/client_test
     93 succeeded, 0 failed (0.00%)
 
 [SUCCESS]
+
+build/tests/mid_hermes_test
+
+== Entering suite #1, "mid hermes test" ==
+
+--> 1492 check(s), 1492 ok, 0 failed (0.00%)
+
+==> 1492 check(s) in 1 suite(s) finished after 7.00 second(s),
+    1492 succeeded, 0 failed (0.00%)
+
+[SUCCESS]
+
+
+build/tests/mid_hermes_ll_test
+== Entering suite #1, "mid hermes ll test" ==
+
+--> 28 check(s), 28 ok, 0 failed (0.00%)
+
+==> 28 check(s) in 1 suite(s) finished after 0.00 second(s),
+    28 succeeded, 0 failed (0.00%)
+
+[SUCCESS]
 ```
+
 Congratulations, you've successfully built Hermes-core.
+
+## What to do next
+Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users, revoke access rights.
+
+- [Usage examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples) describe how examples work and what are possible usages for Hermes-core
+- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both Hermes and client app are written in C. 
+- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where Hermes app is C-based, but client code runs on Python. 
+- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where Hermes app is C-based, but client code runs on Go. 
+
+
