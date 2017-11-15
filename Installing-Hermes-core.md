@@ -23,6 +23,7 @@ wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```console
 sudo apt-get install apt-transport-https
 ```
+
 **3. Add Cossack Labs repository to your `sources.list`.**
 You should add a line that specifies your OS name and the release name:
 ```console
@@ -53,6 +54,13 @@ sudo apt-get update
 sudo apt-get install libhermes-core
 ```
 
+If you want to run examples or tests, please install dev packages as well:
+
+```console
+sudo apt-get install libhermes-core libhermes-core-dev libthemis-dev
+```
+
+
 ## Installing for CentOS / RHEL / OEL
 > Note, we only build RPM packages for x86_64.
 
@@ -72,11 +80,8 @@ wget -qO - https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
 sudo yum install libhermes-core
 ```
 
-## Building Hermes-core 
-If you are using other OS or want to have the latest version of Hermes-core, you can build it from sources:
+If you want to run examples or tests, please install dev packages as well:
 
 ```console
-git clone https://github.com/cossacklabs/hermes-core
-cd hermes-core
-make && sudo make install
+sudo yum install libhermes-core libhermes-core-devel libthemis-devel
 ```
