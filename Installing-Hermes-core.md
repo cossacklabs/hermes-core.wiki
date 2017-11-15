@@ -1,7 +1,18 @@
-## Debian / Ubuntu
+To see Hermes-core working, you need to perform the following actions.
 
-> Note: Depending on your permissions, adding `sudo` might be necessary!
- 
+# **Install or build Hermes-core**
+
+Hermes-core is available for the following versions of operating systems:       
+`*.deb:`
+- Debian: Wheezy, Jessie, Stretch;
+- Ubuntu: Trusty Tahr, Xenial Xerus, Yakkety Yak, Zesty Zapus.
+
+`*.rpm:`
+- CentOS: 7.
+
+
+## Installing for Debian / Ubuntu
+
 **1. Import the public key used by Cossack Labs to sign packages:**
 ```console
 wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
@@ -15,35 +26,24 @@ sudo apt-get install apt-transport-https
 **3. Add Cossack Labs repository to your `sources.list`.**
 You should add a line that specifies your OS name and the release name:
 ```console
-echo "deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main" | \
-  sudo tee /etc/apt/sources.list.d/cossacklabs.list
+deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
 ```
-Where:
-* `$OS` should specify if it is `debian` or `ubuntu`.
-* `$RELEASE` should be one of Debian or Ubuntu release names (i.e. 'xenial' for Xenial Xerus). You can determine this by running `lsb_release -cs` (if you have `lsb_release` installed).    
+* `$OS` should be `debian` or `ubuntu`.
+* `$RELEASE` should be one of Debian or Ubuntu release names. You can determine this by running `lsb_release -cs`, if you have `lsb_release` installed.
+* We currently build packages for the following OS and RELEASE combinations:
+*Debian "Wheezy" (Debian 7)*
+*Debian "Jessie" (Debian 8)*
+*Debian "Stretch" (Debian 9)*
+*Ubuntu Trusty Tahr (Ubuntu 14.04)*
+*Ubuntu Xenial Xerus (Ubuntu 16.04)*
+*Ubuntu Yakkety Yak (Ubuntu 16.10)*
+*Ubuntu Zesty Zapus (Ubuntu 17.04)*
 
-We currently build packages for the following OS and RELEASE combinations:    
-* *Debian "Wheezy" (Debian 7)*
-* *Debian "Jessie" (Debian 8)*
-* *Debian "Stretch" (Debian 9)*
-* *Ubuntu Precise Pangolin (Ubuntu 12.04)*
-* *Ubuntu Trusty Tahr (Ubuntu 14.04)*
-* *Ubuntu Xenial Xerus (Ubuntu 16.04)*
-* *Ubuntu Yakkety Yak (Ubuntu 16.10)*
-* *Ubuntu Zesty Zapus (Ubuntu 17.04)*
-
-For example, if you are running *Debian 9 "Stretch"*, run:
+* For example, if you are running *Debian 9 "Stretch"*, run:
 ```console
 echo "deb https://pkgs.cossacklabs.com/stable/debian stretch main" | \
   sudo tee /etc/apt/sources.list.d/cossacklabs.list
 ```
-
-If you are running *Ubuntu Xenial Xerus*, run:
-```console
-echo "deb https://pkgs.cossacklabs.com/stable/ubuntu xenial main" | \
-  sudo tee /etc/apt/sources.list.d/cossacklabs.list
-```
-
 **4. Reload local package database:**
 ```console
 sudo apt-get update
@@ -53,12 +53,12 @@ sudo apt-get update
 sudo apt-get install libhermes-core
 ```
 
-## CentOS / RHEL / OEL
+## Installing for CentOS / RHEL / OEL
 > Note, we only build RPM packages for x86_64.
 
 **1. Import the public key used by Cossack Labs to sign packages:**
-```
-rpm --import https://pkgs.cossacklabs.com/gpg
+```console
+sudo rpm --import https://pkgs.cossacklabs.com/gpg
 ```
 >Note: If you wish to validate key fingerprint, it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`.
 
@@ -68,7 +68,15 @@ wget -qO - https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
   sudo tee /etc/yum.repos.d/cossacklabs.repo
 ```
 **3. Install the package:**
+```console
 sudo yum install libhermes-core
+```
 
+## Building Hermes-core 
+If you are using other OS or want to have the latest version of Hermes-core, you can build it from sources:
 
-
+```console
+git clone https://github.com/cossacklabs/hermes-core
+cd hermes-core
+make && sudo make install
+```
