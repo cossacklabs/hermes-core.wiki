@@ -1,4 +1,4 @@
-# Local CLI example   
+# Building and running local CLI example   
 
 This is an example of using low-level functions of Hermes-core in order to implement all of Hermes-core's server parts (Data store, Credential store, and Keystore) through a single app, which also serves as a Client entity.    
 
