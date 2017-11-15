@@ -70,7 +70,7 @@ rpm --import https://pkgs.cossacklabs.com/gpg
 wget -qO - https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
   sudo tee /etc/yum.repos.d/cossacklabs.repo
 ```
-**3. Install the package:
+**3. Install the package:**
 ```console
 sudo yum install libhermes-core
 ```
@@ -88,15 +88,19 @@ make && sudo make install
 
 > Note: A full set of Hermes-core examples is currently only available for [C](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c). For [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py) and [Go](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/go) there are examples of Client.
 
-Download the repository with Hermes-core source (you can try to build it, too) and examples: 
+First, download and install Hermes-core from the repository: 
 ```console
 git clone https://github.com/cossacklabs/hermes-core
+cd hermes-core
+make && sudo make install
 ```
 
-Make examples: 
+Then make examples: 
 ```console
-make && sudo make install && make examples
+make examples
 ```
+
+You will get set of compiled examples for C, Python and Go. Check tutorials below!
 
 ## Running a local example
 
