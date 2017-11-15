@@ -22,13 +22,50 @@ This example doesn't use any communication and assumes that all of the parts of 
 
 ## Building low-level example
 
-To build the low-level example, type:
+### Installing Hermes-core
+
+First of all, install Hermes-core with dev packages using [Installing guide](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core), or compile [Hermes-core from source](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core).
+
+### Running example
+
+You can try Hermes-core using a local example that contains all the storage entities Hermes-core needs for correct work.
+This local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
+
+* Before using this local example you need to register some "users" in Hermes.   
+To register a user with ID "USER", type this into the command line:
+```console
+cd docs/examples/c/mid_hermes_low_level
+make
+mkdir -p ./db/credential_store
+../key_gen/key_pair_gen USER.priv ./db/credential_store/$(echo -n USER | base64)
+```
+* Create first file file.1block:
+```console
+echo "smth" > file1.block
+```
+* Add the block `file1.block` with meta "first block in HERMES" to Hermes-core as a USER, using the following command:
 
 ```console
-$ cd docs/examples/c/mid_hermes_low_level
-$ make
-$ docs/examples/c/mid_hermes_low_level/hermes_client_ll --help
-usage: hermes_client_ll <command> <user id> <base64 encoded user private key>  <name of file for proceed> <meta> <for user>.
+./hermes_client_ll add_block USER $(cat USER.priv | base64) file1.block "first block in Hermes"
+```
+* Now you can see some new files in the Hermes-core storages:
+```console
+./db/data_store/ZmlsZTEuYmxvY2sK/data                - encrypted block
+./db/data_store/ZmlsZTEuYmxvY2sK/mac                 - Update TAG
+./db/data_store/ZmlsZTEuYmxvY2sK/meta                - block meta
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/r/token     - read token
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/r/owner     - read token owner
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/w/token     - update token
+./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/w/owner     - update token owner
+```
+> ZmlsZTEuYmxvY2sK - base64 encoded string "file1.block"
+
+> VVNFUgo=         - base64 encoded string "USER"
+
+* Find the list of all the other commands supported by the example using the following command:
+```console
+docs/examples/c/mid_hermes_low_level/hermes_client_ll --help
+usage: hermes_client_ll <command> <user id> <base64 encoded user private key> <name of file for proceed> <meta> <for user>.
            <command>                         - executes the command to be performed by the client, see below;
            <user id>                         - user identifier (user needs to be registered in Credential store);
            <base64 encoded user private key> - base64 encoded private key of the user;
@@ -37,13 +74,22 @@ usage: hermes_client_ll <command> <user id> <base64 encoded user private key>  <
            <for user>                        - identifier of the user for which permissions are provided/revoked from (this information is needed by some commands).
 
 commands:
-           add_block -  add <name of file to be processed> block with <meta> to Hermes system
-           read_block -  read <name of file to be processed> block with <meta> from Hermes system
-           update_block -  update <name of file to be processed> block with <meta> in Hermes system
-           delete_block -  delete <name of file to be processed> block from Hermes system
-           rotate -   rotate <name of file to be processed> block from Hermes system
+           add_block - add <name of file to be processed> block with <meta> to Hermes system
+           read_block - read <name of file to be processed> block with <meta> from Hermes system
+           update_block - update <name of file to be processed> block with <meta> in Hermes system
+           delete_block - delete <name of file to be processed> block from Hermes system
+           rotate - rotate <name of file to be processed> block from Hermes system
            grant_read - grant read access for <for user> to <name of file to be processed> block in Hermes system
            grant_update - grant update access for <for user> to <name of file to be processed> block in Hermes system
            revoke_read - deny read access for <for user> to <name of file to be processed> block in Hermes system
            revoke_update - deny update access for <for user> to <name of file to be processed> block in Hermes system
 ```
+
+Congratulations! Hermes-core is working.
+
+## Checking high-level tutorials
+Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users, revoke access rights.
+
+- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both Hermes and client app are written in C. 
+- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where Hermes app is C-based, but client code runs on Python. 
+- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where Hermes app is C-based, but client code runs on Go. 
