@@ -70,16 +70,18 @@ rpm --import https://pkgs.cossacklabs.com/gpg
 wget -qO - https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
   sudo tee /etc/yum.repos.d/cossacklabs.repo
 ```
-**3. Install the package:**
+**3. Install the package:
+```console
 sudo yum install libhermes-core
 ```
 
 ## Building Hermes-core 
+If you are using other OS or want to have the latest version of Hermes-core, you can build it from sources:
+
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
-make 
-make install 
+make && sudo make install
 ```
 
 # Running examples    
@@ -100,6 +102,7 @@ make && sudo make install && make examples
 
 You can try Hermes-core using a local example that contains all the storage entities Hermes-core needs for correct work.
 This local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
+
 * Before using this local example you need to register some "users" in Hermes.   
 To register a user with ID "USER", type this into the command line:
 ```console
@@ -154,6 +157,16 @@ commands:
 ```
 
 Congratulations! Hermes-core is working.
+
+## Checking high-level tutorials
+Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users, revoke access rights.
+
+- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both Hermes and client app are written in C. 
+- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where Hermes app is C-based, but client code runs on Python. 
+- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where Hermes app is C-based, but client code runs on Go. 
+
+# Next steps
+
 As your next steps towards exploring Hermes-core, you can:    
 
 - study the [source code](https://github.com/cossacklabs/hermes-core) and the [architectural overview](https://github.com/cossacklabs/hermes-core/wiki/Components),
