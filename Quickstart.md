@@ -5,7 +5,7 @@ To see Hermes-core working, you need to perform the following actions.
 Hermes-core is available for the following versions of operating systems:       
 `*.deb:`
 - Debian: Wheezy, Jessie, Stretch;
-- Ubuntu: Precise Pangolin, Trusty Tahr, Xenial Xerus, Yakkety Yak, Zesty Zapus.
+- Ubuntu: Trusty Tahr, Xenial Xerus, Yakkety Yak, Zesty Zapus.
 
 `*.rpm:`
 - CentOS: 7.
@@ -34,7 +34,6 @@ deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
 *Debian "Wheezy" (Debian 7)*
 *Debian "Jessie" (Debian 8)*
 *Debian "Stretch" (Debian 9)*
-*Ubuntu Precise Pangolin (Ubuntu 12.04)*
 *Ubuntu Trusty Tahr (Ubuntu 14.04)*
 *Ubuntu Xenial Xerus (Ubuntu 16.04)*
 *Ubuntu Yakkety Yak (Ubuntu 16.10)*
