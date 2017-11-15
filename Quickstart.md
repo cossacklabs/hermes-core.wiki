@@ -107,6 +107,7 @@ This local example can be found in `docs/examples/c/mid_hermes_low_level` folder
 To register a user with ID "USER", type this into the command line:
 ```console
 cd docs/examples/c/mid_hermes_low_level
+make
 mkdir -p ./db/credential_store
 ../key_gen/key_pair_gen USER.priv ./db/credential_store/$(echo -n USER | base64)
 ```
