@@ -78,7 +78,6 @@ commands:
            read_block - read <name of file to be processed> block with <meta> from Hermes system
            update_block - update <name of file to be processed> block with <meta> in Hermes system
            delete_block - delete <name of file to be processed> block from Hermes system
-           rotate - rotate <name of file to be processed> block from Hermes system
            grant_read - grant read access for <for user> to <name of file to be processed> block in Hermes system
            grant_update - grant update access for <for user> to <name of file to be processed> block in Hermes system
            revoke_read - deny read access for <for user> to <name of file to be processed> block in Hermes system
