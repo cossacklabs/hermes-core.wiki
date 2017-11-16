@@ -197,8 +197,8 @@ done
 The command remains the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commands, the changes will most often be about changing the command type and the `--meta` parameter will be added/deleted.
 
 So now the content and the meta data we transferred before is displayed for us.
-All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `c29tZWZpbGU=`.
-This `ls db/data_store/c29tZWZpbGU=` folder will contain 3 files:
+All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `dGVzdGZpbGU=`.
+This `ls db/data_store/dGVzdGZpbGU=` folder will contain 3 files:
 
 ```
 data
@@ -208,7 +208,7 @@ meta
 
 To make sure that your data is truly encrypted, you can display it using:
 ```console
-cat db/data_store/c29tZWZpbGU=/data
+cat db/data_store/dGVzdGZpbGU=/data
 ```
 The output will be unprintable because the encrypted data is in binary state and you will not find the traces of the initial data in it. 
 Currently, only the person (`user`) who had added the data can make can make changes to it. 
@@ -312,7 +312,7 @@ Now, let's grant the permission to UPDATE to `user2`:
 python docs/examples/python/hermes_client.py --id user1 --config=docs/examples/python/config.json --private_key user1.priv --doc testfile --grant_update --for_user=user2
 
 # output:
-granted update access <somefile> for user <user2>
+granted update access <testfile> for user <user2>
 done
 ```
 
@@ -435,7 +435,7 @@ Let's elegantly finish this transfer of rights to the data by deleting the recor
 python docs/examples/python/hermes_client.py --id user2 --config=docs/examples/python/config.json --private_key user2.priv --doc testfile --delete
 
 # output:
-deleted <somefile>
+deleted <testfile>
 done
 ```
 
