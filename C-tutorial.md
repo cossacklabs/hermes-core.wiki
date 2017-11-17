@@ -390,7 +390,6 @@ Perform rotation:
 
 ./docs/examples/c/mid_hermes/client/client rotate user1 $(cat user1.priv | base64) "somefile"
 ```
-``` 
 
 and calculate the hashsum again:
 
