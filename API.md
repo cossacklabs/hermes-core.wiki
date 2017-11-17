@@ -7,8 +7,8 @@ and forwards them to Hermes-core via communication channels. Since the requests 
 our [Themis cryptographic library](https://github.com/cossacklabs/themis) with our [wrapper](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) over raw transport. Since Secure Session is a stream-oriented protocol, the channel will be also protected from replay attacks and request reordering. 
 Alternatively, you may choose to leave the communication channel unencrypted (which is not recommended for the reasons outlined above) or use a secure transport method of your choice (i.e. TLS, etc.).
 
-Hermes-core operates on records (blocks) that are stored in the Data store's database.
-Operations on records in Hermes-core come down to 4 classic data manipulation algorithms (CRUD) and their rights management:
+Hermes-core operates on blocks that are stored in the Data store's database.
+Operations on blocks in Hermes-core come down to 4 classic data manipulation algorithms (CRUD) and their rights management:
 
 - Document creation - CREATE block with special content;
 - Reading document structure - READ block;
@@ -39,12 +39,12 @@ hermes_status_t mid_hermes_read_block(
 
 ### Read
 READ access – a permission for a user to READ a block, decrypting it with a READ key.
-It’s assumed that the system user/service is in the possession of the private part of its credential before performing the READ operation. To READ a block, the system user/service performs the following operations:
+It’s assumed that the user is in the possession of the private part of its credential before performing the READ operation. To READ a block, user performs the following operations:
 
 - downloads and unwraps READ key _E_<sub>U</sub>(_K_<sub>R</sub>) from the associated Keystore;
 - downloads and decrypts the encrypted block E<sub>_K_<sub>R</sub></sub>(_R_<sub></sub>) from the Data store.
 
-The system user/service does not download (nor is permitted to download) the block’s UT, which is considered to be a secret information with respect to the user with READ access.
+User does not download (nor is permitted to download) the block’s UT, which is considered to be a sensitive information with respect to the user with READ access.
 
 **Read block**
 ```c
@@ -66,17 +66,17 @@ hermes_status_t mid_hermes_grant_read_access(
 
 ### Update
 
-To UPDATE a block, the user/service performs the following operations:
+To UPDATE a block, user performs the following operations:
 
 - downloads and unwraps wrapped READ and UPDATE keys from the associated Keystore;
 - downloads and decrypts the encrypted block from the Data store using READ key;
-- calculates an update tag for the current block using UPDATE key;
+- calculates current update tag for the current block using UPDATE key;
 - processes the block;
-- calculates a new update tag for updated block;
-- encrypts the updated block with READ key;
-- uploads the old Update Tag, _UT_<sub>old</sub>, E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), _UT_<sub>upd</sub> to the Data store.
+- calculates a new update tag for updated block using UPDATE key;
+- encrypts the updated block with READ key using READ key;
+- uploads current update tag, new update tag and encrypted updated block to the Data store.
 
-Upon receiving the abovementioned data, Data store will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT<sub>old</sub> == UT<sub>stored</sub>. If the equation holds, the Data store will overwrite the block with the received  E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), UT<sub>upd</sub>. This way the Data store never processes the blocks in plain text.
+Upon receiving the abovementioned data, Data store will verify that user performing the UPDATE possesses a valid UPDATE key by comparing current update tag received from user with stored update tag associated with block. If they are equal, the Data store will overwrite stored encrypted block with the received encrypted updated block and also stored update tag with new update tag. This way the Data store never processes the blocks in plain text.
 
 **Update block**
 ```c
@@ -97,7 +97,7 @@ hermes_status_t mid_hermes_grant_update_access(
 ```
 
 ### Delete
-Deleting blocks is a particular simplified case of block UPDATE, where _R_<sub>upd</sub> == NULL, so there is no need for the updater to calculate and send _E_<sub>_K_<sub>_R_</sub></sub>(_R_<sub>i_upd</sub>).
+Deleting blocks is a particular simplified case of block UPDATE, where updated block is NULL, so there is no need for the updater to calculate and send encrypted updated block.
 
 **Delete block**
 ```c
@@ -107,7 +107,7 @@ hermes_status_t mid_hermes_delete_block(
 ```
 
 ### Revoke access
-Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the block Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
+Abstractly speaking, if user A (with READ/UPDATE permissions) wants to revoke READ (READ/UPDATE) permissions from user B to some block, A should reconstruct current access control policy to this block, then revoke all the READ (READ/UPDATE) permissions for each users who have certain permissions, and finally set a new access control policy to block, based on the former policy.
 
 **Revoke read access**
 
