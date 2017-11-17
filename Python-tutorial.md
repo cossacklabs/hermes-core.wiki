@@ -415,7 +415,7 @@ diff /tmp/1.md5 /tmp/2.md5
 If the `diff` command provides some text output, it means that the files (hashsums) we are comparing are different. Otherwise, there would be no text output. So the key and data rotation (its re-encryption using new encryption keys) was successful.
 
 To make sure that the data stays the same, let's read the data (as `user3`) again:
-```python
+```console
 docs/examples/python/hermes_client.py --id user3 --config=docs/examples/python/config.json --private_key user3.priv --doc testfile --read
 ```
 
