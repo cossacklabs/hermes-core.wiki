@@ -41,10 +41,10 @@ hermes_status_t mid_hermes_read_block(
 READ access – a permission for a user to READ a block, decrypting it with a READ key.
 It’s assumed that the user is in the possession of the private part of its credential before performing the READ operation. To READ a block, user performs the following operations:
 
-- downloads and unwraps READ key _E_<sub>U</sub>(_K_<sub>R</sub>) from the associated Keystore;
-- downloads and decrypts the encrypted block E<sub>_K_<sub>R</sub></sub>(_R_<sub></sub>) from the Data store.
+- downloads and unwraps READ key from the associated Keystore;
+- downloads and decrypts the encrypted block from the Data store.
 
-User does not download (nor is permitted to download) the block’s UT, which is considered to be a sensitive information with respect to the user with READ access.
+User does not download (nor is permitted to download) the block’s update tag, which is considered to be a sensitive information with respect to the user with READ access.
 
 **Read block**
 ```c
@@ -74,7 +74,7 @@ To UPDATE a block, user performs the following operations:
 - processes the block;
 - calculates a new update tag for updated block using UPDATE key;
 - encrypts the updated block with READ key using READ key;
-- uploads current update tag, new update tag and encrypted updated block to the Data store.
+- uploads 1) current update tag, 2) new update tag and 3) encrypted updated block to the Data store.
 
 Upon receiving the abovementioned data, Data store will verify that user performing the UPDATE possesses a valid UPDATE key by comparing current update tag received from user with stored update tag associated with block. If they are equal, the Data store will overwrite stored encrypted block with the received encrypted updated block and also stored update tag with new update tag. This way the Data store never processes the blocks in plain text.
 
