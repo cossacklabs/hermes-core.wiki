@@ -419,7 +419,7 @@ To make sure that the data stays the same, let's read the data (as `user3`) agai
 docs/examples/python/hermes_client.py --id user3 --config=docs/examples/python/config.json --private_key user3.priv --doc testfile --read
 ```
 
-The resulting data is unchanged. Rotation of kes and data worked as intended. 
+The resulting data is unchanged. Rotation of keys and data worked as intended. 
 
 ## Revoking permissions/access
 
