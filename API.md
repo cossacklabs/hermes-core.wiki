@@ -26,19 +26,7 @@ The CREATE process for a Hermes-core record consists of two phases:
 1. Encrypting record data and putting it into an appropriate place of the Data store;
 2. Distributing access control policy for that specific record.
 
-The overall record creation and acces distribution process looks like this:         
-**Data owner** (authorised Hermes user):
-* creates a record _R_<sub>i</sub>;
-* generates READ and UPDATE (symmetric) keys - _K_<sub>R</sub> and _K_<sub>U</sub> respectively, which allow READ and UPDATE operations (for the record);
-* encrypts _R_<sub>i</sub> with _K_<sub>R</sub> and produces E<sub>_K_<sub>R</sub></sub>(R<sub>i</sub>);
-* calculates MAC (cryptographically secure message authentication code) with _K_<sub>U</sub>: MAC<sub>K<sub>U</sub></sub>(_R_<sub>i</sub>);
-* sends E<sub>_K_<sub>R</sub></sub>(R<sub>i</sub>) and MAC<sub>K<sub>U</sub></sub>(_R_<sub>i</sub>)(Update tag) to Data store;
-* requests user’s/service’s public credential U (public key U) from Credential store;
-* receives the requested public key U from Credential store;
-* for READ access, wraps _K_<sub>R</sub> for user with public key U: _E_<sub>U</sub>(_K_<sub>R</sub>);
-* for READ access, publishes wrapped ACKs _E_<sub>U</sub>(_K_<sub>R</sub>) to Keystore;
-* for UPDATE access (UPDATE and DELETE), wraps _K_<sub>U</sub> for user with public key U: _E_<sub>U</sub>(_K_<sub>U</sub>);
-* for UPDATE access, publishes _E_<sub>U</sub>(_K_<sub>U</sub>) to the Keystore.
+
 
 **Create block**
 ```c
@@ -77,15 +65,16 @@ hermes_status_t mid_hermes_grant_read_access(
 ```
 
 ### Update
-It’s assumed that the system user/service ejected private part of its credential before performing the UPDATE. To UPDATE a record system, the user/service performs the following operations:
 
-- downloads and unwraps encrypted READ and UPDATE keys – _E_<sub>_U_</sub>(_K_<sub>R</sub>), _E_<sub>U</sub>(_K_<sub>U</sub>) from the associated Keystore;
-- downloads and decrypts the encrypted record E<sub>_K_<sub>R</sub></sub>(R<sub>i</sub>) from the Data store;
-- calculates current record update tag: UT<sub>old</sub> = MACKU(R);
+To UPDATE a record system, the user/service performs the following operations:
+
+- downloads and unwraps encrypted READ and UPDATE keys from the associated Keystore;
+- downloads and decrypts the encrypted record from the Data store;
+- calculates an update tag for the current record;
 - processes the record;
-- calculates a new update tag for updated record: UTupd = MAC<sub>_K_<sub>U</sub></sub>(_R_<sub>i_upd</sub>);
-- encrypts the updated data with READ key E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>);
-- uploads _UT_<sub>old</sub>, E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), _UT_<sub>upd</sub> to the Data store.
+- calculates a new update tag for updated record;
+- encrypts the updated data with READ key;
+- uploads the old Update Tag, _UT_<sub>old</sub>, E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), _UT_<sub>upd</sub> to the Data store.
 
 Upon receiving the abovementioned data, Data store will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT<sub>old</sub> == UT<sub>stored</sub>. If the equation holds, the Data store will overwrite the record with the received  E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), UT<sub>upd</sub>. This way the Data store never processes the records in plain text.
 
