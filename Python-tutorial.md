@@ -377,7 +377,7 @@ Traceback (most recent call last):
 hermes.error: MidHermes.delBlock error
 ```
 
-## ROTATE data and keys
+## ROTATING data and keys
 
 At this step, let's perform data and key(s) rotation as `user2`. This rotation means re-encrypting the data using new keys.
 To make sure that the key and data rotation indeed takes place (because the data is binary and it would be hard to tell one batch of encrypted data from another), we need to calculate the hash-sum of the encrypted file before and after rotation and check if they match (they shouldn't). If after rotation we read the data again and get the same decrypted data output, it means that the rotation was successful. 
