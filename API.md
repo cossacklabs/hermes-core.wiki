@@ -22,9 +22,9 @@ The distribution of CRUD permissions to data blocks in Hermes-core is carried ou
 ## Processes
 
 ### CREATE (and grant access)
-The CREATE process for a Hermes-core record consists of two phases:
-1. Encrypting record data and putting it into an appropriate place of the Data store;
-2. Distributing access control policy for that specific record.
+The CREATE process for a Hermes-core block consists of two phases:
+1. Encrypting blocks of the data and putting it into an appropriate place of the Data store;
+2. Distributing access control policy for that specific block.
 
 
 
@@ -38,13 +38,13 @@ hermes_status_t mid_hermes_read_block(
 ```
 
 ### Read
-READ access – a permission for a user to read a record, decrypting it with a READ key.
-It’s assumed that the system user/service is in the possession of the private part of its credential before performing the READ operation. To READ a record, the system user/service performs the following operations:
+READ access – a permission for a user to READ a block, decrypting it with a READ key.
+It’s assumed that the system user/service is in the possession of the private part of its credential before performing the READ operation. To READ a block, the system user/service performs the following operations:
 
 - downloads and unwraps READ key _E_<sub>U</sub>(_K_<sub>R</sub>) from the associated Keystore;
-- downloads and decrypts the encrypted record E<sub>_K_<sub>R</sub></sub>(_R_<sub></sub>) from the Data store.
+- downloads and decrypts the encrypted block E<sub>_K_<sub>R</sub></sub>(_R_<sub></sub>) from the Data store.
 
-The system user/service does not download (nor is permitted to download) the record’s UT, which is considered to be a secret information with respect to the user with READ access.
+The system user/service does not download (nor is permitted to download) the block’s UT, which is considered to be a secret information with respect to the user with READ access.
 
 **Read block**
 ```c
@@ -66,17 +66,17 @@ hermes_status_t mid_hermes_grant_read_access(
 
 ### Update
 
-To UPDATE a record system, the user/service performs the following operations:
+To UPDATE a block, the user/service performs the following operations:
 
-- downloads and unwraps encrypted READ and UPDATE keys from the associated Keystore;
-- downloads and decrypts the encrypted record from the Data store;
-- calculates an update tag for the current record;
-- processes the record;
-- calculates a new update tag for updated record;
-- encrypts the updated data with READ key;
+- downloads and unwraps wrapped READ and UPDATE keys from the associated Keystore;
+- downloads and decrypts the encrypted block from the Data store using READ key;
+- calculates an update tag for the current block using UPDATE key;
+- processes the block;
+- calculates a new update tag for updated block;
+- encrypts the updated block with READ key;
 - uploads the old Update Tag, _UT_<sub>old</sub>, E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), _UT_<sub>upd</sub> to the Data store.
 
-Upon receiving the abovementioned data, Data store will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT<sub>old</sub> == UT<sub>stored</sub>. If the equation holds, the Data store will overwrite the record with the received  E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), UT<sub>upd</sub>. This way the Data store never processes the records in plain text.
+Upon receiving the abovementioned data, Data store will verify that the entity performing the UPDATE possesses a valid UPDATE key by checking UT<sub>old</sub> == UT<sub>stored</sub>. If the equation holds, the Data store will overwrite the block with the received  E<sub>_K_<sub>R</sub></sub>(_R_<sub>i_upd</sub>), UT<sub>upd</sub>. This way the Data store never processes the blocks in plain text.
 
 **Update block**
 ```c
@@ -97,7 +97,7 @@ hermes_status_t mid_hermes_grant_update_access(
 ```
 
 ### Delete
-Deleting records is a particular simplified case of record UPDATE, where _R_<sub>upd</sub> == NULL, so there is no need for the updater to calculate and send _E_<sub>_K_<sub>_R_</sub></sub>(_R_<sub>i_upd</sub>).
+Deleting blocks is a particular simplified case of block UPDATE, where _R_<sub>upd</sub> == NULL, so there is no need for the updater to calculate and send _E_<sub>_K_<sub>_R_</sub></sub>(_R_<sub>i_upd</sub>).
 
 **Delete block**
 ```c
@@ -107,7 +107,7 @@ hermes_status_t mid_hermes_delete_block(
 ```
 
 ### Revoke access
-Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the record Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
+Abstractly speaking, if a system user/service A (who has READ/UPDATE access rights) wants to revoke READ or READ/UPDATE access rights from B to the block Ri, A should reconstruct current access control policy to Ri, then revoke all the READ or READ/UPDATE access rights for each system users/services who have certain access rights, and finally set a new access control policy to Ri, based on the former policy.
 
 **Revoke read access**
 
