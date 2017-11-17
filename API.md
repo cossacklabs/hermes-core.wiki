@@ -42,7 +42,7 @@ READ access – a permission for a user to READ a block, decrypting it with a RE
 It’s assumed that the user is in the possession of the private part of its credential before performing the READ operation. To READ a block, user performs the following operations:
 
 - downloads and unwraps READ key from the associated Keystore;
-- downloads and decrypts the encrypted block from the Data store.
+- downloads and decrypts the encrypted block from the Data store using READ key.
 
 User does not download (nor is permitted to download) the block’s update tag, which is considered to be a sensitive information with respect to the user with READ access.
 
