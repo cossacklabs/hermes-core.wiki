@@ -373,6 +373,49 @@ Making sure that `user3` has no permission to perform UPDATE on the data:
 error: block adding error
 ```
 
+## ROTATING data and keys
+
+At this step, let's perform data and key(s) rotation as `user2`. This rotation means re-encrypting the data using new keys.
+To make sure that the key and data rotation indeed takes place (because the data is binary and it would be hard to tell one batch of encrypted data from another), we need to calculate the hash-sum of the encrypted file before and after rotation and check if they match (they shouldn't). If after rotation we read the data again and get the same decrypted data output, it means that the rotation was successful. 
+
+Let's calculate and save the hashsum of the ecnrypted file (which is located in `db/data_store/dGVzdGZpbGU=/data`) into a temporary file:
+```console
+sha256sum db/data_store/dGVzdGZpbGU=/data > /tmp/1.sha
+```
+
+Perform rotation:
+
+
+```console
+
+./docs/examples/c/mid_hermes/client/client rotate user1 $(cat user1.priv | base64) "somefile"
+```
+``` 
+
+and calculate the hashsum again:
+
+```console
+sha256sum db/data_store/dGVzdGZpbGU=/data > /tmp/2.sha
+```
+
+Using the `diff` comand, we'll see that the previous and the new hashsums are different:
+```console
+diff /tmp/1.md5 /tmp/2.md5 
+1c1
+< 9baad30131be8b6beb4453b0ea3aeef1  db/data_store/dGVzdGZpbGU=/data
+---
+> c5425afdaf906e4eeec3a70923018e34  db/data_store/dGVzdGZpbGU=/data
+```
+
+If the `diff` command provides some text output, it means that the files (hashsums) we are comparing are different. Otherwise, there would be no text output. So the key and data rotation (its re-encryption using new encryption keys) was successful.
+
+To make sure that the data stays the same, let's read the data (as `user3`) again:
+```console
+docs/examples/python/hermes_client.py --id user3 --config=docs/examples/python/config.json --private_key user3.priv --doc testfile --read
+```
+
+The resulting data is unchanged. Rotation of kes and data worked as intended.
+
 ## Revoking permissions/access
 
 To revoke the read access from `user3` (as `user2`), do the following:
