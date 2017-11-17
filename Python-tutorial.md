@@ -385,7 +385,7 @@ To make sure that the key and data rotation indeed takes place (because the data
 Let's calculate and save the hashsum of the ecnrypted file (which is located in `db/data_store/dGVzdGZpbGU=/data`) into a temporary file:
 ```console
 sha256sum db/data_store/dGVzdGZpbGU=/data > 1.sha
-```.
+```
 
 Perform rotation:
 
@@ -415,7 +415,9 @@ diff /tmp/1.md5 /tmp/2.md5
 If the `diff` command provides some text output, it means that the files (hashsums) we are comparing are different. Otherwise, there would be no text output. So the key and data rotation (its re-encryption using new encryption keys) was successful.
 
 To make sure that the data stays the same, let's read the data (as `user3`) again:
-```python docs/examples/python/hermes_client.py --id user3 --config=docs/examples/python/config.json --private_key user3.priv --doc testfile --read```
+```python
+docs/examples/python/hermes_client.py --id user3 --config=docs/examples/python/config.json --private_key user3.priv --doc testfile --read
+```
 
 The resulting data is unchanged. Rotation of kes and data worked as intended. 
 
