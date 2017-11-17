@@ -27,7 +27,6 @@ The CREATE process for a Hermes-core block consists of two phases:
 2. Distributing access control policy for that specific block.
 
 
-
 **Create block**
 ```c
 hermes_status_t mid_hermes_read_block(
@@ -72,11 +71,11 @@ To UPDATE a block, user performs the following operations:
 - downloads and decrypts the encrypted block from the Data store using READ key;
 - calculates current update tag for the current block using UPDATE key;
 - processes the block;
-- calculates a new update tag for updated block using UPDATE key;
+- calculates a new update tag for the updated block using UPDATE key;
 - encrypts the updated block with READ key using READ key;
 - uploads 1) current update tag, 2) new update tag and 3) encrypted updated block to the Data store.
 
-Upon receiving the abovementioned data, Data store will verify that user performing the UPDATE possesses a valid UPDATE key by comparing current update tag received from user with stored update tag associated with block. If they are equal, the Data store will overwrite stored encrypted block with the received encrypted updated block and also stored update tag with new update tag. This way the Data store never processes the blocks in plain text.
+Upon receiving the abovementioned data, the Data store will verify that the user performing the UPDATE possesses a valid UPDATE key by comparing teh current update tag received from the user with the stored update tag associated with the block. If they are equal, the Data store will overwrite the stored encrypted block with the received encrypted updated block and the stored update tag with a new update tag. This way the Data store never processes the blocks in plain text.
 
 **Update block**
 ```c
