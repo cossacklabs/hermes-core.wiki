@@ -384,7 +384,7 @@ To make sure that the key and data rotation indeed takes place (because the data
 
 Let's calculate and save the hashsum of the ecnrypted file (which is located in `db/data_store/dGVzdGZpbGU=/data`) into a temporary file:
 ```console
-sha256sum db/data_store/dGVzdGZpbGU=/data > 1.sha
+sha256sum db/data_store/dGVzdGZpbGU=/data > /tmp/1.sha
 ```
 
 Perform rotation:
@@ -400,7 +400,7 @@ done
 and calculate the hashsum again:
 
 ```console
-sha256sum db/data_store/dGVzdGZpbGU=/data > 2.sha
+sha256sum db/data_store/dGVzdGZpbGU=/data > /tmp/2.sha
 ```
 
 Using the `diff` comand, we'll see that the previous and the new hashsums are different:
