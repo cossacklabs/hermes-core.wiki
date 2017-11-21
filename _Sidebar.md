@@ -33,4 +33,8 @@
   * [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
   * [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
 
+- **Social interactions**
+  * [Contributing to Hermes-core]
+  * [Contacts]
+  
 
