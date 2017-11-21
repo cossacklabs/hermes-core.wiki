@@ -68,10 +68,17 @@ This table should help you navigate through the Hermes-core sources.
 | - | - | - |
 |[pyhermes/pyhermes.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/pyhermes.c)| Python bindings for Hermes |-|
 |[pyhermes/setup.py](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/setup.py)|The main pyHermes setup script |-| 
-|[pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c)|Python bindings for abstract Hermes-core transport |-| 
-|[pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h)| Python bindings for abstract Hermes transport header |-| 
+|[pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h)<br/>[pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c)| Python bindings for abstract Hermes transport |-| 
+|[pyhermes/py_transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_transport.h)<br/>[pyhermes/py_transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_transport.c)| Python bindings for PRC Hermes transport | - |
+|[pyhermes/py_secure_transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_secure_transport.h)<br/>[pyhermes/py_secure_transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_secure_transport.c)| Python bindings for [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) Hermes transport | - | 
+|[pyhermes/py_transport_wrapper.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_transport_wrapper.h)<br/>[pyhermes/py_transport_wrapper.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_transport_wrapper.c)| Transport wrapper for PRC transport | - | 
+|[pyhermes/py_midhermes.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_midhermes.h)<br/>[pyhermes/py_midhermes.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/py_midhermes.c)| Hermes client bindings (main data block operations) | - | 
 | - | - | - |
-| gohermes | - | - |
+|[gohermes/mid_hermes.go](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/mid_hermes.go)| Hermes client bindings (main data block operations) |-|
+|[gohermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.h)<br/>[gohermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.c)| Go bindings for PRC Hermes transport | - |
+|[gohermes/transport.go](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.go)| Go wrapper for transport layer |-|
+|[gohermes/utils.go](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/utils.go)| Some usefil bits |-|
+| - | - | - |
 |[libs/themis](https://github.com/cossacklabs/hermes-core/tree/master/libs)| Themis library reference |-| 
 | - | - | - |
 |[docs/examples/c/mid_hermes/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes) | Mid Hermes example in C |-|
@@ -79,5 +86,6 @@ This table should help you navigate through the Hermes-core sources.
 |[docs/examples/c/mid_hermes_low_level/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/mid_hermes_low_level) | Mid Hermes low-level example in C |-|
 |[docs/examples/c/key_gen/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/c/key_gen)| Key pair generator |-|
 |[docs/examples/python/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/python)| pyHermes example |-|
-|[docs/examples/go/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/go)| Golang example| -|
+|[docs/examples/go/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/go)| Golang example | -|
+|[docs/examples/test_keys/](https://github.com/cossacklabs/hermes-core/tree/master/docs/examples/test_keys)| Predefined keys used in examples | -|
 
