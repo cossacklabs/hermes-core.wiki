@@ -393,15 +393,20 @@ A simple TCP/IP socket transport implementation can be found in the following ex
 [`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)
 [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
 
-Transport needs to be wrapped into [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) by calling the `create_secure_transport` function from [include/hermes/secure_transport/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) and passing the user's id, user's public key that will be used for establishing the session, ID of the service we're connecting to (in this case it is Credential store), the service's public key, and the transport that's being wrapped. 
+Transport needs to be wrapped into [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) by calling the `create_secure_transport` function from [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) and passing the user's id, user's public key that will be used for establishing the session, ID of the service we're connecting to (in this case it is Credential store), the service's public key, and the transport that's being wrapped. 
+
 The type of connection that needs to be established must also be indicated here - either the server type (then the last parameter will be `true`) or the client type (the last parameter will be `false`).
 
 The necessity to indicate the connection type is due to the fact that the session is always initialized by the Client who needs to send a request for establishing a session. You can read more [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
 ```c
 container.credential_store_transport = create_secure_transport(
-        (uint8_t*)argv[2], strlen(argv[2]), sk, sk_length, credential_store_pk, sizeof(credential_store_pk),
-        credential_store_id, strlen((char*)credential_store_id), container.raw_credential_store_transport, false);
+        user_id, user_id_length, 
+        user_private_key, user_private_key_length, 
+        credential_store_pk, sizeof(credential_store_pk),
+        credential_store_id, strlen((char*)credential_store_id), 
+        container.raw_credential_store_transport, 
+        false);
 ```
 
 The connection with Data store and Keystore is created in a similar manner [`1`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c#L131), [`2`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c#L146). 
@@ -421,11 +426,11 @@ After a successful creation of `mid_hermes_t` instance, each instance of the int
 
 #### 1. CREATE block
 ```c
-hermes_status_t mid_hermes_read_block(
+hermes_status_t mid_hermes_create_block(
         mid_hermes_t *mid_hermes,
-        const uint8_t *block_id, const size_t block_id_length,
-        uint8_t **block, size_t *block_length,
-        uint8_t **meta, size_t *meta_length);
+        uint8_t **id, size_t *id_length,
+        const uint8_t *block, const size_t block_length,
+        const uint8_t *meta, const size_t meta_length);
 ```
 
 #### 2. READ block
