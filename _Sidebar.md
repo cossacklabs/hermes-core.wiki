@@ -34,10 +34,6 @@
   * [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
 
 - **Getting social**
-  * [Contributing to Hermes-core]
-  * [Contact us]
-  * [Cossack Labs website]
-  * [Cossack Labs blog]
-  * [Cossack Labs Medium]
-  
+  * [Contributing to Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/contributing)
+  * [Contact us](https://github.com/cossacklabs/hermes-core/wiki/contact-us)
 
