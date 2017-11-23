@@ -130,6 +130,7 @@ hermes_status_t mid_hermes_deny_update_access(
 
 The process of rotating data and keys generates new READ and UPDATE keys for a block, re-encrypts a block using new keys, and replaces the old keys with the new ones (i.e. those users who only had READ permissions will get a new READ key, and the users who had READ and UPDATE permissions, will get new READ and UPDATE keys).
 
+**Rotate block**
 ```c
 hermes_status_t mid_hermes_rotate_block(
         mid_hermes_t *mid_hermes, const uint8_t *block_id, const size_t block_id_length);
