@@ -15,7 +15,9 @@ Operations on blocks in Hermes-core come down to 4 classic data manipulation alg
 - Adding a block to a document - UPDATE block;
 - Deleting block from a document - UPDATE block;
 - Updating the document structure - UPDATE block;
-- Deleting a block - DELETE block.
+- Deleting a block - DELETE block;
+- Revoking access - REVOKE READ/UPDATE permissions from users who have those permissions by other users who have those permissions;
+- Rotating data and keys - rotation means re-encrypting the data using new keys.
 
 The distribution of CRUD permissions to data blocks in Hermes-core is carried out cryptographically and described in details below. 
 
@@ -124,5 +126,13 @@ hermes_status_t mid_hermes_deny_update_access(
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
+### Rotate data and keys
 
-Please see the [Hermes scientific paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) for more details and illustrations for the processes described above.
+The process of rotating data and keys generates new READ and UPDATE keys for a block, re-encrypts a block using new keys, and replaces the old keys with the new ones (i.e. those users who only had READ permissions will get a new READ key, and the users who had READ and UPDATE permissions, will get new READ and UPDATE keys).
+
+```c
+hermes_status_t mid_hermes_rotate_block(
+        mid_hermes_t *mid_hermes, const uint8_t *block_id, const size_t block_id_length);
+```
+
+Please see the [Hermes scientific paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) and [Hermes implementation paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#implementing-hermes-based-security-systems) for more details and illustrations for the processes described above.
