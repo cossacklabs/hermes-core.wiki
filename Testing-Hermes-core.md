@@ -16,15 +16,11 @@ To simplify the testing and eliminate the influence of additional factors, simpl
 
 The implementation and tests of backend and transport can be found in the corresponding folder of the [`tests` folder in Hermes-core repository](https://github.com/cossacklabs/hermes-core/tree/master/tests). The [`tests/rpc`](https://github.com/cossacklabs/hermes-core/tree/master/tests/rpc) folder contains unit tests of the RPC implemented with the help of the transport mentioned above. 
 
-A standard target test was also added to the main Makefile for building tests. This means that you need to type the following command into the command line to build the tests:
+A standard target test was also added to the main Makefile for building tests. This means that you need to type the following command into the command line to build and run the tests:
 ```console
 make test
 ```
-To generate DEBUG information, all the `make` targets support the `DEBUG=yes` flag.   
-To launch all the unit tests, a standard target check was added to Makefile. To launch all the tests, type the following into the terminal:
-```console
-make check
-```
+
 It's worth mentioning that the check target does not build the project.
 
 In addition to unit testing, Hermes-core was also tested using static and dynamic code analysers. 
