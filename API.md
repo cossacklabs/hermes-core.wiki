@@ -133,7 +133,9 @@ The process of rotating data and keys generates new READ and UPDATE keys for a b
 **Rotate block**
 ```c
 hermes_status_t mid_hermes_rotate_block(
-        mid_hermes_t *mid_hermes, const uint8_t *block_id, const size_t block_id_length);
+        mid_hermes_t *mid_hermes,
+        const uint8_t *block_id,
+        const size_t block_id_length);
 ```
 
 Please see the [Hermes scientific paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) and [Hermes implementation paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#implementing-hermes-based-security-systems) for more details and illustrations for the processes described above.
