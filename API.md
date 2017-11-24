@@ -137,8 +137,7 @@ The process of rotating data and keys generates new READ and UPDATE keys for a b
 ```c
 hermes_status_t mid_hermes_rotate_block(
         mid_hermes_t *mid_hermes,
-        const uint8_t *block_id,
-        const size_t block_id_length);
+        const uint8_t *block_id, const size_t block_id_length);
 ```
 
 ***
