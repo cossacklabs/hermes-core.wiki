@@ -10,18 +10,20 @@ Alternatively, you may choose to leave the communication channel unencrypted (wh
 Hermes-core operates on blocks that are stored in the Data store's database.
 Operations on blocks in Hermes-core come down to 4 classic data manipulation algorithms (CRUD) and their rights management:
 
-- Document creation - CREATE block with special content;
-- Reading document structure - READ block;
-- Adding a block to a document - UPDATE block;
-- Deleting block from a document - UPDATE block;
-- Updating the document structure - UPDATE block;
-- Deleting a block - DELETE block;
-- Revoking access - REVOKE READ/UPDATE permissions from users who have those permissions by other users who have those permissions;
-- Rotating data and keys - rotation means re-encrypting the data using new keys.
+- Document creation — CREATE block with special content;
+- Reading document structure — READ block;
+- Adding a block to a document — UPDATE block;
+- Deleting block from a document — UPDATE block;
+- Updating the document structure — UPDATE block;
+- Deleting a block — DELETE block;
+- Revoking access — REVOKE READ/UPDATE permissions from users who have those permissions by other users who have those permissions;
+- Rotating data and keys — rotation means re-encrypting the data using new keys.
 
 The distribution of CRUD permissions to data blocks in Hermes-core is carried out cryptographically and described in details below. 
 
 ## Processes
+
+You can find this code in [`include/hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h).
 
 ### CREATE (and grant access)
 The CREATE process for a Hermes-core block consists of two phases:
@@ -31,16 +33,17 @@ The CREATE process for a Hermes-core block consists of two phases:
 
 **Create block**
 ```c
-hermes_status_t mid_hermes_read_block(
+hermes_status_t mid_hermes_create_block(
         mid_hermes_t *mid_hermes,
-        const uint8_t *block_id, const size_t block_id_length,
-        uint8_t **block, size_t *block_length,
-        uint8_t **meta, size_t *meta_length);
+        uint8_t **id, size_t *id_length,
+        const uint8_t *block, const size_t block_length,
+        const uint8_t *meta, const size_t meta_length);
 ```
 
 ### Read
-READ access – a permission for a user to READ a block, decrypting it with a READ key.
-It’s assumed that the user is in the possession of the private part of its credential before performing the READ operation. To READ a block, user performs the following operations:
+READ access — a permission for a user to READ a block, decrypting it with a READ key. It’s assumed that the user is in the possession of the private part of its credential before performing the READ operation. 
+
+To READ a block, user performs the following operations:
 
 - downloads and unwraps READ key from the associated Keystore;
 - downloads and decrypts the encrypted block from the Data store using READ key.
@@ -77,7 +80,7 @@ To UPDATE a block, user performs the following operations:
 - encrypts the updated block with READ key using READ key;
 - uploads 1) current update tag, 2) new update tag and 3) encrypted updated block to the Data store.
 
-Upon receiving the abovementioned data, the Data store will verify that the user performing the UPDATE possesses a valid UPDATE key by comparing teh current update tag received from the user with the stored update tag associated with the block. If they are equal, the Data store will overwrite the stored encrypted block with the received encrypted updated block and the stored update tag with a new update tag. This way the Data store never processes the blocks in plain text.
+Upon receiving the abovementioned data, the Data store will verify that the user performing the UPDATE possesses a valid UPDATE key by comparing the current update tag received from the user with the stored update tag associated with the block. If they are equal, the Data store will overwrite the stored encrypted block with the received encrypted updated block and the stored update tag with a new update tag. This way the Data store never processes the blocks in plain text.
 
 **Update block**
 ```c
@@ -137,5 +140,7 @@ hermes_status_t mid_hermes_rotate_block(
         const uint8_t *block_id,
         const size_t block_id_length);
 ```
+
+***
 
 Please see the [Hermes scientific paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) and [Hermes implementation paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#implementing-hermes-based-security-systems) for more details and illustrations for the processes described above.
