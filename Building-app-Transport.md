@@ -4,7 +4,8 @@ As an abstract framework, Hermes-core doesn't include any communication and stor
 
 To create your own Hermes-based app (the one that includes Server, Client, and Transport between the components), use the detailed instruction in [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app).
 
-There is only one requirement towards the communication between the components of Hermes-core - security.
+There is only one requirement towards the communication between the components of Hermes-core — security.
+
 For this reason, Hermes-core has a built-in wrapper that creates Themis'
 [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) communication
 channel under the abstract transport that needs to be implemented by the user. Such transport can be
@@ -24,6 +25,38 @@ typedef struct hm_rpc_transport_type {
     void *user_data;
 } hm_rpc_transport_t;
 ```
+
+There is already implemented Secure Session transport interface in [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h).
+
+```c
+typedef struct secure_transport_type {
+    // transport that will be wrapped
+    hm_rpc_transport_t* user_transport;
+    // secure session for this connection
+    secure_session_t* session;
+    secure_session_user_callbacks_t* session_callback;
+
+} secure_transport_t;
+
+uint32_t destroy_secure_transport(secure_transport_t** transport_);
+uint32_t destroy_rpc_secure_transport(hm_rpc_transport_t** transport_);
+hm_rpc_transport_t* create_secure_transport(
+        const uint8_t *user_id, size_t user_id_length,
+        const uint8_t *private_key, size_t private_key_length,
+        const uint8_t *public_key, size_t public_key_length,
+        const uint8_t *public_key_id, size_t public_key_id_length,
+        hm_rpc_transport_t* user_transport,
+        bool is_server);
+
+hm_rpc_transport_t* create_secure_transport_with_callback(
+        const uint8_t *user_id, size_t user_id_length,
+        const uint8_t *private_key, size_t private_key_length,
+        secure_session_user_callbacks_t* callback,
+        hm_rpc_transport_t* user_transport,
+        bool is_server);
+````
+
+
 A simple TCP/IP socket transport implementation can be found in the following examples:      
 * [`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)     
 * [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
@@ -35,7 +68,9 @@ Here are the examples of the way to wrap a simple transport into Secure Session:
 * [`docs/examples/c/mid_hermes/data_store_service/main.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/main.c)
 
 To check out the transport interfaces for Python and Go, see the corresponding examples:
-- Python examples: [master/pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c) and [master/pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h),
-- Golang examples: [master/gohermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.c) and [master/gohermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.h).
+- Python examples: [master/pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h) and [master/pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c),
+- Golang examples: [master/gohermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.h) and [master/gohermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.c).
+
+Alternatively, you may choose to implement transport using your own preferred means (i.e. TLS or an unencrypted connection).
 
 To see the step-by-step instruction of implementing transport between all the Hermes-core components that need to be connected using transport (with Secure Session), see [Create your client server app](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app) document.
