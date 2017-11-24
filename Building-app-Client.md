@@ -14,6 +14,7 @@ The Client-side component of Hermes-core is called `mid_hermes_t` and is declare
 
 [`include/hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h):
 ```c
+
 typedef struct mid_hermes_type mid_hermes_t;
 
 mid_hermes_t *mid_hermes_create(
@@ -69,54 +70,62 @@ hermes_status_t mid_hermes_deny_update_access(
         const uint8_t *block_id, const size_t bloc_id_length,
         const uint8_t *user_id, const size_t user_id_length);
 ```
-To construct the `mid_hermes_t` instance function `mid_hermes_create`, in addition to a user ID and a user private key (sk), three transports instances to Credential store, Data store, and Keystore are needed respectively.
+To construct the `mid_hermes_t` instance function `mid_hermes_create`, in addition to the user id and the user private key, three transports instances to Credential store, Data store, and Keystore are needed respectively.
+
+You can check client implementation in [`docs/examples/c/mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c)
 
 First, you need to connect to all the services of Credential store, Data store, and Keystore, and create a Secure Session between them using the Hermes wrapper (unless you want to use non-secure unencrypted open transports like TCP/UDP/Websocket or want to implement your own means of supporting encryption like TLS/SSL).
 
 Create a connection to Credential store:
-```console
-hm_rpc_transport_t* raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT);
+```c
+transports_container_t container = {NULL, NULL, NULL, NULL, NULL, NULL};
+container.raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT);
 ```
 
-Here calling the function 'server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT)' must return the implementation of the transport interface defined in 'include/hermes/rpc/transport.h'.
+Here calling the function `server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT)` must return the implementation of the transport interface defined in [`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h).
 
 A simple TCP/IP socket transport implementation can be found in the following examples:
 [`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)
 [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
 
-Transport needs to be wrapped into [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) by calling the 'create_secure_transport' function from `include/hermes/secure_transport/transport.h and passing the user's ID, user's public key that will be used for establishing the session, ID of the service we're connecting to (in this case it is Credential store), the service's public key, and the transport that's being wrapped. 
-The type of connection that needs to be established must also be indicated here - either the server type (then the last parameter will be 'true') or the client type (the last parameter will be 'false').
+Transport needs to be wrapped into [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) by calling the `create_secure_transport` function from [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) and passing the user's id, user's public key that will be used for establishing the session, ID of the service we're connecting to (in this case it is Credential store), the service's public key, and the transport that's being wrapped. 
+
+The type of connection that needs to be established must also be indicated here - either the server type (then the last parameter will be `true`) or the client type (the last parameter will be `false`).
 
 The necessity to indicate the connection type is due to the fact that the session is always initialized by the Client who needs to send a request for establishing a session. You can read more [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
-```console
-hm_rpc_transport_t* credential_store_transport = create_secure_transport(
-            client_id, client_id_length, client_private_key, client_private_key_length, credential_store_public_key, sizeof(credential_store_public_key),
-            credential_store_id, strlen(credential_store_id), raw_credential_store_transport, false);
+```c
+container.credential_store_transport = create_secure_transport(
+        user_id, user_id_length, 
+        user_private_key, user_private_key_length, 
+        credential_store_pk, sizeof(credential_store_pk),
+        credential_store_id, strlen((char*)credential_store_id), 
+        container.raw_credential_store_transport, 
+        false);
 ```
 
-The connection with Data store and Keystore is created in a similar manner. 
+The connection with Data store and Keystore is created in a similar manner [`1`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c#L131), [`2`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c#L146). 
 
-Now the 'mid_hermes' object can be created - requests to the API will be sent through it. When creating the 'mid_hermes' object, the following parameters need to be passed - 'user_ID' and its 'private_key', as well as the 3 connections to the services, created earlier:
+Now the `mid_hermes` object can be created, requests to the API will be sent through it. When creating the `mid_hermes` object, the following parameters need to be passed - `user_id` and its `private_key`, as well as the 3 connections to the services, created earlier:
 
 ```
 mh = mid_hermes_create(
     user_id, user_id_length,
     user_private_key, user_private_key_length,
-    key_store_transport,
-    data_store_transport,
-    credential_store_transport)))
+    container.key_store_transport,
+    container.data_store_transport,
+    container.credential_store_transport)
 ```
 
 After a successful creation of `mid_hermes_t` instance, each instance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
 
 #### 1. CREATE block
 ```c
-hermes_status_t mid_hermes_read_block(
+hermes_status_t mid_hermes_create_block(
         mid_hermes_t *mid_hermes,
-        const uint8_t *block_id, const size_t block_id_length,
-        uint8_t **block, size_t *block_length,
-        uint8_t **meta, size_t *meta_length);
+        uint8_t **id, size_t *id_length,
+        const uint8_t *block, const size_t block_length,
+        const uint8_t *meta, const size_t meta_length);
 ```
 
 #### 2. READ block
