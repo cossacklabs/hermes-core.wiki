@@ -68,8 +68,8 @@ Here are the examples of the way to wrap a simple transport into Secure Session:
 * [`docs/examples/c/mid_hermes/data_store_service/main.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/main.c)
 
 To check out the transport interfaces for Python and Go, see the corresponding examples:
-- Python examples: [master/pyhermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.h) and [master/pyhermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/pyhermes/transport.c),
-- Golang examples: [master/gohermes/transport.h](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.h) and [master/gohermes/transport.c](https://github.com/cossacklabs/hermes-core/blob/master/gohermes/transport.c).
+- Python examples: [docs/examples/python/hermes_client.py](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py),
+- Golang examples: [docs/examples/go/hermes_client.go](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go).
 
 Alternatively, you may choose to implement transport using your own preferred means (i.e. TLS or an unencrypted connection).
 
