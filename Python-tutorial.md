@@ -142,7 +142,7 @@ echo "some content" > testfile
 
 ### Folder structure
 
-This is exemplary folder structure you probably have right now. `Docs/examples/c` contains core components of Hermes. Python client is located in `docs/examples/python` folder. Database folder `db` contains encrypted data and access keys / tokens. 
+This is an example folder structure - you probably have something similar right now. `Docs/examples/c` contains the core components of Hermes-core. The Python client is located in `docs/examples/python` folder. The database folder `db` contains encrypted data and access keys / tokens. 
 
 ```
 hermes-core/
