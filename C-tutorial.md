@@ -164,7 +164,7 @@ hermes-core/
 
 ## Adding data
 
-Let's add first document into database:
+Let's add the first document into database:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client add_block user1 $(cat user1.priv | base64) "somefile" "first-file"
