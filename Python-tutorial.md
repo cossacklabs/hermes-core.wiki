@@ -44,7 +44,7 @@ make && sudo make install
 
 ## Building all the services necessary for the Hermes-core infrastructure
 
-Next step is building [keypair generator](docs/examples/c/key_gen) and stores: [keystore](docs/examples/c/mid_hermes/key_store_service), [credential store](docs/examples/c/mid_hermes/credential_store_service), [data store](docs/examples/c/mid_hermes/data_store_service).
+The next step is building [keypair generator](docs/examples/c/key_gen) and stores: [Keystore](docs/examples/c/mid_hermes/key_store_service), [Credential store](docs/examples/c/mid_hermes/credential_store_service), [Data store](docs/examples/c/mid_hermes/data_store_service).
 
 You can find each component in [docs/examples/c](docs/examples/c/) folder, and run `make` for each of them separately.
 
