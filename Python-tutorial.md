@@ -117,7 +117,7 @@ Now all the parts of Hermes-core are working and we can start using the infrastr
 
 ## Installing Client
 
-The Python client for Hermes-core supports both Python 2 and Python 3 (Python 2.7.x and Python 3.3+). We recommend using Python 3.3, but you can use any of them. 
+The Python client for Hermes-core supports both Python 2 and Python 3 (Python 2.7.x and Python 3.3+). We recommend using Python 3.3, but you can use the version you want. 
 
 To install the Python client for Hermes-core, do the following:
 
