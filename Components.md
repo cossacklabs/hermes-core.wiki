@@ -9,7 +9,7 @@ Read in more details what actions are possible for client app in [Hermes-core Cl
 
 ## Server
 
-By default, the Server-side part of Hermes-core is represented by 3 physically independent standalone servers: Data store, Keystore, and Credential store. For more abstraction, Hermes-core doesn't include thread-dependent mechanisms. This is done because we assume that Hermes-bases application may be created using any modern programming language, most of which include more comfortable and portable thread control mechanisms than plain POSIX threads.
+By default, the Server-side part of Hermes-core is represented by 3 physically independent standalone servers: Data store, Keystore, and Credential store. For more abstraction, Hermes-core doesn't include thread-dependent mechanisms. This is done because we assume that a Hermes-based application may be created using any modern programming language, most of which include more comfortable and portable thread control mechanisms than plain POSIX threads.
 
 Read in more details what actions are possible for server app in [Building app Server](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Server) section.
 
