@@ -166,7 +166,7 @@ hermes-core/
 
 ## Adding data
 
-Let's add first document into database:
+Let's add the first document into database:
 
 ```console
 python docs/examples/python/hermes_client.py --id user1 --config=docs/examples/python/config.json --private_key user1.priv --doc testfile --add --meta first-file
