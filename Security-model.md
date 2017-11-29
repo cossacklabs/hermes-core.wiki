@@ -13,7 +13,7 @@ Hermes cryptographically enforces the data access control policy and minimises c
 Hermes operates in a very restrictive threat model. It is assumed that:
 - each system entity can be compromised;
 - protected data can be partially leaked;
-- passive/active attacker may be present in communication channels;
+- a passive/active attacker may be present in communication channels;
 - Data store can be dumped;
 - data object model can be leaked.
 
