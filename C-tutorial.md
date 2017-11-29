@@ -417,7 +417,7 @@ The resulting data is unchanged. Rotation of keys and data worked as intended.
 
 ## Revoking permissions/access
 
-To revoke the read access from `user3` (as `user2`), do the following:
+To revoke the read permissions from `user3` (as `user2`), do the following:
 ```console
 ./docs/examples/c/mid_hermes/client/client revoke_read user2 $(cat user2.priv | base64) "somefile" "user3"
 ```
