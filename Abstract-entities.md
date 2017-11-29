@@ -1,12 +1,12 @@
 # Components
 
-Hermes-core is split between the 2 core components: 
+Hermes-core is divided into the 2 core components: 
 - Backend or Server-side (Server/storage), which is outlined in this document,
 - Frontend or Client-side (Client), which is outlined in a [separate document](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Client).
 
 ### Storage
 
-Storage entity must have 3 separate parts (the parts can be allocated in virtually any way, but active compartmentalisation on the database's side adds an extra layer of security):
+Storage entity must have 3 separate parts (the parts can be allocated in virtually any way, but an active compartmentalisation on the database's side adds an extra layer of security):
 
 1. Credential store,
 2. Data store,
@@ -45,5 +45,5 @@ The storage interfaces for Hermes-core are described in detail in the [Hermes-co
 ### Transport
 The components of Hermes-core need to have some kind of communication established between them: between Client and Server,  between the Server components. This is done with the help of [Transport](https://github.com/cossacklabs/hermes-core/wiki/Building-app-Transport).     
 
-The communication channel between the conmonents should be encrypted and mutually authenticated. This can be done using the [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) from
+The communication channel between the components should be encrypted and mutually authenticated. This can be done using the [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) from
 our [Themis cryptographic library](https://github.com/cossacklabs/themis) with our [wrapper](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) over raw transport. Since Secure Session is a stream-oriented protocol, the channel will be also protected from replay attacks and request reordering. Alternatively, you may choose to leave the communication channel unencrypted (which is not recommended for the reasons outlined above) or use a secure transport method of your choice (i.e. TLS, etc.).
