@@ -131,7 +131,7 @@ brew install argp-standalone
 
 Our Client app is ready to be used. Now, this is where the fun begins.
 
-## Creating first document
+## Creating the first document
  
 Let's add some data - for example, let's create a file with simple content:    
 
