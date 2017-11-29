@@ -1,6 +1,6 @@
-The Client for Hermes-core needs to have access to all the 3 Stores (Data store, Credential store, Keystore). The key (token) used by the Client must be present in the Credential store on the Server-side to allow for further operations on documents.
+The Client for Hermes-core needs to have access to all the 3 Stores (Data store, Credential store, Keystore). The key (token) used by the Client must be present in the Credential store on the Server side of Hermes-core to allow for further operations on documents.
 
-It's also recommended that you take a look at example Clients written in [C](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c), [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py), and [Go](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go) before proceeding with building your own.
+It's also recommended that you take a look at the example Clients written in [C](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c), [Python](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/python/hermes_client.py), and [Go](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/go/hermes_client.go) before proceeding with building your own.
 
 To create your own Hermes-based app (the one that includes Server, Client, and Transport between the components), use the detailed instruction in [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app-(Step-by-step)).    
 
@@ -72,7 +72,7 @@ hermes_status_t mid_hermes_deny_update_access(
 ```
 To construct the `mid_hermes_t` instance function `mid_hermes_create`, in addition to the user id and the user private key, three transports instances to Credential store, Data store, and Keystore are needed respectively.
 
-You can check client implementation in [`docs/examples/c/mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c)
+You can check client the implementation in [`docs/examples/c/mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c)
 
 First, you need to connect to all the services of Credential store, Data store, and Keystore, and create a Secure Session between them using the Hermes wrapper (unless you want to use non-secure unencrypted open transports like TCP/UDP/Websocket or want to implement your own means of supporting encryption like TLS/SSL).
 
@@ -88,7 +88,7 @@ A simple TCP/IP socket transport implementation can be found in the following ex
 [`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)
 [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
 
-Transport needs to be wrapped into [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) by calling the `create_secure_transport` function from [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) and passing the user's id, user's public key that will be used for establishing the session, ID of the service we're connecting to (in this case it is Credential store), the service's public key, and the transport that's being wrapped. 
+The transport needs to be wrapped into [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) by calling the `create_secure_transport` function from [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) and passing the user's id, user's public key that will be used for establishing the session, ID of the service we're connecting to (in this case it is Credential store), the service's public key, and the transport that's being wrapped. 
 
 The type of connection that needs to be established must also be indicated here - either the server type (then the last parameter will be `true`) or the client type (the last parameter will be `false`).
 
@@ -106,7 +106,7 @@ container.credential_store_transport = create_secure_transport(
 
 The connection with Data store and Keystore is created in a similar manner [`1`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c#L131), [`2`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c#L146). 
 
-Now the `mid_hermes` object can be created, requests to the API will be sent through it. When creating the `mid_hermes` object, the following parameters need to be passed - `user_id` and its `private_key`, as well as the 3 connections to the services, created earlier:
+Now the `mid_hermes` object can be created and the requests to the API will be sent through it. When creating the `mid_hermes` object, the following parameters need to be passed - `user_id` and its `private_key`, as well as the 3 connections to the services, created earlier:
 
 ```
 mh = mid_hermes_create(
@@ -117,7 +117,7 @@ mh = mid_hermes_create(
     container.credential_store_transport)
 ```
 
-After a successful creation of `mid_hermes_t` instance, each instance of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
+After a successful creation of an instance of `mid_hermes_t`, all the instances of the interface method can be called. Each `mid_hermes_t` interface method represents one of the Hermes operations:
 
 #### 1. CREATE block
 ```c
