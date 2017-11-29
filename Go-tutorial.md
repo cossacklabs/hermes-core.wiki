@@ -138,7 +138,7 @@ echo "some content" > testfile
 
 ### Folder structure
 
-This is exemplary folder structure you probably have right now. `Docs/examples/c` contains core components of Hermes. Go client is located in `docs/examples/go` folder. Database folder `db` contains encrypted data and access keys / tokens. 
+This is an example folder structure - you probably have something similar right now. `Docs/examples/c` contains core components of Hermes-core. The Go client is located in `docs/examples/go` folder. Database folder `db` contains encrypted data and access keys / tokens. 
 
 ```
 hermes-core/
