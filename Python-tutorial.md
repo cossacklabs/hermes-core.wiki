@@ -117,7 +117,7 @@ Now all the parts of Hermes-core are working and we can start using the infrastr
 
 ## Installing Client
 
-Python client for Hermes-core supports both python2/3, we recommend using python3, but you can use any of them. 
+The Python client for Hermes-core supports both Python 2 and Python 3 (Python 2.7.x and Python 3.3+). We recommend using Python 3.3, but you can use any of them. 
 
 To install the Python client for Hermes-core, do the following:
 
@@ -130,10 +130,9 @@ python3 setup.py install
 cd -
 ```
 
-
 Our Client app is ready to be used. Now, this is where the fun begins.
 
-## Creating first document
+## Creating the first document
  
 Let's add some data - for example, let's create a file with simple content:    
 
