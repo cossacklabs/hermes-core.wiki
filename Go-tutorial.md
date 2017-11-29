@@ -128,7 +128,7 @@ go get -u github.com/cossacklabs/hermes-core/docs/examples/go/...
 
 Now, this is where the fun begins.
 
-## Creating first document
+## Creating the first document
  
 Let's add some data - for example, let's create a file with simple content:    
 
