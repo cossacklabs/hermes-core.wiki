@@ -422,7 +422,7 @@ The resulting data is unchanged. Rotation of keys and data worked as intended.
 
 ## Revoking permissions/access
 
-To revoke the read access from `user3` (as `user2`), do the following:
+To revoke the read permissions from `user3` (as `user2`), do the following:
 
 ```console
 python docs/examples/python/hermes_client.py --id user2 --config=docs/examples/python/config.json --private_key user2.priv --doc testfile --revoke_read --for_user=user3
