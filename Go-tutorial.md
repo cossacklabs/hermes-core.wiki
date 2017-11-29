@@ -162,7 +162,7 @@ hermes-core/
 
 ## Adding data
 
-Let's add first document into database:
+Let's add the first document into database:
 
 ```console
 go run docs/examples/go/hermes_client.go -command=add_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -meta="some meta data" -config=docs/examples/go/config.conf
