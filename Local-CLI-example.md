@@ -1,9 +1,9 @@
 # Building and running local CLI example   
 
-This is an example of using low-level functions of Hermes-core in order to implement all of Hermes-core's server parts (Data store, Credential store, and Keystore) through a single app, which also serves as a Client entity.    
+This is an example of using low-level functions of Hermes-core in order to implement all of Hermes-core's Server parts (Data store, Credential store, and Keystore) through a single app, which also serves as a Client entity.    
 
-The main Hermes-core client class is `mid_hermes_t` which can be found in `include/hermes/mid_hermes/mid_hermes.t` (in [mid_hermes.h](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h)). We recommend using only this class for Hermes-core applications. 
-However, in some cases, the use of `mid_hermes_t` is not very comfortable. In such cases, low-level [`mid_hermes`](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more useful.
+The main Hermes-core client class is `mid_hermes_t` which can be found in [`include/hermes/mid_hermes/mid_hermes.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/mid_hermes/mid_hermes.h). We recommend using only this class for Hermes-core applications. 
+However, in some cases, the usage of low-level [`mid_hermes`](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) might be more comfortable.
 
 ## Low-level mid_hermes
 The low-level interface of [`mid_hermes`](https://github.com/cossacklabs/hermes-core/tree/master/include/hermes/mid_hermes_ll) includes the following 4 classes:
@@ -32,14 +32,14 @@ You can try Hermes-core using a local example that contains all the storage enti
 This local example can be found in `docs/examples/c/mid_hermes_low_level` folder of the repository.
 
 * Before using this local example you need to register some "users" in Hermes.   
-To register a user with ID "USER", type this into the command line:
+To register a user with id "USER", type this into the command line:
 ```console
 cd docs/examples/c/mid_hermes_low_level
 make
 mkdir -p ./db/credential_store
 ../key_gen/key_pair_gen USER.priv ./db/credential_store/$(echo -n USER | base64)
 ```
-* Create first file file.1block:
+* Create first file `file.1block`:
 ```console
 echo "smth" > file1.block
 ```
@@ -50,17 +50,17 @@ echo "smth" > file1.block
 ```
 * Now you can see some new files in the Hermes-core storages:
 ```console
-./db/data_store/ZmlsZTEuYmxvY2sK/data                - encrypted block
-./db/data_store/ZmlsZTEuYmxvY2sK/mac                 - Update TAG
-./db/data_store/ZmlsZTEuYmxvY2sK/meta                - block meta
-./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/r/token     - read token
-./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/r/owner     - read token owner
-./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/w/token     - update token
-./db/key_store/ZmlsZTEuYmxvY2sK/VVNFUgo=/w/owner     - update token owner
+./db/data_store/ZmlsZTEuYmxvY2s=/data                - encrypted block
+./db/data_store/ZmlsZTEuYmxvY2s=/mac                 - UPDATE TAG
+./db/data_store/ZmlsZTEuYmxvY2s=/meta                - block meta
+./db/key_store/ZmlsZTEuYmxvY2s=/VVNFUg==/r/token     - read token
+./db/key_store/ZmlsZTEuYmxvY2s=/VVNFUg==/r/owner     - read token owner
+./db/key_store/ZmlsZTEuYmxvY2s=/VVNFUg==/w/token     - update token
+./db/key_store/ZmlsZTEuYmxvY2s=/VVNFUg==/w/owner     - update token owner
 ```
 > ZmlsZTEuYmxvY2sK - base64 encoded string "file1.block"
 
-> VVNFUgo=         - base64 encoded string "USER"
+> VVNFUg==         - base64 encoded string "USER"
 
 * Find the list of all the other commands supported by the example using the following command:
 ```console
@@ -86,9 +86,9 @@ commands:
 
 Congratulations! Hermes-core is working.
 
-## Checking high-level tutorials
-Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users, revoke access rights.
+## Reading tutorials
+Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users and revoke access rights.
 
-- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both Hermes and client app are written in C. 
-- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where Hermes app is C-based, but client code runs on Python. 
-- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where Hermes app is C-based, but client code runs on Go. 
+- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both service and client app are written in C.
+- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where service side is C-based, but client code runs on Python. 
+- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where service side is C-based, but client code runs on Go. 
