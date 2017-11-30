@@ -1,13 +1,13 @@
-Hermes-core is a library, which enables achieving certain properties within your application. This section is a brief explanation of how you can achieve this.
+Hermes is a cryptography-based method of providing protected data storage and sharing that allows enforcing cryptographically checked CRUD permissions to data blocks and doesn't let server that's running Hermes do anything worse than DoS. In other words, Hermes enables collaboration and distributed data sharing through enforcing access control with the help of cryptographic methods. This section is a brief explanation of how you can achieve this.
 
-To use Hermes-core, 4 components need to be implemented - 3 storage entities and a transport interface. 
+To use Hermes-core, 4 components need to be implemented: 3 storage entities and a transport interface. 
 The storage entities require databases (generic or specialised) and some “driver” that will act as a point of communication with Hermes-core.
 
 ### Databases     
 
-1. **Data database** - data storage entity, which implements the `hm_ds_db_t` interface (see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)).    
-2. **Credential database** - data storage entity, which implements the `hm_cs_db_t` interface (see [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)).    
-3. **Keystore database** - data storage entity, which implements the `hm_ks_db_t` interface (see [`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)).  
+1. **Data database** — data storage entity, which implements the `hm_ds_db_t` interface (see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)).    
+2. **Credential database** — data storage entity, which implements the `hm_cs_db_t` interface (see [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)).    
+3. **Keystore database** — data storage entity, which implements the `hm_ks_db_t` interface (see [`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)).  
 
 ### Transport 
     
