@@ -58,7 +58,7 @@ echo "smth" > file1.block
 ./db/key_store/ZmlsZTEuYmxvY2s=/VVNFUg==/w/token     - update token
 ./db/key_store/ZmlsZTEuYmxvY2s=/VVNFUg==/w/owner     - update token owner
 ```
-> ZmlsZTEuYmxvY2sK - base64 encoded string "file1.block"
+> ZmlsZTEuYmxvY2s= - base64 encoded string "file1.block"
 
 > VVNFUg==         - base64 encoded string "USER"
 
