@@ -75,7 +75,7 @@ hm_rpc_transport_t* create_secure_transport_with_callback(
 ````
 
 
-A simple TCP/IP socket transport implementation can be found in the following examples:      
+A simple TCP/IP socket transport implementation can be found in the following examples:   
 * [`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)     
 * [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
 
@@ -133,10 +133,12 @@ typedef struct hm_ds_db_type{
 }hm_ds_db_t;
 ```
 
-A simple filesystem-based data storage implementation can be found in [`docs/examples/c/mid_hermes/data_store_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h) and [`docs/examples/c/mid_hermes/data_store_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c).
+A simple filesystem-based data storage implementation can be found in the following examples:
+* [`docs/examples/c/mid_hermes/data_store_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.h)
+* [`docs/examples/c/mid_hermes/data_store_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/data_store_service/db.c)
 
 ### Сredential store
-Hermes-core doesn't have special requirements towards the Credential store database. The database needs to be able to implement the following interface - [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h):
+Hermes-core doesn't have special requirements towards the Credential store database. The database needs to be able to implement the following interface ([`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h)):
 ```c
 typedef uint32_t(*hm_cs_db_get_pub_by_id_t)(void *db, const uint8_t *id, const size_t id_length, uint8_t **key, size_t *key_length);
 
@@ -147,7 +149,9 @@ typedef struct hm_cs_db_type {
 } hm_cs_db_t;
 ```
 
-A simple filesystem-based Credential store implementation can be found in the following examples: [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c)
+A simple filesystem-based Credential store implementation can be found in the following examples: 
+* [`docs/examples/c/mid_hermes/credential_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.h) 
+* [`docs/examples/c/mid_hermes/credential_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/credential_store_service/db.c)
 
 ### Keystore
 Hermes-core doesn't have special requirements towards the Keystore database. The database needs to be able to implement the following interface ([`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h)):
@@ -190,7 +194,9 @@ typedef struct hm_ks_db_type{
 }hm_ks_db_t;
 ```
 
-A simple filesystem-based Keystorage implementation can be found in the following examples:     [`docs/examples/c/mid_hermes/key_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) and [`docs/examples/c/mid_hermes/key_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
+A simple filesystem-based Keystorage implementation can be found in the following examples:    
+* [`docs/examples/c/mid_hermes/key_storage_service/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.h) 
+* [`docs/examples/c/mid_hermes/key_storage_service/db.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/key_store_service/db.c)
 
 ## Step by step
 After implementing all the necessary interfaces, the necessary Hermes-core components can be created using the following method:
@@ -285,7 +291,7 @@ secure_session_user_callbacks_t* session_callback = get_session_callback_with_re
             credential_store_transport);
 ```
 
-Wrap the client connection into the corresponding transport interface (see an example here - [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c):
+Wrap the client connection into the corresponding transport interface (see an example here - [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)):
 
 ```c
 // create secure transport with new client
@@ -377,7 +383,7 @@ hermes_status_t mid_hermes_deny_update_access(
 ```
 To construct the `mid_hermes_t` instance function `mid_hermes_create`, in addition to the user id and the user private key, three transports instances to Credential store, Data store, and Keystore are needed respectively.
 
-You can check client implementation in [`docs/examples/c/mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c)
+You can check client implementation in [`docs/examples/c/mid_hermes/client/hermes_client.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/client/hermes_client.c).
 
 First, you need to connect to all the services of Credential store, Data store, and Keystore, and create a Secure Session between them using the Hermes wrapper (unless you want to use non-secure unencrypted open transports like TCP/UDP/Websocket or want to implement your own means of supporting encryption like TLS/SSL).
 
@@ -390,8 +396,8 @@ container.raw_credential_store_transport = server_connect(CREDENTIAL_STORE_IP, C
 Here calling the function `server_connect(CREDENTIAL_STORE_IP, CREDENTIAL_STORE_PORT)` must return the implementation of the transport interface defined in [`include/hermes/rpc/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/rpc/transport.h).
 
 A simple TCP/IP socket transport implementation can be found in the following examples:
-[`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)
-[`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
+* [`docs/examples/c/mid_hermes/common/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.h)
+* [`docs/examples/c/mid_hermes/common/transport.c`](https://github.com/cossacklabs/hermes-core/blob/master/docs/examples/c/mid_hermes/common/transport.c)
 
 Transport needs to be wrapped into [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) by calling the `create_secure_transport` function from [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h) and passing the user's id, user's public key that will be used for establishing the session, ID of the service we're connecting to (in this case it is Credential store), the service's public key, and the transport that's being wrapped. 
 
