@@ -87,3 +87,11 @@ If you want to run examples or tests, please install dev packages as well:
 ```console
 sudo yum install libhermes-core libhermes-core-devel libthemis-devel
 ```
+
+## What to do next
+Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users and revoke access rights.
+
+- [Usage examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples) describe how examples work and what are possible usages for Hermes-core.
+- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both service and client app are written in C.
+- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where service side is C-based, but client code runs on Python. 
+- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where service side is C-based, but client code runs on Go. 
