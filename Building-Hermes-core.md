@@ -11,7 +11,7 @@ For all other Debian versions, use:
 sudo apt-get update && sudo apt-get install build-essential libssl-dev git 
 ```
 
-We need `build-essential` for building binary libraries and `libssl` as backend for [Themis](https://github.com/cossacklabs/themis).
+We need `build-essential` for building binary libraries and `libssl-dev` as backend for [Themis](https://github.com/cossacklabs/themis).
 
 Let's download and install Themis into your system:
 
@@ -111,11 +111,11 @@ build/tests/mid_hermes_ll_test
 Congratulations, you've successfully built Hermes-core.
 
 ## What to do next
-Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users, revoke access rights.
+Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users and revoke access rights.
 
-- [Usage examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples) describe how examples work and what are possible usages for Hermes-core
-- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both Hermes and client app are written in C. 
-- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where Hermes app is C-based, but client code runs on Python. 
-- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where Hermes app is C-based, but client code runs on Go. 
+- [Usage examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples) describe how examples work and what are possible usages for Hermes-core.
+- [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both service and client app are written in C.
+- [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where service side is C-based, but client code runs on Python. 
+- [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial), where service side is C-based, but client code runs on Go. 
 
 
