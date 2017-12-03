@@ -1,9 +1,9 @@
 # **HERMES-CORE OFFICIAL DOCUMENTATION**
 
-**Hermes** - a framework for cryptographically assured access control and data security.
+**Hermes** — a framework for cryptographically assured access control and data security.
 It is a unified key/encryption management scheme that provides a number of security guarantees through access compartmentalization and distribution of CRUD permissions to data blocks cryptographically.
 
-**Hermes-core** is a proof of concept implementation for Hermes – a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
+**Hermes-core** is a proof of concept implementation for Hermes — a practical data security scheme with the reference implementation, which enables distributed sharing and collaboration, enforcing access control cryptographically, while the maximum possible number of security guarantees for the protected data is preserved even in the case when one or more parts of the system are compromised.
 
 # INDEX
 ## Getting started
@@ -36,10 +36,14 @@ It is a unified key/encryption management scheme that provides a number of secur
 * 4.3  [Go tutorial](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
 
 ##  Getting really deep
-* 5.1 [What's where (Infrastructure/File-map)](file-map)
+* 5.1 [What's where (Infrastructure/File-map)](https://github.com/cossacklabs/hermes-core/wiki/file-map)
 * 5.2 [How to change something in Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/Changes-in-Hermes-core)
 * 5.3 [Low-level API](https://github.com/cossacklabs/hermes-core/wiki/Low-level-API)
 * 5.4 [Industrial tests](https://github.com/cossacklabs/hermes-core/wiki/Testing-Hermes-core)
+
+##  Contact us
+* 6.1 [Notes to the contributors](https://github.com/cossacklabs/hermes-core/wiki/contributing)
+* 6.2 [Our contacts and links](https://github.com/cossacklabs/hermes-core/wiki/contact-us)
 
 
 
