@@ -5,6 +5,7 @@ For Debian 9 "Stretch" the command will be:
 ```console
 sudo apt-get update && sudo apt-get install build-essential libssl1.0-dev git
 ```
+This command is necessary for Debian 9 "Stretch" because by default it uses a version of libssl that is not supported by [Themis](https://github.com/cossacklabs/themis) yet.
 
 For all other Debian versions, use:
 ```console
