@@ -42,9 +42,9 @@ We currently build packages for the following OS and RELEASE combinations:
 - *Ubuntu Yakkety Yak (Ubuntu 16.10)*
 - *Ubuntu Zesty Zapus (Ubuntu 17.04)*
 
-For example, if you are running *Debian 9 "Stretch"*, run:
+For example, if you are running *Debian 8 "Jessie"*, run:
 ```console
-echo "deb https://pkgs.cossacklabs.com/stable/debian stretch main" | \
+echo "deb https://pkgs.cossacklabs.com/stable/debian jessie main" | \
   sudo tee /etc/apt/sources.list.d/cossacklabs.list
 ```
 **4. Reload local package database:**
