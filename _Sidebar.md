@@ -2,7 +2,7 @@
 - **Getting started**    
     * [What is Hermes-core](https://github.com/cossacklabs/hermes-core/wiki/What-is-Hermes-core)
     * [Quickstart](https://github.com/cossacklabs/hermes-core/wiki/Quickstart)    
-    * [Oh, the Places You'll Go](https://github.com/cossacklabs/hermes-core/wiki/Usage-ideas-(Oh-the-Places-You'll-Go))    
+    * [Oh, the Places You'll Go](https://github.com/cossacklabs/hermes-core/wiki/Usage-ideas)    
 - **Understanding Hermes-core**
     * [Understanding Hermes](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes)
     * [Abstract entities (Backend)](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities)
