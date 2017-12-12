@@ -24,7 +24,7 @@ This example doesn't use any communication and assumes that all of the parts of 
 
 ### Installing Hermes-core
 
-First of all, install Hermes-core with dev packages using [Installing guide](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core), or compile [Hermes-core from source](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core).
+First of all, install Hermes-core with dev packages using [Installation guide](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core), or compile [Hermes-core from source](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core).
 
 ### Running example
 
