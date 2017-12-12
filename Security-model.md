@@ -38,3 +38,6 @@ Hermes is able to enforce the existing access control policy, but neither Hermes
 7) Credential store imports/stores/exports only system user/service’s public credentials;
 8) Each data record is protected with a unique key;
 9) Each data record may have its own flexible access control policy.
+
+## Additional reading
+For extensive additional information on the security model of Hermes, possible threats, attacks, and mitigations, please see the [theoretical paper on Hermes - [Hermes – a framework for cryptographically assured access control and data security](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf) and an implementation document - [Implementing Hermes-based Security Systems](https://www.cossacklabs.com/hermes/implementing-hermes-based-systems/)
