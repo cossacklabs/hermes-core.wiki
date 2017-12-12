@@ -1,10 +1,10 @@
-Hermes-core might be also described as a wrapper around a database where the exact database-type used does not matter.
+Hermes-core might be also described as a wrapper around a database where the exact database type used does not matter.
 
 We've designed Hermes-core to be used in a fashion where different stores (Credential store, Data store, and Keystore) can be local, remote, unified, or have intentionally different architectures. They are passed to Hermes-core as parameters, and if the implementation fits the interface, anything can be used for storing Hermes-core's data, including with something as esoteric as a possible usage of blockchain for Keystore (i.e. for revocation and validation).
 
 Each of the storage entities for Hermes-core has its own interface: see [`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h), [`include/hermes/credential_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/credential_store/db.h), and [`include/hermes/key_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/key_store/db.h) respectively.
 
-To create your own Hermes-based app (the one that includes Server, Client, and Transport between the components), use the detailed instruction in [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app).
+To create your own Hermes-based app (the one that includes Server, Client, and Transport between the components), use the detailed instructions in [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app-(Step-by-step)).
 
 ### Data store
 Hermes-core doesn't have special requirements for the Data store database. Such database needs to be able to implement the following interface ([`include/hermes/data_store/db.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/data_store/db.h)):
