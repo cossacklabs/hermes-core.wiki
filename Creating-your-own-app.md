@@ -2,7 +2,7 @@
 
 ## Background
 
-It is highly advisable to familiarise yourself with the [scientific Hermes paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) to deeply understand the core components and processes of Hermes, before getting down to the creating a Hermes-based app.
+It is highly advisable to familiarise yourself with the [scientific Hermes paper](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf) and [Hermes Implementation paper](https://www.cossacklabs.com/hermes/implementing-hermes-based-systems/) to deeply understand the core components and processes of Hermes, before getting down to the creating a Hermes-based app.
 
 ## Applied Theory
 Building Hermes-based app starts with understanding the architecture of target solution: do the clients and data stores reside on different servers? Should the app perform remote or local operations? What can be trusted and what cannot? Depending on these factors, different layouts should be chosen:
@@ -68,7 +68,7 @@ The key lifecycle scheme on the Client is fully controlled by the `mid_hermes_t`
 
 ## What's next
 
-Read detailed explanation of app components in [Create your client server app](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app-(Step-by-step)).
+Read a detailed explanation of app components in [Create your client server app](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app-(Step-by-step)).
 
 Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users and revoke access rights.
 
