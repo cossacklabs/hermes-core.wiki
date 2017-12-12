@@ -2,7 +2,7 @@
 
 As an abstract framework, Hermes-core doesn't include any communication and storage components, only interfaces. Communication and storage entities (Data store, Credential store, Keystore) must be implemented before using Hermes-core.
 
-To create your own Hermes-based app (the one that includes Server, Client, and Transport between the components), use the detailed instruction in [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app).
+To create your own Hermes-based app (the one that includes Server, Client, and Transport between the components), use the detailed instruction in [Client-server app (Step by step)](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app-(Step-by-step)).
 
 There is only one requirement towards the communication between the components of Hermes-core — security.
 
