@@ -141,4 +141,4 @@ hermes_status_t mid_hermes_rotate_block(
 
 ***
 
-Please see the [Hermes scientific paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) and [Hermes implementation paper](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#implementing-hermes-based-security-systems) for more details and illustrations for the processes described above.
+Please see the Hermes scientific paper - [Hermes – a framework for cryptographically assured access control and data security](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf) and Hermes' implementation paper[Implementing Hermes-based Security Systems](https://www.cossacklabs.com/hermes/implementing-hermes-based-systems/) for more details and illustrations for the processes described above.
