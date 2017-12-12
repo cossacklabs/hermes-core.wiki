@@ -47,7 +47,6 @@ For example, if you are running *Debian 8 "Jessie"*, run:
 echo "deb https://pkgs.cossacklabs.com/stable/debian jessie main" | \
   sudo tee /etc/apt/sources.list.d/cossacklabs.list
 ```
-Note: If you want to install Hermes-core on a machine running Debian 9 "Stretch", the package management system will ask you to delete the newer version of libssl and replace it for the libssl version supported by [Themis](https://github.com/cossacklabs/themis) (libssl1.0-dev). Please check the list of the files to be removed to avoid breaking the dependencies on your machine. When unsure, please install Hemes-core following [these instructions](https://github.com/cossacklabs/hermes-core/wiki/Building-Hermes-core).
 
 **4. Reload local package database:**
 ```console
