@@ -26,7 +26,7 @@ typedef struct hm_rpc_transport_type {
 } hm_rpc_transport_t;
 ```
 
-There is already implemented Secure Session transport interface in [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h).
+There is an already implemented Secure Session transport interface in [`include/hermes/secure_transport/transport.h`](https://github.com/cossacklabs/hermes-core/blob/master/include/hermes/secure_transport/transport.h).
 
 ```c
 typedef struct secure_transport_type {
@@ -73,4 +73,4 @@ To check out the transport interfaces for Python and Go, see the corresponding e
 
 Alternatively, you may choose to implement transport using your own preferred means (i.e. TLS or an unencrypted connection).
 
-To see the step-by-step instruction of implementing transport between all the Hermes-core components that need to be connected using transport (with Secure Session), see [Create your client server app](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app) document.
+To see the step-by-step instruction of implementing transport between all the Hermes-core components that need to be connected using transport (with Secure Session), see [Create your client server app](https://github.com/cossacklabs/hermes-core/wiki/Create-your-client-server-app-(Step-by-step)) document.
