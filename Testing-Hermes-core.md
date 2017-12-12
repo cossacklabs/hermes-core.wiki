@@ -12,7 +12,7 @@ Here's what we did and here's how it worked:
 
 Unit testing involves writing several test procedure calls and verifying the correctness of the returned values.    
 
-The majority of the interface functions of Hermes-core demands backends (for Data/Credential/Keystore) and transport to be implemented beforehand. 
+The majority of the interface functions of Hermes-core demands backends (for Data store/Credential store/Keystore) and transport to be implemented beforehand. 
   
 To simplify the testing and eliminate the influence of additional factors, simplified in-memory backends have been implemented for Stores (Data store, Credential store, Keystore) and transport using _pipes_. 
 
