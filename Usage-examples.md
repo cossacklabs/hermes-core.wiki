@@ -28,9 +28,9 @@ You can build it manually from source, or install from available package manager
 
 #### Download Hermes-core
 
-> Note: Hermes-core should be already installed on your system.
+> Note: Hermes-core should be already installed on your system for you to be able to build examples.
 
-Download Hermes-core repo if you haven't previously:
+Download Hermes-core repo if you haven't done so already:
 ```console
 git clone https://github.com/cossacklabs/hermes-core
 cd hermes-core
@@ -45,7 +45,7 @@ make
 make examples
 ```
 
-That command will build C, Python and Go examples in corresponded folders.
+The command above will build C, Python, and Go examples in the corresponding folders.
 
 Your `hermes-core/docs` folder structure will look similar to this one:
 
@@ -67,23 +67,23 @@ hermes-core/
 ```
 
 
-## Examples workflow
+## Examples' workflow
 
-Working with examples consists of following steps:
+Working with examples consists of the following steps:
 
-- generate keypairs for several users (user1, user2, user3);
+- generate keypairs for several users (`user1`, `user2`, `user3`);
 - create a file;
 - run services: credential_store_service, data_store_service and key_store_service;
-- run client: using user1 keys encrypt and add new file to the database;
+- run the Client: using the keys belonging to `user1`, encrypt and add a new file to the database;
 - grant READ/UPDATE permissions to the file to other users;
 - add new files, update file content;
 - revoke permissions;
 - remove files.
 
-Each of these operations illustrates usage of the Hermes-core and its actions.
+Each of these operations illustrates the usage of the Hermes-core and the actions it can perform.
 
 ## Reading tutorials
-Consider checking full tutorials to understand how to add and update blocks, grant READ and UPDATE access right for users and revoke access rights.
+Consider checking out the full tutorials to gain a better understanding of how to add and update blocks, grant READ and UPDATE access rights for users and revoke access rights.
 
 - [C tutorial](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial), where both service and client app are written in C.
 - [Python tutorial](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial), where service side is C-based, but client code runs on Python. 
