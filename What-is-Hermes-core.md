@@ -48,4 +48,4 @@ This is a table of common terms used to describe the processes and notions of He
 
 ## Additional information on Hermes
 
-Please see the [scientific document on Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper) for a more detailed theoretical explanation of concepts behind Hermes and the [Implementing Hermes-based Security Systems](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#implementing-hermes-based-security-systems) document for more additional information on implementing and changing Hermes-core.
+Please see the scientific document on Hermes - ["Hermes – a framework for cryptographically assured access control and data security"](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf) for a more detailed theoretical explanation of concepts behind Hermes and the [Implementing Hermes-based Security Systems](https://www.cossacklabs.com/hermes/implementing-hermes-based-systems/) document for more additional information on implementing and changing Hermes-core.
