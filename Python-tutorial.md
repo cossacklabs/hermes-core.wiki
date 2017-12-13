@@ -80,7 +80,7 @@ cp docs/examples/c/service_keys/* db/credential_store/
 ```console
 ./docs/examples/c/key_gen/key_pair_gen user1.priv db/credential_store/$(echo -n user1 | base64)
 ```
-Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
+Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store — `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
 
 > Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.    
 
@@ -113,7 +113,7 @@ _Data store_
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
-Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+Now all the parts of Hermes-core are working and we can start using the infrastructure — add data, grant/revoke access, edit, etc.
 
 ## Installing Client
 
@@ -134,7 +134,7 @@ Our Client app is ready to be used. Now, this is where the fun begins.
 
 ## Creating the first document
  
-Let's add some data - for example, let's create a file with simple content:    
+Let's add some data — for example, let's create a file with simple content:    
 
 ```console
 echo "some content" > testfile
@@ -142,7 +142,7 @@ echo "some content" > testfile
 
 ### Folder structure
 
-This is an example folder structure - you probably have something similar right now. `Docs/examples/c` contains the core components of Hermes-core. The Python client is located in `docs/examples/python` folder. The database folder `db` contains encrypted data and access keys / tokens. 
+This is an example folder structure — you probably have something similar right now. `Docs/examples/c` contains the core components of Hermes-core. The Python client is located in `docs/examples/python` folder. The database folder `db` contains encrypted data and access keys / tokens. 
 
 ```
 hermes-core/
@@ -176,12 +176,12 @@ added <testfile> with meta <first-file>
 done
 ```
 
-* `--id user1` - specifies the identifier of the user from which we are executing an operation. This ID will tell Hermes-core which public key to use in its operations. 
-* `--private_key ../user1.priv ` - here we're specifying our private key - the `user1.priv key`, convert it to `base64` format and pass as an argument for `--private_key`.
-* `--doc testfile` - indicates where to read our file from.
-* `--add` - indicates that it is a command for adding data.
-* `--meta first-file` - additional metadata that might be used by the current implementation of the Data store.
-* `--config=docs/examples/python/config.json` - config file with connection settings and public keys that will be used to establish Secure Session with Credential/Key/Data stores with predefined values for this example.
+* `--id user1` — specifies the identifier of the user from which we are executing an operation. This ID will tell Hermes-core which public key to use in its operations. 
+* `--private_key ../user1.priv ` — here we're specifying our private key — the `user1.priv key`, convert it to `base64` format and pass as an argument for `--private_key`.
+* `--doc testfile` — indicates where to read our file from.
+* `--add` — indicates that it is a command for adding data.
+* `--meta first-file` — additional metadata that might be used by the current implementation of the Data store.
+* `--config=docs/examples/python/config.json` — config file with connection settings and public keys that will be used to establish Secure Session with Credential/Key/Data stores with predefined values for this example.
 
 ## Reading data    
 
@@ -196,7 +196,7 @@ done
 The command remains the same, only `--add` was changed to `--read` and this time we don't have to set the `--meta`. In all the following commands, the changes will most often be about changing the command type and the `--meta` parameter will be added/deleted.
 
 So now the content and the meta data we transferred before is displayed for us.
-All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `dGVzdGZpbGU=`.
+All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format — `dGVzdGZpbGU=`.
 This `ls db/data_store/dGVzdGZpbGU=` folder will contain 3 files:
 
 ```
@@ -229,7 +229,7 @@ python docs/examples/python/hermes_client.py --id user1 --config=docs/examples/p
 
 ## Updating the data    
 
-Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:
+Let's now try updating the data while using the identifier (ID) and the key that belong to a different user — `user2`:
 
 ```console
 python docs/examples/python/hermes_client.py --id user2 --config=docs/examples/python/config.json --private_key user2.priv --doc testfile --update --meta first-file
@@ -240,7 +240,7 @@ Traceback (most recent call last):
     mid_hermes.updBlock(args.doc_file_name.encode(), block, args.meta.encode())
 hermes.error: MidHermes.delBlock error
 ```
-As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
+As a result, we get an error. But now let's perform the update on behalf of the previous user — `user1` (who was the entity that added the data in the first place):
 
 ```console
 python docs/examples/python/hermes_client.py --id user1 --config=docs/examples/python/config.json --private_key user1.priv --doc testfile --update --meta first-file
@@ -269,7 +269,7 @@ Traceback (most recent call last):
 hermes.error: MidHermes.getBlock error
 ```
 
-As we can see - `user2` indeed has no access to the data. 
+As we can see — `user2` indeed has no access to the data. 
 
 
 ## Granting READ permissions 
@@ -482,7 +482,7 @@ deleted <testfile>
 done
 ```
 
-And now, let's make sure that the data is **gone indeed** - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter):    
+And now, let's make sure that the data is **gone indeed** — if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter):    
 ```console
 python docs/examples/python/hermes_client.py --id user2 --config=docs/examples/python/config.json --private_key user2.priv --doc testfile --read
 
@@ -498,7 +498,7 @@ So the data is gone, deleted by `user2` who gained all the permissions.
 # Summary
 As you can see, launching the storage entities for data, public and encryption keys for Hermes-core is easy, and the process of granting/revoking permissions (access) to the data between authorised users in Hermes-core is very straightforward and convenient. 
 
-We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core - and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
+We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core — and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
 
 Similar tutorials are also available for the [C language](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/) and [Golang](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial).
 
