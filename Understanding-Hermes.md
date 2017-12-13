@@ -46,4 +46,4 @@ You can read about Data store, Keystore, and Credential store in more details in
 
 The model of security for Hermes is described in [Security model](https://github.com/cossacklabs/hermes-core/wiki/Security-model).
 
-For a deeper understanding of the concepts behind Hermes, please read the [scientific document on Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper).
+For a deeper understanding of the concepts behind Hermes, please read the scientific document on Hermes - ["Hermes – a framework for cryptographically assured access control and data security"](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf) 
