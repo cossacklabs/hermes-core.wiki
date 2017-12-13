@@ -80,7 +80,7 @@ cp docs/examples/c/service_keys/* db/credential_store/
 ```console
 ./docs/examples/c/key_gen/key_pair_gen user1.priv db/credential_store/$(echo -n user1 | base64)
 ```
-Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
+Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store — `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
 
 > Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.    
 
@@ -113,7 +113,7 @@ _Data store_
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
-Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+Now all the parts of Hermes-core are working and we can start using the infrastructure — add data, grant/revoke access, edit, etc.
 
 
 ## Installing Client
@@ -130,7 +130,7 @@ Now, this is where the fun begins.
 
 ## Creating the first document
  
-Let's add some data - for example, let's create a file with simple content:    
+Let's add some data — for example, let's create a file with simple content:    
 
 ```console
 echo "some content" > testfile
@@ -138,7 +138,7 @@ echo "some content" > testfile
 
 ### Folder structure
 
-This is an example folder structure - you probably have something similar right now. `Docs/examples/c` contains core components of Hermes-core. The Go client is located in `docs/examples/go` folder. The database folder `db` contains encrypted data and access keys / tokens. 
+This is an example folder structure — you probably have something similar right now. `Docs/examples/c` contains core components of Hermes-core. The Go client is located in `docs/examples/go` folder. The database folder `db` contains encrypted data and access keys / tokens. 
 
 ```
 hermes-core/
@@ -171,14 +171,14 @@ go run docs/examples/go/hermes_client.go -command=add_block -doc testfile -id=us
 success
 ```
 
-- `-command=add_block` - is the command that is executed. This parameter also accepts the following command types:
+- `-command=add_block` — is the command that is executed. This parameter also accepts the following command types:
 `add_block`, `read_block`, `update_block`, `delete_block`, `grant_read_access`, `grant_update_access`, `revoke_read_access`, `revoke_update_access`.
     
-- `doc testfile` - path to the file that will be read and added to Hermes-core.
-- `id=user1` - identifier of the user on behalf of which the command will be executed.
-- `-private_key=cat user1.priv | base64` - passing the private key of the user on behalf of which the command is executed. The key is in `base64` format.   
-- `-meta="some meta data"` - metadata for this block. This parameter is only used when something is added or changed in the data block.
-- `-config=docs/examples/go/config.conf` - config file with connection settings and public keys that will be used to establish Secure Session with Credential/Key/Data stores with predefined values for this example.
+- `doc testfile` — path to the file that will be read and added to Hermes-core.
+- `id=user1` — identifier of the user on behalf of which the command will be executed.
+- `-private_key=cat user1.priv | base64` — passing the private key of the user on behalf of which the command is executed. The key is in `base64` format.   
+- `-meta="some meta data"` — metadata for this block. This parameter is only used when something is added or changed in the data block.
+- `-config=docs/examples/go/config.conf` — config file with connection settings and public keys that will be used to establish Secure Session with Credential/Key/Data stores with predefined values for this example.
 
 ## Reading data    
 
@@ -194,7 +194,7 @@ success
 The command remains the same, only `add_block` was changed to `read_block` and this time we don't have to set the `meta` parameter. In all the following commands the changes will most often touch the change of command type and the `--meta` parameter will be added/deleted.
 
 So now the content and the meta data we transferred before is displayed for us.
-All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `dGVzdGZpbGU=`.
+All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format — `dGVzdGZpbGU=`.
 This `ls db/data_store/dGVzdGZpbGU=` folder will contain 3 files:
 
 ```
@@ -228,7 +228,7 @@ success
 
 ## Updating the data    
 
-Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:   
+Let's now try updating the data while using the identifier (ID) and the key that belong to a different user — `user2`:   
 ```console
 go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -meta "some user2 meta" -config=docs/examples/go/config.conf
 
@@ -236,7 +236,7 @@ go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id
 panic: MidHermes update block error
 ```
 
-As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
+As a result, we get an error. But now let's perform the update on behalf of the previous user — `user1` (who was the entity that added the data in the first place):
 ```console
 go run docs/examples/go/hermes_client.go -command=update_block -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -meta="some new meta data" -config=docs/examples/go/config.conf
 
@@ -265,7 +265,7 @@ panic: MidHermes read block error
 
 ## Granting READ permission
 
-As we can see - `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
+As we can see — `user2` indeed has no access to the data. But let's now grant READ permission to `user2`:
 ```console
 go run docs/examples/go/hermes_client.go -command=grant_read_access -doc testfile -id=user1 -private_key=$(cat user1.priv | base64) -for_user=user2 -config=docs/examples/go/config.conf
 
@@ -421,7 +421,7 @@ go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=u
 panic: MidHermes read block error
 ```
 
-Let's now also revoke the UPDATE permissions from the initial data owner - `user1` (acting as `user2`):     
+Let's now also revoke the UPDATE permissions from the initial data owner — `user1` (acting as `user2`):     
 
 ```console
 go run docs/examples/go/hermes_client.go -command=revoke_update_access -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -for_user=user1 -config=docs/examples/go/config.conf
@@ -469,7 +469,7 @@ go run docs/examples/go/hermes_client.go -command=delete_block -doc testfile -id
 success
 ```
 
-And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
+And now, let's make sure that the data is indeed gone — if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
 ```console
 go run docs/examples/go/hermes_client.go -command=read_block -doc testfile -id=user2 -private_key=$(cat user2.priv | base64) -config=docs/examples/go/config.conf
 
@@ -484,6 +484,6 @@ So the data is gone, deleted by `user2` who gained all the permissions.
 
 As you can see, launching the storage entities for data, public and encryption keys for Hermes-core is easy, and the process of granting/revoking permissions (access) to the data between authorised users in Hermes-core is very straightforward and convenient. 
 
-We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core - and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
+We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core — and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
 
 The similar tutorial is also available for the C language [here](https://github.com/cossacklabs/hermes-core/wiki/C-tutorial/) and [Python](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial).
