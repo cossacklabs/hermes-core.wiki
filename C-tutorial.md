@@ -80,7 +80,7 @@ cp docs/examples/c/service_keys/* db/credential_store/
 ```console
 ./docs/examples/c/key_gen/key_pair_gen user1.priv db/credential_store/$(echo -n user1 | base64)
 ```
-Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store - `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
+Here we are using our key generator and command it to save a private key in a folder with the name `user1.priv`, and put the public key into the folder that will be assigned to/available to Credential store — `db/credential_store`. The filename will be a user identifier in `base64`. In our case, it is going to be `user1`.
 
 > Note: It is important that the filename is in the correct `base64` format as consequently it will be used as the user identifier.    
 
@@ -113,7 +113,7 @@ _Data store_
 ./docs/examples/c/mid_hermes/data_store_service/ds
 ```
 
-Now all the parts of Hermes-core are working and we can start using the infrastructure - add data, grant/revoke access, edit, etc.
+Now all the parts of Hermes-core are working and we can start using the infrastructure — add data, grant/revoke access, edit, etc.
 
 ## Installing Client    
 
@@ -133,7 +133,7 @@ Our Client app is ready to be used. Now, this is where the fun begins.
 
 ## Creating the first document
  
-Let's add some data - for example, let's create a file with simple content:    
+Let's add some data — for example, let's create a file with simple content:    
 
 ```console
 echo "some content" > testfile
@@ -141,7 +141,7 @@ echo "some content" > testfile
 
 ### Folder structure
 
-This is an example folder structure - you probably have something similar right now. `Docs/examples/c` contains the core components of Hermes-core. The C client is located in `docs/examples/c/mid_hermes/client` folder. The database folder `db` contains encrypted data and access keys / tokens. 
+This is an example folder structure — you probably have something similar right now. `Docs/examples/c` contains the core components of Hermes-core. The C client is located in `docs/examples/c/mid_hermes/client` folder. The database folder `db` contains encrypted data and access keys / tokens. 
 
 ```
 hermes-core/
@@ -219,10 +219,10 @@ first-file
 ```
 The command looks the same, it's only that `add_block` was switched for `read_block` and we don't have to set the 5th metadata parameter. In all the following commands we'll most often see the change in the command type and addition/deletion of the 5-th parameter that contains metadata.
 
-So now we're seeing the content and metadata that we'd previously passed. All this data is stored in the folder that was created earlier - `ls db/data_store` which will contain a folder 
+So now we're seeing the content and metadata that we'd previously passed. All this data is stored in the folder that was created earlier — `ls db/data_store` which will contain a folder 
 
 So now the content and the meta data we transferred before is displayed for us.
-All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format - `c29tZWZpbGU=`.
+All this data is stored as files in the previously created folder `ls db/data_store` which will contain a folder with the name that matches the filename of the added file in `base64` format — `c29tZWZpbGU=`.
 This `ls db/data_store/c29tZWZpbGU=` folder will contain 3 files:
 
 ```
@@ -255,7 +255,7 @@ first-file
 
 ## Updating the data
 
-Let's now try updating the data while using the identifier (ID) and the key that belong to a different user - `user2`:
+Let's now try updating the data while using the identifier (ID) and the key that belong to a different user — `user2`:
 
 ```console
 ./docs/examples/c/mid_hermes/client/client update_block user2 $(cat user2.priv | base64) "somefile" "first-file"
@@ -264,7 +264,7 @@ Let's now try updating the data while using the identifier (ID) and the key that
 error: block adding error
 ```
 
-As a result, we get an error. But now let's perform the update on behalf of the previous user - `user1` (who was the entity that added the data in the first place):
+As a result, we get an error. But now let's perform the update on behalf of the previous user — `user1` (who was the entity that added the data in the first place):
 
 ```console
 ./docs/examples/c/mid_hermes/client/client update_block user1 $(cat user1.priv | base64) "somefile" "first-file"
@@ -288,7 +288,7 @@ And let's make sure that `user2` has no access to the data:
 error: block getting error
 ```
 
-As we can see - `user2` indeed has no access to the data. 
+As we can see — `user2` indeed has no access to the data. 
 
 ## Granting READ permissions
 
@@ -431,7 +431,7 @@ Attempting to read the data now as `user3` will predictably lead to an error:
 error: block getting error
 ```
 
-Let's now also revoke the UPDATE permissions from the initial data owner - `user1` (acting as `user2`):
+Let's now also revoke the UPDATE permissions from the initial data owner — `user1` (acting as `user2`):
 
 ```console
 ./docs/examples/c/mid_hermes/client/client revoke_update user2 $(cat user2.priv | base64) "somefile" "user1"
@@ -466,7 +466,7 @@ Let's elegantly finish this transfer of rights to the data by deleting the recor
 ./docs/examples/c/mid_hermes/client/client delete_block user2 $(cat user2.priv | base64) "somefile"
 ```
 
-And now, let's make sure that the data is indeed gone - if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
+And now, let's make sure that the data is indeed gone — if it is, we'll see an error while trying to read it as `user2` (or any other user from this tutorial, for that matter): 
 ```console
 ./docs/examples/c/mid_hermes/client/client read_block user2 $(cat user2.priv | base64) "somefile"
 
@@ -479,6 +479,6 @@ So the data is gone, deleted by `user2` who gained all the permissions.
 # Summary
 As you can see, launching the storage entities for data, public and encryption keys for Hermes-core is easy, and the process of granting/revoking permissions (access) to the data between authorised users in Hermes-core is very straightforward and convenient. 
 
-We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core - and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
+We hope that this tutorial was fun and informative and that you now have gained enough understanding of how the things work with Hermes-core — and that now you’ll try using it or [build a Hermes-based app of your own](https://github.com/cossacklabs/hermes-core/wiki/building-your-own-app).
 
 The similar tutorial is also available for Python [here](https://github.com/cossacklabs/hermes-core/wiki/Python-tutorial) and [Golang](https://github.com/cossacklabs/hermes-core/wiki/Go-tutorial)
