@@ -30,4 +30,4 @@ As your next steps towards exploring Hermes-core, you can:
 - find out [how things work](https://github.com/cossacklabs/hermes-core/wiki/Understanding-Hermes),
 - read a more in-depth overview of the [examples](https://github.com/cossacklabs/hermes-core/wiki/Usage-examples),
 - simply [read all the docs](https://github.com/cossacklabs/hermes-core/wiki),
-- go deeper and read [Hermes – a framework for cryptographically assured access control and data security](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf) theoretical paper and [Implementing Hermes-based Security Systems](https://www.cossacklabs.com/hermes/implementing-hermes-based-systems/).
+- go deeper and read [Hermes – a framework for cryptographically assured access control and data security](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf) theoretical paper as well as the implementation-oriented document [Implementing Hermes-based Security Systems](https://www.cossacklabs.com/hermes/implementing-hermes-based-systems/).
