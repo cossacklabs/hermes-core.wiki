@@ -14,17 +14,15 @@ Besides, we provide keypair generator to generate keys for the users.
 ## Installing the necessary libraries
 
 Let's install the libraries and utilities that we're going to need.
-For Debian 9 "Stretch" the command will be:
+
+For Debian the command is:
 ```console
-sudo apt update && sudo apt install build-essential libssl1.0-dev git python3-dev
+sudo apt-get update && sudo apt-get install build-essential libssl-dev git python3-dev
 ```
 
-For all other Debian versions, use:
-```console
-sudo apt update && sudo apt install build-essential libssl-dev git python3-dev   
-```
+We need `build-essential` for building binary libraries and `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), and [`python-dev`](https://pypi.python.org/pypi/dev) for our client written in Python.
 
-We need `build-essential` for building binary libraries, `libssl` as backend for [Themis](https://github.com/cossacklabs/themis), and [`python-dev`](https://pypi.python.org/pypi/dev) for our client written in Python.
+If you're using another OS please refer to the [Installation guide](https://github.com/cossacklabs/hermes-core/wiki/Installing-Hermes-core).
 
 Let's download and install Themis into your system:
 
