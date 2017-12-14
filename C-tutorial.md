@@ -3,8 +3,7 @@
 In this tutorial, we are going to launch storage entities for data, public and encryption keys, and will save/delete/edit the data with the help of a Hermes-core console app, as well as grant/revoke access to the data for other users. All this will be carried out cryptographically. 
 
 ## Launching the storage entities
-
-The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity [here](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities) and in the [scientific paper on Hermes](https://github.com/cossacklabs/hermes-core/wiki/Hermes-Scientific-Paper-Redirect#hermes-scientific-paper)):
+The infrastructure of Hermes-core is divided into 3 parts (you can read more about each entity [here](https://github.com/cossacklabs/hermes-core/wiki/Abstract-entities) and in the [scientific paper on Hermes](https://www.cossacklabs.com/files/hermes-theory-paper-rev1.pdf)):
 - Data store (data storage entity),
 - Keystore (storage entity for keys with the help of which the data is encrypted),
 - Credential store (storage entity for the users' public keys with the help of which the authentification and authorization take place).
